@@ -1,0 +1,2511 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Atelier Botánico // [Tu Florería] — Florería y diseño floral con entrega el mismo día</title>
+  <meta name="description" content="Atelier Botánico // [Tu Florería]: ramos editoriales, arreglos florales, plantas de interior, suscripciones y flores para eventos. Entrega el mismo día." />
+  <meta name="theme-color" content="#132A1E" />
+  <meta property="og:title" content="Atelier Botánico // [Tu Florería]" />
+  <meta property="og:description" content="Ramos editoriales y diseño floral de autor con entrega el mismo día." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1591886960571-74d43a9d4166?w=1200&q=80&auto=format&fit=crop" />
+
+  <!-- Tipografías: Fraunces (títulos editoriales) + Plus Jakarta Sans (interfaz) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Imagen principal del hero precargada (mejora LCP) -->
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1591886960571-74d43a9d4166?w=900&q=80&auto=format&fit=crop" />
+
+  <!-- Datos estructurados básicos para SEO local (sustituye con tus datos reales) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Florist",
+    "name": "Atelier Botánico // [Tu Florería]",
+    "description": "Florería y estudio de diseño floral con entrega el mismo día.",
+    "priceRange": "$$",
+    "currenciesAccepted": "MXN"
+  }
+  </script>
+
+  <style>
+    /* =========================================================
+       1. VARIABLES DE DISEÑO (tokens)
+       ========================================================= */
+    :root {
+      --bg: #FAF7F2;            /* marfil papel algodón */
+      --forest: #132A1E;        /* verde bosque profundo */
+      --forest-2: #1C3A2A;
+      --surface: #FFFFFF;
+      --border: #E7E0D6;
+      --ink: #1C1917;           /* carbón */
+      --stone: #57534E;         /* piedra */
+      --coral: #E05A47;         /* terracota / coral */
+      --petal: #EC4899;         /* rosa pétalo */
+      --orchid: #D946EF;
+      --gold: #C69C6D;          /* dorado cálido */
+      --cream-on-dark: #F3EDE3;
+
+      --font-serif: "Fraunces", "Cormorant Garamond", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+      --ease-out: cubic-bezier(.22, 1, .36, 1);
+      --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+      --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+
+      --radius-sm: 10px;
+      --radius: 18px;
+      --radius-lg: 28px;
+      --shadow-sm: 0 1px 2px rgba(28, 25, 23, .05), 0 4px 14px rgba(28, 25, 23, .05);
+      --shadow: 0 10px 30px -10px rgba(19, 42, 30, .25);
+      --shadow-lg: 0 30px 60px -20px rgba(19, 42, 30, .35);
+
+      --container: 1240px;
+      --gutter: clamp(1.1rem, 4vw, 2.5rem);
+      --nav-h: 68px;
+    }
+
+    /* =========================================================
+       2. RESET Y BASE
+       ========================================================= */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 24px); }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    body.is-locked { overflow: hidden; }
+    img { max-width: 100%; display: block; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: 0; padding: 0; }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3, h4 { font-family: var(--font-serif); font-weight: 400; line-height: 1.05; margin: 0; letter-spacing: -.02em; }
+    p { margin: 0; }
+    ul { margin: 0; padding: 0; list-style: none; }
+    :focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; border-radius: 6px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .skip-link { position: fixed; top: -100px; left: 1rem; z-index: 999; background: var(--forest); color: #fff; padding: .7rem 1rem; border-radius: 8px; }
+    .skip-link:focus { top: 1rem; }
+
+    .container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+    .section { padding-block: clamp(4.5rem, 10vw, 8rem); position: relative; }
+    .section--dark { background: var(--forest); color: var(--cream-on-dark); }
+    .section--dark .eyebrow { color: var(--gold); }
+    .section--dark .lead { color: rgba(243, 237, 227, .72); }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: .6rem;
+      font-size: .74rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--coral);
+    }
+    .eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+    .section-title { font-size: clamp(2.3rem, 6.5vw, 4.4rem); margin-top: .9rem; }
+    .section-title em { font-style: italic; color: var(--coral); font-weight: 300; }
+    .section--dark .section-title em { color: var(--gold); }
+    .lead { color: var(--stone); font-size: clamp(1rem, 1.6vw, 1.12rem); max-width: 56ch; margin-top: 1.1rem; }
+    .section-head { display: grid; gap: 1rem; margin-bottom: clamp(2.2rem, 5vw, 3.5rem); }
+    @media (min-width: 900px) {
+      .section-head--split { grid-template-columns: 1.2fr 1fr; align-items: end; }
+    }
+
+    /* =========================================================
+       3. BOTONES (relleno líquido + brillo + magnético)
+       ========================================================= */
+    .btn {
+      --btn-bg: var(--forest); --btn-fg: #fff; --btn-fill: var(--coral);
+      position: relative; isolation: isolate; overflow: hidden;
+      display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+      min-height: 52px; padding: .9rem 1.6rem; border-radius: 999px;
+      background: var(--btn-bg); color: var(--btn-fg);
+      font-weight: 600; font-size: .95rem; letter-spacing: .01em;
+      transition: transform .5s var(--ease-out), color .45s var(--ease-out), box-shadow .45s var(--ease-out);
+      will-change: transform;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* relleno líquido que sube desde abajo */
+    .btn::before {
+      content: ""; position: absolute; inset: -2px; z-index: -1;
+      background: var(--btn-fill);
+      border-radius: 45% 45% 0 0 / 30% 30% 0 0;
+      transform: translateY(105%);
+      transition: transform .6s var(--ease-out), border-radius .6s var(--ease-out);
+    }
+    /* brillo deslizante */
+    .btn::after {
+      content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; z-index: 0;
+      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .35), transparent);
+      transform: skewX(-20deg); pointer-events: none;
+    }
+    .btn > * { position: relative; z-index: 1; }
+    @media (hover: hover) {
+      .btn:hover::before { transform: translateY(0); border-radius: 0; }
+      .btn:hover::after { animation: shine 1s var(--ease-out); }
+      .btn:hover { box-shadow: var(--shadow); }
+    }
+    .btn:active { transform: scale(.96) !important; transition-duration: .12s; }
+    .btn--light { --btn-bg: #fff; --btn-fg: var(--ink); --btn-fill: var(--forest); border: 1px solid var(--border); }
+    @media (hover: hover) { .btn--light:hover { color: #fff; } }
+    .btn--ghost { --btn-bg: transparent; --btn-fg: var(--ink); --btn-fill: var(--ink); border: 1px solid currentColor; }
+    @media (hover: hover) { .btn--ghost:hover { color: var(--bg); } }
+    .btn--coral { --btn-bg: var(--coral); --btn-fill: var(--forest); }
+    .btn--gold { --btn-bg: var(--gold); --btn-fg: var(--forest); --btn-fill: #fff; }
+    .btn--block { width: 100%; }
+    .btn--sm { min-height: 42px; padding: .6rem 1.1rem; font-size: .86rem; }
+    .btn[disabled] { opacity: .5; pointer-events: none; }
+    .btn .arrow { transition: transform .5s var(--ease-out); }
+    .btn:hover .arrow { transform: translateX(4px); }
+    @keyframes shine { to { left: 130%; } }
+
+    .icon-btn {
+      position: relative; width: 44px; height: 44px; border-radius: 50%;
+      display: grid; place-items: center;
+      transition: background .3s, transform .4s var(--ease-spring);
+    }
+    .icon-btn:hover { background: rgba(28, 25, 23, .06); }
+    .icon-btn:active { transform: scale(.9); }
+    .icon-btn svg { width: 22px; height: 22px; }
+
+    /* =========================================================
+       4. PRELOADER BOTÁNICO
+       ========================================================= */
+    .preloader {
+      position: fixed; inset: 0; z-index: 1000;
+      display: grid; place-items: center; background: var(--forest);
+      transition: clip-path 1.1s var(--ease-in-out), visibility 0s 1.1s;
+      clip-path: inset(0 0 0 0);
+    }
+    .preloader.is-done { clip-path: inset(0 0 100% 0); visibility: hidden; }
+    .preloader__inner { display: grid; justify-items: center; gap: 1.2rem; color: var(--cream-on-dark); }
+    .preloader svg { width: 120px; height: 120px; overflow: visible; }
+    .preloader .petal-path {
+      fill: none; stroke: var(--gold); stroke-width: 1.4; stroke-linecap: round;
+      stroke-dasharray: 260; stroke-dashoffset: 260;
+      animation: draw 1.6s var(--ease-in-out) forwards;
+    }
+    .preloader .petal-path:nth-child(2) { animation-delay: .12s; }
+    .preloader .petal-path:nth-child(3) { animation-delay: .24s; }
+    .preloader .petal-path:nth-child(4) { animation-delay: .36s; }
+    .preloader .petal-path:nth-child(5) { animation-delay: .48s; }
+    .preloader .stem-path { fill: none; stroke: var(--cream-on-dark); stroke-width: 1.2; stroke-dasharray: 120; stroke-dashoffset: 120; animation: draw 1.2s .2s var(--ease-in-out) forwards; }
+    .preloader .core { fill: var(--coral); transform-origin: 60px 52px; transform: scale(0); animation: pop .6s 1.3s var(--ease-spring) forwards; }
+    .preloader__brand { font-family: var(--font-serif); font-size: 1.1rem; letter-spacing: .3em; text-transform: uppercase; opacity: 0; animation: fadeUp .8s .6s var(--ease-out) forwards; }
+    .preloader__bar { width: 140px; height: 1px; background: rgba(243, 237, 227, .2); overflow: hidden; }
+    .preloader__bar span { display: block; height: 100%; background: var(--gold); transform-origin: left; transform: scaleX(0); animation: grow 1.7s var(--ease-in-out) forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @keyframes pop { to { transform: scale(1); } }
+    @keyframes grow { to { transform: scaleX(1); } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+    /* =========================================================
+       5. BARRA DE PROGRESO Y CURSOR
+       ========================================================= */
+    .scroll-progress {
+      position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 200;
+      background: linear-gradient(90deg, var(--coral), var(--petal), var(--gold));
+      transform-origin: 0 50%; transform: scaleX(0);
+    }
+
+    .cursor, .cursor-dot { display: none; }
+    @media (hover: hover) and (pointer: fine) {
+      body.has-cursor .cursor, body.has-cursor .cursor-dot { display: block; }
+      .cursor {
+        position: fixed; top: 0; left: 0; z-index: 900; pointer-events: none;
+        width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%;
+        border: 1px solid rgba(224, 90, 71, .55);
+        background: rgba(224, 90, 71, .06);
+        display: grid; place-items: center;
+        transition: width .45s var(--ease-out), height .45s var(--ease-out), margin .45s var(--ease-out), background .45s, border-color .45s, opacity .3s;
+        will-change: transform;
+      }
+      .cursor__label { font-size: .7rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #fff; opacity: 0; transform: scale(.6); transition: opacity .3s, transform .4s var(--ease-out); }
+      .cursor.is-hover { width: 64px; height: 64px; margin: -32px 0 0 -32px; background: rgba(224, 90, 71, .12); }
+      .cursor.is-label { width: 88px; height: 88px; margin: -44px 0 0 -44px; background: var(--coral); border-color: var(--coral); }
+      .cursor.is-label .cursor__label { opacity: 1; transform: none; }
+      .cursor.is-hidden { opacity: 0; }
+      .cursor-dot { position: fixed; top: 0; left: 0; z-index: 901; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: var(--coral); pointer-events: none; }
+    }
+
+    /* =========================================================
+       6. NAVBAR FLOTANTE (glassmorphism)
+       ========================================================= */
+    .nav-wrap { position: fixed; top: 12px; left: 0; right: 0; z-index: 150; padding-inline: 12px; transition: transform .6s var(--ease-out); }
+    .nav-wrap.is-hidden { transform: translateY(-130%); }
+    .nav {
+      max-width: var(--container); margin-inline: auto; height: var(--nav-h);
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      padding: 0 .6rem 0 1.2rem; border-radius: 999px;
+      background: rgba(250, 247, 242, .55);
+      border: 1px solid rgba(231, 224, 214, .6);
+      -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4);
+      transition: background .5s, box-shadow .5s, height .5s var(--ease-out), border-color .5s;
+    }
+    .nav-wrap.is-scrolled .nav { background: rgba(255, 255, 255, .82); box-shadow: var(--shadow); height: 60px; border-color: var(--border); }
+    .logo { display: flex; flex-direction: column; line-height: 1; }
+    .logo__main { font-family: var(--font-serif); font-size: 1.2rem; letter-spacing: .14em; font-weight: 500; }
+    .logo__sub { font-size: .62rem; letter-spacing: .3em; text-transform: uppercase; color: var(--stone); margin-top: .3rem; }
+    .logo__sub b { color: var(--coral); font-weight: 600; }
+    .nav__links { display: none; gap: 1.8rem; }
+    .nav__link { position: relative; font-size: .9rem; font-weight: 500; padding-block: .4rem; }
+    /* subrayado orgánico: trazo SVG ondulado que se dibuja */
+    .nav__link svg { position: absolute; left: 0; bottom: -4px; width: 100%; height: 8px; overflow: visible; }
+    .nav__link svg path { fill: none; stroke: var(--coral); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 110; stroke-dashoffset: 110; transition: stroke-dashoffset .7s var(--ease-out); }
+    .nav__link:hover svg path, .nav__link.is-active svg path { stroke-dashoffset: 0; }
+    .nav__actions { display: flex; align-items: center; gap: .15rem; }
+    .occasion-select { display: none; }
+    .occasion-select select {
+      appearance: none; border: 1px solid var(--border); background: rgba(255, 255, 255, .7);
+      border-radius: 999px; padding: .55rem 2.2rem .55rem 1rem; font-size: .82rem; font-weight: 500; cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2357534E' fill='none' stroke-width='1.5'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 1rem center;
+      transition: border-color .3s;
+    }
+    .occasion-select select:hover { border-color: var(--coral); }
+    .cart-count {
+      position: absolute; top: 4px; right: 2px; min-width: 19px; height: 19px; padding: 0 5px;
+      border-radius: 999px; background: var(--coral); color: #fff; font-size: .68rem; font-weight: 700;
+      display: grid; place-items: center; transform: scale(0); transition: transform .4s var(--ease-spring);
+    }
+    .cart-count.is-visible { transform: scale(1); }
+    .cart-count.bump { animation: bump .6s var(--ease-spring); }
+    @keyframes bump { 0% { transform: scale(1); } 35% { transform: scale(1.55); } 100% { transform: scale(1); } }
+    .burger { display: grid; }
+    .burger span { display: block; width: 20px; height: 1.6px; background: var(--ink); transition: transform .45s var(--ease-out), opacity .3s; }
+    .burger span + span { margin-top: 5px; }
+    .burger.is-open span:nth-child(1) { transform: translateY(3.3px) rotate(45deg); }
+    .burger.is-open span:nth-child(2) { transform: translateY(-3.3px) rotate(-45deg); }
+    .burger .lines { display: grid; place-items: center; }
+
+    @media (min-width: 1000px) {
+      .nav__links { display: flex; }
+      .burger { display: none; }
+      .occasion-select { display: block; }
+    }
+
+    /* Menú móvil */
+    .mobile-menu {
+      position: fixed; inset: 0; z-index: 140; background: var(--forest); color: var(--cream-on-dark);
+      padding: calc(var(--nav-h) + 50px) var(--gutter) 2rem; display: flex; flex-direction: column; gap: 2rem;
+      clip-path: circle(0% at calc(100% - 40px) 44px); transition: clip-path .8s var(--ease-in-out); visibility: hidden;
+    }
+    .mobile-menu.is-open { clip-path: circle(150% at calc(100% - 40px) 44px); visibility: visible; }
+    .mobile-menu a.m-link { font-family: var(--font-serif); font-size: clamp(2rem, 9vw, 3rem); display: block; opacity: 0; transform: translateY(30px); transition: opacity .5s, transform .7s var(--ease-out); }
+    .mobile-menu.is-open a.m-link { opacity: 1; transform: none; }
+    .mobile-menu.is-open li:nth-child(1) a { transition-delay: .2s; }
+    .mobile-menu.is-open li:nth-child(2) a { transition-delay: .26s; }
+    .mobile-menu.is-open li:nth-child(3) a { transition-delay: .32s; }
+    .mobile-menu.is-open li:nth-child(4) a { transition-delay: .38s; }
+    .mobile-menu.is-open li:nth-child(5) a { transition-delay: .44s; }
+    .mobile-menu__foot { margin-top: auto; font-size: .9rem; color: rgba(243, 237, 227, .65); }
+    .mobile-menu select { width: 100%; padding: .9rem 1rem; border-radius: 12px; border: 1px solid rgba(243, 237, 227, .25); background: transparent; color: var(--cream-on-dark); }
+    .mobile-menu select option { color: var(--ink); }
+
+    /* Buscador desplegable */
+    .search-panel {
+      position: fixed; top: calc(var(--nav-h) + 22px); left: 12px; right: 12px; z-index: 149;
+      max-width: 720px; margin-inline: auto; background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); padding: 1rem;
+      opacity: 0; transform: translateY(-16px) scale(.98); pointer-events: none; visibility: hidden;
+      transition: opacity .4s var(--ease-out), transform .5s var(--ease-out), visibility 0s .5s;
+    }
+    .search-panel.is-open { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition-delay: 0s; }
+    .search-field { display: flex; align-items: center; gap: .7rem; padding: .3rem .6rem; border-bottom: 1px solid var(--border); }
+    .search-field input { flex: 1; border: 0; outline: 0; padding: .8rem 0; font-size: 1.1rem; background: transparent; font-family: var(--font-serif); }
+    .search-results { max-height: 50vh; overflow: auto; padding-top: .6rem; }
+    .search-hint { font-size: .85rem; color: var(--stone); padding: .8rem .4rem; }
+    .search-item { display: flex; gap: .9rem; align-items: center; width: 100%; text-align: left; padding: .55rem .5rem; border-radius: 12px; transition: background .25s; animation: fadeUp .4s var(--ease-out) both; }
+    .search-item:hover, .search-item:focus-visible { background: var(--bg); }
+    .search-item img { width: 52px; height: 52px; object-fit: cover; border-radius: 10px; }
+    .search-item strong { font-family: var(--font-serif); font-weight: 500; font-size: 1.05rem; display: block; }
+    .search-item small { color: var(--stone); }
+    .search-item .price { margin-left: auto; font-weight: 600; }
+
+    /* =========================================================
+       7. HERO EDITORIAL
+       ========================================================= */
+    .hero { padding-top: calc(var(--nav-h) + 56px); padding-bottom: clamp(3rem, 7vw, 6rem); position: relative; overflow: hidden; }
+    .hero__grid { display: grid; gap: 3rem; align-items: center; }
+    @media (min-width: 960px) { .hero__grid { grid-template-columns: 1.05fr .95fr; gap: 4rem; } }
+    .hero__badge { display: inline-flex; align-items: center; gap: .6rem; padding: .45rem .95rem .45rem .5rem; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); font-size: .8rem; font-weight: 500; }
+    .hero__badge .dot { width: 22px; height: 22px; border-radius: 50%; background: rgba(224, 90, 71, .12); display: grid; place-items: center; }
+    .hero__badge .dot::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--coral); animation: pulse 1.8s infinite; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(224, 90, 71, .5); } 70% { box-shadow: 0 0 0 10px rgba(224, 90, 71, 0); } 100% { box-shadow: 0 0 0 0 rgba(224, 90, 71, 0); } }
+    .hero__title { font-size: clamp(3rem, 11vw, 6.6rem); margin-top: 1.4rem; line-height: .98; }
+    .hero__title em { font-style: italic; font-weight: 300; color: var(--coral); }
+    .hero__title .accent-petal { color: var(--petal); }
+    .hero__sub { margin-top: 1.5rem; font-size: clamp(1.02rem, 1.7vw, 1.2rem); color: var(--stone); max-width: 46ch; }
+    .hero__ctas { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+    .hero__meta { display: flex; flex-wrap: wrap; gap: 1.4rem; margin-top: 2.4rem; font-size: .85rem; color: var(--stone); }
+    .hero__meta span { display: inline-flex; align-items: center; gap: .45rem; }
+    .hero__meta svg { width: 18px; height: 18px; color: var(--coral); }
+
+    .hero__visual { position: relative; max-width: 520px; margin-inline: auto; width: 100%; }
+    .arch {
+      position: relative; aspect-ratio: 4 / 5; border-radius: 999px 999px var(--radius-lg) var(--radius-lg);
+      overflow: hidden; background: #e9e1d4; box-shadow: var(--shadow-lg);
+    }
+    .arch img { width: 100%; height: 115%; object-fit: cover; will-change: transform; }
+    .arch-frame {
+      position: absolute; inset: -14px; border: 1px solid var(--gold); border-radius: 999px 999px 34px 34px; pointer-events: none;
+      animation: breathe 7s var(--ease-in-out) infinite;
+    }
+    @keyframes breathe { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.015) rotate(.6deg); } }
+    .float-card {
+      position: absolute; background: rgba(255, 255, 255, .9); border: 1px solid var(--border);
+      -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+      border-radius: var(--radius); padding: .9rem 1.05rem; box-shadow: var(--shadow);
+      display: flex; align-items: center; gap: .8rem; font-size: .82rem;
+      animation: floaty 6s var(--ease-in-out) infinite;
+    }
+    .float-card strong { display: block; font-size: .95rem; }
+    .float-card small { color: var(--stone); }
+    .float-card--express { left: -6%; bottom: 12%; }
+    .float-card--rating { right: -4%; top: 14%; animation-delay: -3s; }
+    .float-card .ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--forest); color: var(--gold); flex-shrink: 0; }
+    .float-card .ico svg { width: 20px; height: 20px; }
+    .countdown { font-variant-numeric: tabular-nums; color: var(--coral); font-weight: 700; }
+    @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    @media (max-width: 520px) { .float-card--express { left: 0; } .float-card--rating { right: 0; } }
+
+    /* Elementos botánicos decorativos */
+    .botanic { position: absolute; pointer-events: none; color: var(--forest); opacity: .1; z-index: 0; }
+    .botanic svg { width: 100%; height: 100%; animation: sway 9s var(--ease-in-out) infinite; transform-origin: 50% 100%; }
+    .botanic--1 { width: 220px; height: 320px; top: 90px; left: -70px; }
+    .botanic--2 { width: 160px; height: 240px; bottom: -30px; right: 38%; opacity: .07; }
+    .botanic--3 { width: 260px; height: 360px; top: 40px; right: -90px; color: var(--gold); opacity: .25; }
+    .botanic--3 svg { animation-duration: 12s; animation-delay: -4s; }
+    @keyframes sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+    .petal-float { position: absolute; width: 18px; height: 18px; border-radius: 0 100% 0 100%; background: var(--petal); opacity: .5; pointer-events: none; animation: drift 14s linear infinite; }
+    @keyframes drift {
+      0% { transform: translate(0, -10vh) rotate(0); opacity: 0; }
+      10% { opacity: .55; }
+      100% { transform: translate(60px, 110vh) rotate(540deg); opacity: 0; }
+    }
+
+    /* Marquesina */
+    .marquee { background: var(--forest); color: var(--cream-on-dark); overflow: hidden; padding-block: 1.05rem; transform: rotate(-1.2deg); margin-block: 1rem -1rem; position: relative; z-index: 2; }
+    .marquee__track { display: flex; gap: 2.5rem; width: max-content; animation: marquee 32s linear infinite; }
+    .marquee:hover .marquee__track { animation-play-state: paused; }
+    .marquee__item { font-family: var(--font-serif); font-size: clamp(1.2rem, 2.8vw, 1.8rem); font-style: italic; display: flex; align-items: center; gap: 2.5rem; white-space: nowrap; }
+    .marquee__item::after { content: "✿"; color: var(--gold); font-style: normal; font-size: .8em; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+
+    /* =========================================================
+       8. MÉTRICAS (count-up)
+       ========================================================= */
+    .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+    @media (min-width: 800px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+    .stat { background: var(--surface); padding: clamp(1.4rem, 3vw, 2.2rem); transition: background .4s; }
+    .stat:hover { background: #fffdf9; }
+    .stat__num { font-family: var(--font-serif); font-size: clamp(2.4rem, 6vw, 3.6rem); line-height: 1; letter-spacing: -.03em; }
+    .stat__num small { font-size: .45em; color: var(--coral); margin-left: .15em; }
+    .stat__label { color: var(--stone); font-size: .86rem; margin-top: .5rem; }
+
+    /* =========================================================
+       9. OCASIONES
+       ========================================================= */
+    .occasions { display: grid; grid-auto-flow: column; grid-auto-columns: 72%; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 1rem; scrollbar-width: none; }
+    .occasions::-webkit-scrollbar { display: none; }
+    @media (min-width: 640px) { .occasions { grid-auto-columns: 42%; } }
+    @media (min-width: 1000px) { .occasions { grid-auto-flow: row; grid-template-columns: repeat(6, 1fr); overflow: visible; } }
+    .occasion {
+      position: relative; scroll-snap-align: start; aspect-ratio: 3 / 4.2; border-radius: var(--radius-lg); overflow: hidden;
+      text-align: left; color: #fff; isolation: isolate; background: #ddd;
+      transition: transform .6s var(--ease-out), box-shadow .6s var(--ease-out);
+    }
+    @media (min-width: 1000px) { .occasion:nth-child(even) { transform: translateY(32px); } .occasion:nth-child(even):hover { transform: translateY(22px); } }
+    .occasion:hover { transform: translateY(-10px); box-shadow: var(--shadow-lg); }
+    .occasion img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform 1.4s var(--ease-out); }
+    .occasion:hover img { transform: scale(1.1); }
+    .occasion::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 35%, rgba(19, 42, 30, .88)); transition: opacity .5s; }
+    .occasion__body { position: absolute; left: 1rem; right: 1rem; bottom: 1rem; }
+    .occasion__num { font-size: .7rem; letter-spacing: .2em; opacity: .75; }
+    .occasion__name { font-family: var(--font-serif); font-size: 1.45rem; line-height: 1.05; margin-top: .3rem; display: block; }
+    .occasion__cta { display: inline-flex; align-items: center; gap: .35rem; margin-top: .6rem; font-size: .78rem; font-weight: 600; opacity: 0; transform: translateY(8px); transition: opacity .4s, transform .5s var(--ease-out); }
+    .occasion:hover .occasion__cta, .occasion:focus-visible .occasion__cta { opacity: 1; transform: none; }
+    @media (hover: none) { .occasion__cta { opacity: 1; transform: none; } }
+
+    /* =========================================================
+       10. CATÁLOGO
+       ========================================================= */
+    .filters { display: grid; gap: 1.1rem; margin-bottom: 2rem; }
+    .filters > *, .filters__bottom > * { min-width: 0; }
+    .filter-row { display: flex; gap: .5rem; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+    .filter-row::-webkit-scrollbar { display: none; }
+    .filter-label { font-size: .72rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--stone); margin-bottom: .55rem; }
+    .tabs { position: relative; display: inline-flex; padding: 4px; border: 1px solid var(--border); background: var(--surface); border-radius: 999px; }
+    .tab { position: relative; z-index: 1; padding: .55rem 1rem; border-radius: 999px; font-size: .85rem; font-weight: 500; white-space: nowrap; transition: color .4s; }
+    .tab[aria-selected="true"] { color: #fff; }
+    .tabs__indicator { position: absolute; top: 4px; bottom: 4px; left: 0; border-radius: 999px; background: var(--forest); transition: transform .55s var(--ease-out), width .55s var(--ease-out); z-index: 0; }
+    .chip { display: inline-flex; align-items: center; gap: .5rem; padding: .5rem .95rem; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-size: .84rem; white-space: nowrap; transition: border-color .3s, background .3s, transform .4s var(--ease-spring); }
+    .chip:hover { border-color: var(--ink); }
+    .chip:active { transform: scale(.94); }
+    .chip[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .chip .swatch { width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08); }
+    .filters__bottom { display: grid; gap: 1.1rem; }
+    @media (min-width: 860px) { .filters__bottom { grid-template-columns: 1fr 320px; align-items: end; } }
+    .range { display: grid; gap: .4rem; }
+    .range__top { display: flex; justify-content: space-between; font-size: .85rem; }
+    .range__top output { font-weight: 700; color: var(--coral); }
+    input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--coral) var(--p, 100%), var(--border) var(--p, 100%)); outline: none; }
+    input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 2px solid var(--coral); box-shadow: var(--shadow-sm); cursor: grab; transition: transform .3s var(--ease-spring); }
+    input[type="range"]::-webkit-slider-thumb:active { transform: scale(1.25); }
+    input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 2px solid var(--coral); cursor: grab; }
+    .catalog-meta { display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-size: .88rem; color: var(--stone); margin-bottom: 1.2rem; flex-wrap: wrap; }
+    .link-btn { font-weight: 600; color: var(--coral); border-bottom: 1px solid transparent; transition: border-color .3s; }
+    .link-btn:hover { border-color: currentColor; }
+
+    .products { display: grid; grid-template-columns: 1fr; gap: 1.4rem; }
+    @media (min-width: 560px) { .products { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1000px) { .products { grid-template-columns: repeat(3, 1fr); gap: 1.8rem; } }
+    .product {
+      position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: .7rem .7rem 1.2rem; transform-style: preserve-3d;
+      transition: transform .6s var(--ease-out), box-shadow .6s var(--ease-out), opacity .5s, border-color .4s;
+      animation: cardIn .7s var(--ease-out) both;
+    }
+    .product:hover { box-shadow: var(--shadow-lg); border-color: transparent; }
+    @keyframes cardIn { from { opacity: 0; transform: translateY(26px) scale(.97); } to { opacity: 1; transform: none; } }
+    .product__media { position: relative; aspect-ratio: 4 / 4.6; border-radius: calc(var(--radius-lg) - 8px); overflow: hidden; background: #efe8dd; }
+    .product__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.6s var(--ease-out), opacity .7s var(--ease-out); }
+    .product__media .img-alt { opacity: 0; transform: scale(1.08); }
+    .product:hover .img-main { transform: scale(1.08); opacity: 0; }
+    .product:hover .img-alt { opacity: 1; transform: scale(1.02); }
+    .product__tag { position: absolute; top: .8rem; left: .8rem; z-index: 2; padding: .3rem .7rem; border-radius: 999px; background: rgba(255, 255, 255, .92); font-size: .7rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+    .product__tag--hot { background: var(--coral); color: #fff; }
+    .product__fav { position: absolute; top: .6rem; right: .6rem; z-index: 2; width: 40px; height: 40px; border-radius: 50%; background: rgba(255, 255, 255, .92); display: grid; place-items: center; transition: transform .4s var(--ease-spring); }
+    .product__fav svg { width: 18px; height: 18px; transition: fill .3s, color .3s; }
+    .product__fav[aria-pressed="true"] svg { fill: var(--petal); color: var(--petal); }
+    .product__fav:active { transform: scale(.8); }
+    .product__fav.pop { animation: bump .5s var(--ease-spring); }
+    .product__quick { position: absolute; left: .7rem; right: .7rem; bottom: .7rem; z-index: 2; display: flex; gap: .5rem; transform: translateY(120%); opacity: 0; transition: transform .6s var(--ease-out), opacity .4s; }
+    .product:hover .product__quick, .product:focus-within .product__quick { transform: none; opacity: 1; }
+    @media (hover: none) { .product__quick { transform: none; opacity: 1; } }
+    .product__quick .btn { flex: 1; min-height: 44px; font-size: .82rem; padding: .5rem .8rem; }
+    .product__body { padding: 1rem .5rem 0; }
+    .product__top { display: flex; justify-content: space-between; align-items: baseline; gap: .8rem; }
+    .product__name { font-size: 1.45rem; line-height: 1.1; }
+    .product__price { font-weight: 700; font-size: 1.05rem; white-space: nowrap; transition: color .3s; }
+    .product__price.flash { animation: priceFlash .5s var(--ease-out); }
+    @keyframes priceFlash { 0% { transform: translateY(-6px); opacity: 0; color: var(--coral); } 100% { transform: none; opacity: 1; } }
+    .product__flowers { color: var(--stone); font-size: .86rem; margin-top: .35rem; }
+    .sizes { display: flex; gap: .35rem; margin-top: .9rem; }
+    .size-btn { flex: 1; padding: .45rem .3rem; border: 1px solid var(--border); border-radius: 10px; font-size: .76rem; font-weight: 600; transition: all .35s var(--ease-out); }
+    .size-btn:hover { border-color: var(--ink); }
+    .size-btn[aria-pressed="true"] { background: var(--forest); border-color: var(--forest); color: #fff; }
+    .empty-state { grid-column: 1 / -1; text-align: center; padding: 4rem 1rem; border: 1px dashed var(--border); border-radius: var(--radius-lg); animation: fadeUp .6s var(--ease-out); }
+    .empty-state h3 { font-size: 1.8rem; }
+    .empty-state p { color: var(--stone); margin: .6rem 0 1.4rem; }
+
+    /* =========================================================
+       11. MODAL (personalización) y DRAWER (carrito)
+       ========================================================= */
+    .overlay { position: fixed; inset: 0; z-index: 300; background: rgba(19, 42, 30, .45); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); opacity: 0; visibility: hidden; transition: opacity .5s var(--ease-out), visibility 0s .5s; }
+    .overlay.is-open { opacity: 1; visibility: visible; transition-delay: 0s; }
+    .modal {
+      position: fixed; z-index: 310; left: 0; right: 0; bottom: 0; max-height: 94dvh; overflow: auto;
+      background: var(--bg); border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      transform: translateY(100%); visibility: hidden;
+      transition: transform .7s var(--ease-out), visibility 0s .7s;
+    }
+    .modal.is-open { transform: none; visibility: visible; transition-delay: 0s; }
+    @media (min-width: 900px) {
+      .modal { left: 50%; top: 50%; bottom: auto; width: min(1080px, 94vw); max-height: 90vh; border-radius: var(--radius-lg); transform: translate(-50%, -46%) scale(.96); opacity: 0; transition: transform .6s var(--ease-out), opacity .4s, visibility 0s .6s; }
+      .modal.is-open { transform: translate(-50%, -50%); opacity: 1; }
+    }
+    .modal__close { position: sticky; top: .8rem; float: right; margin: .8rem .8rem 0 0; z-index: 5; background: var(--surface); border: 1px solid var(--border); }
+    .modal__close:hover { transform: rotate(90deg); background: var(--surface); }
+    .modal__close { transition: transform .5s var(--ease-out); }
+    .modal__grid { display: grid; }
+    @media (min-width: 900px) { .modal__grid { grid-template-columns: 1fr 1.1fr; } }
+    .modal__media { position: relative; aspect-ratio: 1 / 1; background: #eee; overflow: hidden; }
+    @media (min-width: 900px) { .modal__media { aspect-ratio: auto; min-height: 100%; } }
+    .modal__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: kenburns 14s var(--ease-in-out) infinite alternate; }
+    @keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.1) translate(-2%, -1%); } }
+    .modal__content { padding: clamp(1.3rem, 4vw, 2.4rem); display: grid; gap: 1.4rem; align-content: start; }
+    .modal__title { font-size: clamp(2rem, 5vw, 2.8rem); }
+    .field-group { display: grid; gap: .6rem; }
+    .field-group > .label { font-size: .74rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--stone); }
+    .option-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+    .option-grid--2 { grid-template-columns: repeat(2, 1fr); }
+    .opt { position: relative; }
+    .opt input { position: absolute; opacity: 0; pointer-events: none; }
+    .opt span { display: grid; gap: .1rem; padding: .75rem .8rem; border: 1px solid var(--border); background: var(--surface); border-radius: 14px; font-size: .86rem; cursor: pointer; transition: all .35s var(--ease-out); height: 100%; }
+    .opt span b { font-weight: 600; }
+    .opt span small { color: var(--stone); font-size: .76rem; }
+    .opt span:hover { border-color: var(--ink); transform: translateY(-2px); }
+    .opt input:checked + span { border-color: var(--forest); background: var(--forest); color: #fff; box-shadow: var(--shadow); }
+    .opt input:checked + span small { color: rgba(255, 255, 255, .7); }
+    .opt input:focus-visible + span { outline: 2px solid var(--coral); outline-offset: 2px; }
+    .opt .emoji { font-size: 1.2rem; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+    .input, .textarea, .select {
+      width: 100%; padding: .85rem 1rem; border-radius: 14px; border: 1px solid var(--border); background: var(--surface);
+      transition: border-color .3s, box-shadow .3s; font-size: .95rem;
+    }
+    .input:focus, .textarea:focus, .select:focus { outline: 0; border-color: var(--coral); box-shadow: 0 0 0 4px rgba(224, 90, 71, .12); }
+    .textarea { resize: vertical; min-height: 92px; }
+    .char-count { font-size: .75rem; color: var(--stone); text-align: right; }
+
+    /* Tarjeta dedicatoria — vista previa en vivo */
+    .card-preview {
+      position: relative; padding: 1.6rem 1.4rem 1.4rem; border-radius: 16px; background: #fffdf8;
+      border: 1px solid var(--border); box-shadow: var(--shadow-sm); min-height: 160px;
+      background-image: radial-gradient(circle at 90% 10%, rgba(198, 156, 109, .15), transparent 40%);
+      transform: rotate(-1deg); transition: transform .6s var(--ease-out);
+    }
+    .card-preview:hover { transform: rotate(0) scale(1.01); }
+    .card-preview::before { content: "❀"; position: absolute; top: .7rem; right: 1rem; color: var(--gold); font-size: 1.3rem; }
+    .card-preview__to { font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+    .card-preview__msg { font-family: var(--font-serif); font-style: italic; font-size: 1.25rem; line-height: 1.35; margin-top: .5rem; word-break: break-word; min-height: 2.6em; }
+    .card-preview__msg.is-empty { color: #b8b0a5; }
+    .card-preview__from { text-align: right; margin-top: .8rem; font-size: .9rem; color: var(--stone); }
+    .card-preview .caret { display: inline-block; width: 1px; height: 1.1em; background: var(--coral); vertical-align: -2px; margin-left: 2px; animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .modal__footer { position: sticky; bottom: 0; background: linear-gradient(180deg, rgba(250, 247, 242, 0), var(--bg) 30%); padding-top: 1rem; display: flex; align-items: center; gap: 1rem; }
+    .total-box { display: grid; }
+    .total-box small { color: var(--stone); font-size: .76rem; }
+    .total-box strong { font-family: var(--font-serif); font-size: 1.8rem; line-height: 1; font-weight: 500; }
+    .modal__footer .btn { flex: 1; }
+
+    .drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; z-index: 320; width: min(440px, 100vw);
+      background: var(--bg); display: flex; flex-direction: column; box-shadow: var(--shadow-lg);
+      transform: translateX(105%); visibility: hidden; transition: transform .7s var(--ease-out), visibility 0s .7s;
+    }
+    .drawer.is-open { transform: none; visibility: visible; transition-delay: 0s; }
+    .drawer__head { display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 1.3rem; border-bottom: 1px solid var(--border); }
+    .drawer__head h2 { font-size: 1.8rem; }
+    .drawer__head h2 sup { font-family: var(--font-sans); font-size: .8rem; color: var(--coral); }
+    .ship-progress { padding: 1rem 1.3rem; border-bottom: 1px solid var(--border); font-size: .84rem; }
+    .ship-progress__bar { height: 5px; border-radius: 5px; background: var(--border); margin-top: .55rem; overflow: hidden; }
+    .ship-progress__bar span { display: block; height: 100%; background: linear-gradient(90deg, var(--coral), var(--gold)); transform-origin: left; transition: transform .8s var(--ease-out); }
+    .drawer__items { flex: 1; overflow: auto; padding: 1rem 1.3rem; display: grid; gap: .9rem; align-content: start; }
+    .cart-item { display: grid; grid-template-columns: 78px 1fr; gap: .9rem; padding: .7rem; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; animation: slideIn .55s var(--ease-out) both; transition: opacity .4s, transform .5s var(--ease-out); }
+    .cart-item.is-removing { opacity: 0; transform: translateX(40px); }
+    @keyframes slideIn { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: none; } }
+    .cart-item img { width: 78px; height: 92px; object-fit: cover; border-radius: 12px; }
+    .cart-item__thumb-svg { width: 78px; height: 92px; border-radius: 12px; background: #f3ede3; display: grid; place-items: center; }
+    .cart-item__name { font-family: var(--font-serif); font-size: 1.12rem; line-height: 1.1; }
+    .cart-item__meta { font-size: .76rem; color: var(--stone); margin-top: .2rem; }
+    .cart-item__row { display: flex; align-items: center; justify-content: space-between; margin-top: .55rem; }
+    .qty { display: inline-flex; align-items: center; border: 1px solid var(--border); border-radius: 999px; }
+    .qty button { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-size: 1rem; transition: background .25s; }
+    .qty button:hover { background: var(--bg); }
+    .qty span { min-width: 22px; text-align: center; font-weight: 600; font-size: .88rem; }
+    .cart-item__price { font-weight: 700; }
+    .cart-item__remove { font-size: .74rem; color: var(--stone); text-decoration: underline; margin-top: .35rem; }
+    .cart-item__remove:hover { color: var(--coral); }
+    .drawer__empty { text-align: center; padding: 3rem 1rem; color: var(--stone); animation: fadeUp .6s var(--ease-out); }
+    .drawer__empty svg { width: 90px; height: 90px; margin: 0 auto 1rem; color: var(--gold); }
+    .drawer__empty h3 { color: var(--ink); font-size: 1.6rem; margin-bottom: .4rem; }
+    .drawer__foot { padding: 1.2rem 1.3rem calc(1.2rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--border); display: grid; gap: .5rem; background: var(--surface); }
+    .sum-row { display: flex; justify-content: space-between; font-size: .9rem; color: var(--stone); }
+    .sum-row--total { color: var(--ink); font-size: 1.1rem; font-weight: 700; margin-top: .3rem; }
+
+    /* Confirmación de compra */
+    .success { position: fixed; inset: 0; z-index: 400; display: grid; place-items: center; padding: 1.5rem; background: var(--forest); color: var(--cream-on-dark); text-align: center; clip-path: circle(0% at 50% 50%); visibility: hidden; transition: clip-path .9s var(--ease-in-out), visibility 0s .9s; }
+    .success.is-open { clip-path: circle(150% at 50% 50%); visibility: visible; transition-delay: 0s; }
+    .success svg { width: 110px; height: 110px; margin: 0 auto 1.4rem; }
+    .success circle { fill: none; stroke: var(--gold); stroke-width: 2; stroke-dasharray: 320; stroke-dashoffset: 320; }
+    .success path { fill: none; stroke: var(--cream-on-dark); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 80; stroke-dashoffset: 80; }
+    .success.is-open circle { animation: draw 1s .5s var(--ease-out) forwards; }
+    .success.is-open path { animation: draw .6s 1.3s var(--ease-out) forwards; }
+    .success h2 { font-size: clamp(2.4rem, 7vw, 4rem); }
+    .success p { color: rgba(243, 237, 227, .75); margin: 1rem auto 2rem; max-width: 44ch; }
+    .success .order-id { font-family: var(--font-sans); letter-spacing: .2em; color: var(--gold); font-size: .8rem; }
+    .confetti { position: fixed; width: 10px; height: 14px; border-radius: 0 100% 0 100%; pointer-events: none; z-index: 410; }
+
+    /* Toast */
+    .toast { position: fixed; left: 50%; bottom: 1.4rem; z-index: 500; transform: translate(-50%, 140%); background: var(--ink); color: #fff; padding: .8rem 1.1rem .8rem .8rem; border-radius: 999px; display: flex; align-items: center; gap: .7rem; font-size: .88rem; box-shadow: var(--shadow-lg); transition: transform .6s var(--ease-spring); max-width: calc(100vw - 2rem); }
+    .toast.is-show { transform: translate(-50%, 0); }
+    .toast .t-ico { width: 28px; height: 28px; border-radius: 50%; background: var(--coral); display: grid; place-items: center; flex-shrink: 0; }
+
+    /* =========================================================
+       12. ARMA TU RAMO (configurador)
+       ========================================================= */
+    .builder { display: grid; gap: 2rem; }
+    @media (min-width: 980px) { .builder { grid-template-columns: 1.15fr .85fr; gap: 3rem; align-items: start; } }
+    .steps-nav { display: flex; gap: .4rem; margin-bottom: 1.6rem; }
+    .step-pill { flex: 1; text-align: left; padding: .8rem .9rem; border-radius: 16px; border: 1px solid rgba(243, 237, 227, .16); color: rgba(243, 237, 227, .6); font-size: .8rem; transition: all .45s var(--ease-out); position: relative; overflow: hidden; }
+    .step-pill b { display: block; font-family: var(--font-serif); font-size: 1.15rem; font-weight: 400; color: rgba(243, 237, 227, .85); }
+    .step-pill[aria-current="step"] { background: rgba(243, 237, 227, .08); border-color: var(--gold); color: var(--gold); }
+    .step-pill.is-done { border-color: rgba(198, 156, 109, .5); }
+    .step-pill.is-done::after { content: "✓"; position: absolute; top: .6rem; right: .8rem; color: var(--gold); }
+    .steps-viewport { position: relative; overflow: hidden; }
+    .step-panel { display: none; }
+    .step-panel.is-active { display: block; animation: stepIn .7s var(--ease-out) both; }
+    .step-panel.is-back { animation-name: stepBack; }
+    @keyframes stepIn { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
+    @keyframes stepBack { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: none; } }
+    .step-title { font-size: clamp(1.6rem, 3.5vw, 2.2rem); color: var(--cream-on-dark); margin-bottom: .4rem; }
+    .step-hint { color: rgba(243, 237, 227, .6); font-size: .9rem; margin-bottom: 1.2rem; }
+    .flower-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .7rem; }
+    @media (min-width: 640px) { .flower-grid { grid-template-columns: repeat(3, 1fr); } }
+    .flower-opt { position: relative; text-align: left; padding: 1rem; border-radius: 18px; border: 1px solid rgba(243, 237, 227, .14); background: rgba(243, 237, 227, .03); color: var(--cream-on-dark); transition: all .45s var(--ease-out); }
+    .flower-opt:hover { border-color: rgba(243, 237, 227, .4); transform: translateY(-3px); }
+    .flower-opt[aria-pressed="true"] { border-color: var(--gold); background: rgba(198, 156, 109, .12); }
+    .flower-opt .bloom { width: 34px; height: 34px; border-radius: 50%; margin-bottom: .7rem; transition: transform .6s var(--ease-spring); box-shadow: 0 0 0 4px rgba(255, 255, 255, .06); }
+    .flower-opt[aria-pressed="true"] .bloom { transform: scale(1.15) rotate(20deg); }
+    .flower-opt b { display: block; font-weight: 600; font-size: .92rem; }
+    .flower-opt small { color: rgba(243, 237, 227, .55); font-size: .78rem; }
+    .flower-opt .check { position: absolute; top: .8rem; right: .8rem; width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(243, 237, 227, .3); display: grid; place-items: center; font-size: .7rem; transition: all .35s; }
+    .flower-opt[aria-pressed="true"] .check { background: var(--gold); border-color: var(--gold); color: var(--forest); }
+    .stem-control { display: flex; align-items: center; justify-content: space-between; margin-top: 1.2rem; padding: .9rem 1rem; border-radius: 16px; background: rgba(243, 237, 227, .05); color: var(--cream-on-dark); font-size: .9rem; }
+    .stem-control .qty { border-color: rgba(243, 237, 227, .2); }
+    .stem-control .qty button:hover { background: rgba(243, 237, 227, .1); }
+    .sub-label { color: var(--gold); font-size: .74rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; margin: 1.4rem 0 .7rem; }
+    .dark-opts .opt span { background: rgba(243, 237, 227, .03); border-color: rgba(243, 237, 227, .14); color: var(--cream-on-dark); }
+    .dark-opts .opt span small { color: rgba(243, 237, 227, .55); }
+    .dark-opts .opt span:hover { border-color: rgba(243, 237, 227, .45); }
+    .dark-opts .opt input:checked + span { background: var(--cream-on-dark); color: var(--forest); border-color: var(--cream-on-dark); }
+    .dark-opts .opt input:checked + span small { color: var(--stone); }
+    .palette-dots { display: flex; gap: 3px; margin-top: .3rem; }
+    .palette-dots i { width: 14px; height: 14px; border-radius: 50%; display: block; }
+    .builder .input, .builder .textarea { background: rgba(243, 237, 227, .05); border-color: rgba(243, 237, 227, .18); color: var(--cream-on-dark); }
+    .builder .input::placeholder, .builder .textarea::placeholder { color: rgba(243, 237, 227, .4); }
+    .step-actions { display: flex; justify-content: space-between; gap: .8rem; margin-top: 1.8rem; }
+    .btn--outline-light { --btn-bg: transparent; --btn-fg: var(--cream-on-dark); --btn-fill: var(--cream-on-dark); border: 1px solid rgba(243, 237, 227, .35); }
+    @media (hover: hover) { .btn--outline-light:hover { color: var(--forest); } }
+    .builder-error { color: #ffb4a8; font-size: .85rem; min-height: 1.3em; margin-top: .6rem; }
+
+    .summary { position: relative; border-radius: var(--radius-lg); background: var(--cream-on-dark); color: var(--ink); padding: 1.4rem; overflow: hidden; }
+    @media (min-width: 980px) { .summary { position: sticky; top: calc(var(--nav-h) + 40px); } }
+    .bouquet-stage { position: relative; aspect-ratio: 1 / 1; border-radius: 20px; background: radial-gradient(circle at 50% 40%, #fff, #efe6d8); overflow: hidden; display: grid; place-items: center; }
+    .bouquet-stage svg { width: 92%; height: 92%; overflow: visible; }
+    .bouquet-stage .bloom-g { transform-box: fill-box; transform-origin: center; animation: bloomIn .8s var(--ease-spring) both; }
+    .bouquet-stage .leaf-g { transform-box: fill-box; transform-origin: bottom center; animation: leafIn .9s var(--ease-out) both; }
+    @keyframes bloomIn { from { transform: scale(0) rotate(-40deg); opacity: 0; } to { transform: none; opacity: 1; } }
+    @keyframes leafIn { from { transform: scaleY(0); opacity: 0; } to { transform: none; opacity: 1; } }
+    .stage-empty { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: var(--stone); font-size: .9rem; padding: 2rem; }
+    .summary__list { display: grid; gap: .45rem; margin-top: 1.1rem; font-size: .88rem; }
+    .summary__list li { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px dashed var(--border); padding-bottom: .45rem; animation: fadeUp .4s var(--ease-out) both; }
+    .summary__list li span:first-child { color: var(--stone); }
+    .summary__total { display: flex; justify-content: space-between; align-items: end; margin-top: 1rem; }
+    .summary__total strong { font-family: var(--font-serif); font-size: 2.3rem; font-weight: 500; line-height: 1; }
+
+    /* =========================================================
+       13. SUSCRIPCIONES Y EVENTOS
+       ========================================================= */
+    .freq-toggle { display: inline-flex; }
+    .plans { display: grid; gap: 1.2rem; margin-top: 2rem; }
+    @media (min-width: 900px) { .plans { grid-template-columns: repeat(3, 1fr); align-items: stretch; } }
+    .plan { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2rem 1.6rem; display: flex; flex-direction: column; gap: 1.2rem; transition: transform .6s var(--ease-out), box-shadow .6s var(--ease-out); overflow: hidden; }
+    .plan:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+    .plan--featured { background: var(--forest); color: var(--cream-on-dark); border-color: var(--forest); }
+    @media (min-width: 900px) { .plan--featured { transform: scale(1.03); } .plan--featured:hover { transform: scale(1.03) translateY(-8px); } }
+    .plan__badge { position: absolute; top: 1.2rem; right: 1.2rem; padding: .3rem .7rem; border-radius: 999px; background: var(--gold); color: var(--forest); font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .plan__name { font-size: 2rem; }
+    .plan__desc { font-size: .9rem; color: var(--stone); }
+    .plan--featured .plan__desc { color: rgba(243, 237, 227, .7); }
+    .plan__price { display: flex; align-items: baseline; gap: .3rem; }
+    .plan__price strong { font-family: var(--font-serif); font-size: 3rem; font-weight: 500; line-height: 1; display: inline-block; }
+    .plan__price strong.swap { animation: priceFlash .5s var(--ease-out); }
+    .plan__price span { color: var(--stone); font-size: .85rem; }
+    .plan--featured .plan__price span { color: rgba(243, 237, 227, .6); }
+    .plan__list { display: grid; gap: .6rem; font-size: .9rem; }
+    .plan__list li { display: flex; gap: .6rem; }
+    .plan__list li::before { content: "✿"; color: var(--coral); }
+    .plan--featured .plan__list li::before { color: var(--gold); }
+    .plan .btn { margin-top: auto; }
+
+    .events { margin-top: clamp(4rem, 8vw, 6rem); display: grid; border-radius: var(--radius-lg); overflow: hidden; background: var(--forest); color: var(--cream-on-dark); }
+    @media (min-width: 900px) { .events { grid-template-columns: 1fr 1fr; } }
+    .events__media { position: relative; min-height: 320px; overflow: hidden; }
+    .events__media img { position: absolute; inset: 0; width: 100%; height: 120%; object-fit: cover; will-change: transform; }
+    .events__body { padding: clamp(1.6rem, 4vw, 3rem); display: grid; gap: 1.2rem; }
+    .events__body .section-title { font-size: clamp(2rem, 5vw, 3.2rem); }
+    .events form { display: grid; gap: .7rem; }
+    .events .input, .events .select, .events .textarea { background: rgba(243, 237, 227, .06); border-color: rgba(243, 237, 227, .18); color: var(--cream-on-dark); }
+    .events .input::placeholder, .events .textarea::placeholder { color: rgba(243, 237, 227, .45); }
+    .events .select option { color: var(--ink); }
+    .events input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1); }
+
+    /* =========================================================
+       14. CUIDADOS (acordeón) Y TESTIMONIOS
+       ========================================================= */
+    .care-grid { display: grid; gap: 2.5rem; }
+    @media (min-width: 960px) { .care-grid { grid-template-columns: .9fr 1.1fr; gap: 4rem; } }
+    .accordion { border-top: 1px solid var(--border); }
+    .acc-item { border-bottom: 1px solid var(--border); }
+    .acc-trigger { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.35rem 0; text-align: left; font-family: var(--font-serif); font-size: clamp(1.2rem, 2.4vw, 1.5rem); transition: color .3s; }
+    .acc-trigger:hover { color: var(--coral); }
+    .acc-trigger .num { font-family: var(--font-sans); font-size: .75rem; color: var(--gold); margin-right: .8rem; letter-spacing: .1em; }
+    .acc-icon { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border); display: grid; place-items: center; flex-shrink: 0; transition: transform .55s var(--ease-out), background .4s, border-color .4s; position: relative; }
+    .acc-icon::before, .acc-icon::after { content: ""; position: absolute; width: 12px; height: 1.5px; background: currentColor; transition: transform .5s var(--ease-out); }
+    .acc-icon::after { transform: rotate(90deg); }
+    .acc-item.is-open .acc-icon { transform: rotate(180deg); background: var(--coral); border-color: var(--coral); color: #fff; }
+    .acc-item.is-open .acc-icon::after { transform: rotate(0); }
+    .acc-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s var(--ease-out); }
+    .acc-item.is-open .acc-panel { grid-template-rows: 1fr; }
+    .acc-panel > div { overflow: hidden; }
+    .acc-panel p { padding: 0 3rem 1.4rem 0; color: var(--stone); opacity: 0; transform: translateY(-8px); transition: opacity .5s .1s, transform .6s var(--ease-out); }
+    .acc-item.is-open .acc-panel p { opacity: 1; transform: none; }
+    .care-visual { position: relative; border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 4 / 5; max-height: 640px; }
+    .care-visual img { width: 100%; height: 115%; object-fit: cover; will-change: transform; }
+    .care-visual__note { position: absolute; left: 1rem; right: 1rem; bottom: 1rem; background: rgba(255, 255, 255, .9); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-radius: var(--radius); padding: 1rem 1.2rem; font-size: .88rem; }
+    .care-visual__note strong { font-family: var(--font-serif); font-size: 1.2rem; font-weight: 500; display: block; }
+
+    .testimonials { margin-top: clamp(4rem, 8vw, 7rem); }
+    .t-track { display: grid; grid-auto-flow: column; grid-auto-columns: 88%; gap: 1.2rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: .5rem .2rem 1.4rem; scrollbar-width: none; }
+    .t-track::-webkit-scrollbar { display: none; }
+    @media (min-width: 700px) { .t-track { grid-auto-columns: 46%; } }
+    @media (min-width: 1100px) { .t-track { grid-auto-columns: calc((100% - 2.4rem) / 3); } }
+    .t-card { scroll-snap-align: start; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.8rem; display: flex; flex-direction: column; gap: 1.2rem; transition: transform .6s var(--ease-out), box-shadow .6s var(--ease-out); }
+    .t-card:hover { transform: translateY(-6px) rotate(-.4deg); box-shadow: var(--shadow); }
+    .stars { color: var(--gold); letter-spacing: .15em; }
+    .t-card blockquote { margin: 0; font-family: var(--font-serif); font-size: 1.22rem; line-height: 1.4; }
+    .t-author { display: flex; align-items: center; gap: .8rem; margin-top: auto; font-size: .88rem; }
+    .t-avatar { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: #fff; }
+    .t-author small { display: block; color: var(--stone); }
+    .t-controls { display: flex; gap: .5rem; }
+    .t-controls .icon-btn { border: 1px solid var(--border); background: var(--surface); }
+    .t-dots { display: flex; gap: .4rem; justify-content: center; }
+    .t-dots button { width: 8px; height: 8px; border-radius: 99px; background: var(--border); transition: width .5s var(--ease-out), background .4s; }
+    .t-dots button.is-active { width: 28px; background: var(--coral); }
+
+    /* =========================================================
+       15. FOOTER
+       ========================================================= */
+    .footer { background: var(--forest); color: var(--cream-on-dark); padding-top: clamp(4rem, 8vw, 6rem); position: relative; overflow: hidden; }
+    .footer__cta { display: grid; gap: 1.6rem; padding-bottom: 3.5rem; border-bottom: 1px solid rgba(243, 237, 227, .12); }
+    @media (min-width: 900px) { .footer__cta { grid-template-columns: 1.2fr 1fr; align-items: end; } }
+    .footer__cta > * { min-width: 0; }
+    .footer__cta h2 { font-size: clamp(2.2rem, 6vw, 4rem); }
+    .footer__cta h2 em { color: var(--gold); font-weight: 300; }
+    .newsletter { display: flex; gap: .5rem; padding: .4rem; border-radius: 999px; border: 1px solid rgba(243, 237, 227, .22); background: rgba(243, 237, 227, .04); transition: border-color .3s; }
+    .newsletter:focus-within { border-color: var(--gold); }
+    .newsletter input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; padding: 0 1rem; color: var(--cream-on-dark); }
+    .newsletter input::placeholder { color: rgba(243, 237, 227, .45); }
+    .gift-note { font-size: .84rem; color: rgba(243, 237, 227, .65); margin-top: .7rem; display: flex; gap: .5rem; align-items: center; }
+    .footer__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; padding-block: 3rem; }
+    @media (min-width: 900px) { .footer__grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; } }
+    .footer h3 { font-family: var(--font-sans); font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 1rem; }
+    .footer li { margin-bottom: .45rem; font-size: .92rem; color: rgba(243, 237, 227, .75); }
+    .footer a:not(.btn) { transition: color .3s; }
+    .footer a:not(.btn):hover { color: var(--gold); }
+    .footer__brand p { color: rgba(243, 237, 227, .65); font-size: .92rem; margin-top: 1rem; max-width: 34ch; }
+    .footer__brand .logo__sub { color: rgba(243, 237, 227, .55); }
+    .footer__brand { grid-column: 1 / -1; }
+    @media (min-width: 900px) { .footer__brand { grid-column: auto; } }
+    .btn--wa { --btn-bg: #25D366; --btn-fg: #0b3d1f; --btn-fill: var(--cream-on-dark); margin-top: 1.3rem; }
+    .footer__big { font-family: var(--font-serif); font-size: clamp(3.4rem, 15vw, 13rem); line-height: .8; letter-spacing: -.04em; color: rgba(243, 237, 227, .06); white-space: nowrap; text-align: center; user-select: none; padding-top: 1rem; }
+    .footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding-block: 1.4rem 2rem; font-size: .8rem; color: rgba(243, 237, 227, .5); border-top: 1px solid rgba(243, 237, 227, .12); }
+
+    .wa-float { position: fixed; right: 1rem; bottom: 1rem; z-index: 120; width: 56px; height: 56px; border-radius: 50%; background: #25D366; color: #fff; display: grid; place-items: center; box-shadow: var(--shadow-lg); transition: transform .5s var(--ease-spring); animation: waIn .8s 2.6s var(--ease-spring) both; }
+    .wa-float:hover { transform: scale(1.1) rotate(-8deg); }
+    .wa-float svg { width: 28px; height: 28px; }
+    @keyframes waIn { from { transform: scale(0); } to { transform: scale(1); } }
+
+    /* =========================================================
+       16. SCROLL REVEAL + TEXTO DIVIDIDO
+       ========================================================= */
+    .js [data-reveal] { opacity: 0; transform: translateY(36px); transition: opacity 1s var(--ease-out), transform 1.1s var(--ease-out); transition-delay: var(--d, 0s); }
+    .js [data-reveal="left"] { transform: translateX(-40px); }
+    .js [data-reveal="scale"] { transform: scale(.94); }
+    .js [data-reveal].is-visible { opacity: 1; transform: none; }
+    .split-word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+    .split-word > span { display: inline-block; transform: translateY(105%) rotate(4deg); transform-origin: left bottom; transition: transform 1.1s var(--ease-out); transition-delay: var(--wd, 0s); }
+    .is-visible .split-word > span, .split-word.is-visible > span { transform: none; }
+
+    /* =========================================================
+       17. PREFERS-REDUCED-MOTION
+       ========================================================= */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+      .js [data-reveal], .split-word > span { opacity: 1 !important; transform: none !important; }
+      .petal-float, .cursor, .cursor-dot { display: none !important; }
+      .marquee__track { animation: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <a href="#main" class="skip-link">Saltar al contenido</a>
+
+  <!-- ============ PRELOADER ============ -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <svg viewBox="0 0 120 120">
+        <g>
+          <path class="petal-path" d="M60 52 C48 30, 52 14, 60 8 C68 14, 72 30, 60 52Z" />
+          <path class="petal-path" d="M60 52 C80 44, 94 48, 98 58 C90 66, 74 64, 60 52Z" />
+          <path class="petal-path" d="M60 52 C40 44, 26 48, 22 58 C30 66, 46 64, 60 52Z" />
+          <path class="petal-path" d="M60 52 C74 64, 78 80, 70 88 C60 84, 56 70, 60 52Z" />
+          <path class="petal-path" d="M60 52 C46 64, 42 80, 50 88 C60 84, 64 70, 60 52Z" />
+        </g>
+        <path class="stem-path" d="M60 60 C62 80, 56 96, 60 118 M60 96 C68 90, 76 90, 82 94" />
+        <circle class="core" cx="60" cy="52" r="5" />
+      </svg>
+      <div class="preloader__brand">Atelier Botánico</div>
+      <div class="preloader__bar"><span></span></div>
+    </div>
+  </div>
+
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__label" id="cursorLabel"></span></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+  <!-- ============ NAVBAR ============ -->
+  <div class="nav-wrap" id="navWrap">
+    <header class="nav" role="banner">
+      <a href="#inicio" class="logo" aria-label="Atelier Botánico, ir al inicio">
+        <span class="logo__main">ATELIER BOTÁNICO</span>
+        <span class="logo__sub">// <b data-brand>Tu Florería</b></span>
+      </a>
+
+      <nav class="nav__links" aria-label="Navegación principal">
+        <a class="nav__link" href="#catalogo">Colección<svg viewBox="0 0 100 8" preserveAspectRatio="none"><path d="M1 5 C20 1, 35 8, 50 4 S80 1, 99 5" /></svg></a>
+        <a class="nav__link" href="#arma-tu-ramo">Arma tu ramo<svg viewBox="0 0 100 8" preserveAspectRatio="none"><path d="M1 5 C20 1, 35 8, 50 4 S80 1, 99 5" /></svg></a>
+        <a class="nav__link" href="#suscripciones">Suscripciones<svg viewBox="0 0 100 8" preserveAspectRatio="none"><path d="M1 5 C20 1, 35 8, 50 4 S80 1, 99 5" /></svg></a>
+        <a class="nav__link" href="#eventos">Eventos<svg viewBox="0 0 100 8" preserveAspectRatio="none"><path d="M1 5 C20 1, 35 8, 50 4 S80 1, 99 5" /></svg></a>
+        <a class="nav__link" href="#cuidados">Cuidados<svg viewBox="0 0 100 8" preserveAspectRatio="none"><path d="M1 5 C20 1, 35 8, 50 4 S80 1, 99 5" /></svg></a>
+      </nav>
+
+      <div class="nav__actions">
+        <label class="occasion-select">
+          <span class="sr-only">Filtro rápido por ocasión</span>
+          <select id="navOccasion" aria-label="Filtro rápido por ocasión">
+            <option value="todas">Comprar por ocasión</option>
+            <option value="amor">Amor y Aniversario</option>
+            <option value="cumpleanos">Cumpleaños</option>
+            <option value="gracias">Agradecimiento</option>
+            <option value="condolencias">Condolencias</option>
+            <option value="plantas">Plantas de Interior</option>
+            <option value="eventos">Eventos</option>
+          </select>
+        </label>
+        <button class="icon-btn" id="searchToggle" aria-label="Abrir buscador" aria-expanded="false" aria-controls="searchPanel" data-cursor-hover>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" stroke-linecap="round" /></svg>
+        </button>
+        <button class="icon-btn" id="cartToggle" aria-label="Abrir carrito" aria-controls="cartDrawer" data-cursor-hover>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9L5 8z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></svg>
+          <span class="cart-count" id="cartCount" aria-live="polite">0</span>
+        </button>
+        <button class="icon-btn burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
+          <span class="lines"><span></span><span></span></span>
+        </button>
+      </div>
+    </header>
+  </div>
+
+  <!-- Buscador desplegable -->
+  <div class="search-panel" id="searchPanel" role="dialog" aria-label="Buscador de arreglos">
+    <div class="search-field">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" stroke-linecap="round" /></svg>
+      <label for="searchInput" class="sr-only">Buscar arreglos o flores</label>
+      <input id="searchInput" type="search" placeholder="Busca rosas, peonías, girasoles…" autocomplete="off" />
+      <button class="icon-btn" id="searchClose" aria-label="Cerrar buscador"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" /></svg></button>
+    </div>
+    <div class="search-results" id="searchResults" aria-live="polite"><p class="search-hint">Sugerencias: <em>rosas</em>, <em>tulipanes</em>, <em>girasol</em>, <em>plantas</em>.</p></div>
+  </div>
+
+  <!-- Menú móvil -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <ul>
+      <li><a class="m-link" href="#catalogo">Colección</a></li>
+      <li><a class="m-link" href="#arma-tu-ramo">Arma tu ramo</a></li>
+      <li><a class="m-link" href="#suscripciones">Suscripciones</a></li>
+      <li><a class="m-link" href="#eventos">Eventos</a></li>
+      <li><a class="m-link" href="#cuidados">Cuidados</a></li>
+    </ul>
+    <label>
+      <span class="sr-only">Comprar por ocasión</span>
+      <select id="mobileOccasion">
+        <option value="todas">Comprar por ocasión</option>
+        <option value="amor">Amor y Aniversario</option>
+        <option value="cumpleanos">Cumpleaños</option>
+        <option value="gracias">Agradecimiento</option>
+        <option value="condolencias">Condolencias</option>
+        <option value="plantas">Plantas de Interior</option>
+        <option value="eventos">Eventos</option>
+      </select>
+    </label>
+    <div class="mobile-menu__foot" id="cfgMobileFoot"></div>
+  </div>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="inicio" aria-labelledby="heroTitle">
+      <div class="botanic botanic--1" data-parallax="-0.15" aria-hidden="true">
+        <svg viewBox="0 0 100 150" fill="currentColor"><path d="M50 150 C50 110 48 70 50 10" stroke="currentColor" stroke-width="1.5" fill="none" /><path d="M50 40 C30 30 18 34 10 44 C24 52 38 50 50 40Z" /><path d="M50 40 C70 30 82 34 90 44 C76 52 62 50 50 40Z" /><path d="M50 70 C28 60 14 66 6 78 C22 86 38 82 50 70Z" /><path d="M50 70 C72 60 86 66 94 78 C78 86 62 82 50 70Z" /><path d="M50 100 C32 92 20 98 14 108 C28 114 40 110 50 100Z" /><path d="M50 100 C68 92 80 98 86 108 C72 114 60 110 50 100Z" /><path d="M50 18 C44 8 46 2 50 0 C54 2 56 8 50 18Z" /></svg>
+      </div>
+      <div class="botanic botanic--3" data-parallax="0.2" aria-hidden="true">
+        <svg viewBox="0 0 100 150" fill="none" stroke="currentColor" stroke-width="1"><path d="M30 150 C40 100 60 60 80 10" /><ellipse cx="62" cy="50" rx="14" ry="6" transform="rotate(-50 62 50)" /><ellipse cx="50" cy="80" rx="16" ry="6" transform="rotate(-30 50 80)" /><ellipse cx="72" cy="30" rx="12" ry="5" transform="rotate(-70 72 30)" /><ellipse cx="40" cy="110" rx="16" ry="6" transform="rotate(-20 40 110)" /><ellipse cx="70" cy="70" rx="12" ry="5" transform="rotate(20 70 70)" /></svg>
+      </div>
+      <div class="botanic botanic--2" data-parallax="0.1" aria-hidden="true">
+        <svg viewBox="0 0 100 150" fill="currentColor"><path d="M50 150 C52 100 50 60 50 30" stroke="currentColor" stroke-width="1.5" fill="none" /><path d="M50 30 C30 0 70 0 50 30Z" /><path d="M50 60 C20 50 20 30 50 60Z" /><path d="M50 80 C80 70 80 50 50 80Z" /></svg>
+      </div>
+      <div id="petals" aria-hidden="true"></div>
+
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <span class="hero__badge" data-reveal><span class="dot"></span><span>Entrega el mismo día en pedidos antes de las <span id="cfgCutoff">14</span>:00</span></span>
+          <h1 class="hero__title" id="heroTitle" data-split>Flores que dicen <em>lo que</em> las palabras <span class="accent-petal">no alcanzan.</span></h1>
+          <p class="hero__sub" data-reveal style="--d:.5s">Ramos editoriales diseñados a mano cada mañana con flor de temporada. Elige, personaliza tu dedicatoria y lo entregamos hoy mismo.</p>
+          <div class="hero__ctas" data-reveal style="--d:.65s">
+            <a href="#catalogo" class="btn btn--coral" data-magnetic data-cursor="Ver"><span>Explorar Colección</span><span class="arrow" aria-hidden="true">→</span></a>
+            <a href="#arma-tu-ramo" class="btn btn--ghost" data-magnetic data-cursor="Crear"><span>Armar mi Ramo</span></a>
+          </div>
+          <div class="hero__meta" data-reveal style="--d:.8s">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.5-7-10a7 7 0 0 1 14 0c0 5.5-7 10-7 10z" /><circle cx="12" cy="11" r="2.5" /></svg>Cobertura en toda la ciudad</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3c3 4 6 6 6 10a6 6 0 0 1-12 0c0-4 3-6 6-10z" /></svg>Flor fresca garantizada 7 días</span>
+          </div>
+        </div>
+
+        <div class="hero__visual" data-reveal="scale" style="--d:.3s">
+          <div class="arch-frame" aria-hidden="true"></div>
+          <div class="arch" data-cursor="Explorar">
+            <img data-parallax-img="0.12" src="https://images.unsplash.com/photo-1591886960571-74d43a9d4166?w=900&q=80&auto=format&fit=crop" alt="Ramo de rosas color durazno y rosa con follaje verde" width="900" height="1125" fetchpriority="high" />
+          </div>
+          <div class="float-card float-card--express">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7" /><circle cx="7" cy="17.5" r="1.6" /><circle cx="17" cy="17.5" r="1.6" /></svg></span>
+            <div><strong>Entrega Hoy Express</strong><small>Pide en <span class="countdown" id="countdown">--:--:--</span></small></div>
+          </div>
+          <div class="float-card float-card--rating">
+            <span class="ico" style="background:var(--coral);color:#fff">★</span>
+            <div><strong>4.9 / 5</strong><small>+2,300 reseñas</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marquesina -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span class="marquee__item">Flor de temporada</span><span class="marquee__item">Diseño de autor</span><span class="marquee__item">Entrega el mismo día</span><span class="marquee__item">Dedicatoria escrita a mano</span><span class="marquee__item">Bodas y eventos</span><span class="marquee__item">Suscripciones florales</span>
+        <span class="marquee__item">Flor de temporada</span><span class="marquee__item">Diseño de autor</span><span class="marquee__item">Entrega el mismo día</span><span class="marquee__item">Dedicatoria escrita a mano</span><span class="marquee__item">Bodas y eventos</span><span class="marquee__item">Suscripciones florales</span>
+      </div>
+    </div>
+
+    <!-- ============ MÉTRICAS — [PENDIENTE] cifras de ejemplo: cambia data-count por tus números reales ============ -->
+    <section class="section" aria-label="Nuestros números" style="padding-bottom:0">
+      <div class="container">
+        <div class="stats" data-reveal>
+          <div class="stat"><div class="stat__num"><span data-count="18450">0</span><small>+</small></div><p class="stat__label">Arreglos entregados</p></div>
+          <div class="stat"><div class="stat__num"><span data-count="4.9" data-decimals="1">0</span><small>★</small></div><p class="stat__label">Calificación promedio</p></div>
+          <div class="stat"><div class="stat__num"><span data-count="120">0</span><small>min</small></div><p class="stat__label">Entrega express</p></div>
+          <div class="stat"><div class="stat__num"><span data-count="340">0</span><small>+</small></div><p class="stat__label">Bodas y eventos</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ OCASIONES ============ -->
+    <section class="section" id="ocasiones" aria-labelledby="ocasionesTitle">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <span class="eyebrow" data-reveal>Explorador rápido</span>
+            <h2 class="section-title" id="ocasionesTitle" data-split>Un ramo para <em>cada</em> momento</h2>
+          </div>
+          <p class="lead" data-reveal style="--d:.2s">Toca una ocasión y filtramos el catálogo al instante con los arreglos que nuestros floristas recomiendan.</p>
+        </div>
+        <div class="occasions" id="occasions"></div>
+      </div>
+    </section>
+
+    <!-- ============ CATÁLOGO ============ -->
+    <section class="section" id="catalogo" aria-labelledby="catalogoTitle" style="padding-top:2rem">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <span class="eyebrow" data-reveal>La colección</span>
+            <h2 class="section-title" id="catalogoTitle" data-split>Arreglos de <em>autor</em></h2>
+          </div>
+          <p class="lead" data-reveal style="--d:.2s">Cada pieza se diseña el día de tu entrega. Elige el tamaño y personaliza complementos y dedicatoria.</p>
+        </div>
+
+        <div class="filters" data-reveal>
+          <div>
+            <p class="filter-label" id="lblOcasion">Ocasión</p>
+            <div class="filter-row">
+              <div class="tabs" role="tablist" aria-labelledby="lblOcasion" id="occasionTabs">
+                <span class="tabs__indicator" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
+          <div class="filters__bottom">
+            <div>
+              <p class="filter-label">Paleta de color</p>
+              <div class="filter-row" id="colorChips"></div>
+            </div>
+            <div class="range">
+              <div class="range__top"><label for="priceRange" class="filter-label" style="margin:0">Precio máximo</label><output id="priceOut" for="priceRange">$3,500</output></div>
+              <input type="range" id="priceRange" min="500" max="3500" step="100" value="3500" />
+            </div>
+          </div>
+        </div>
+
+        <div class="catalog-meta">
+          <span id="resultCount" aria-live="polite">Mostrando arreglos</span>
+          <button class="link-btn" id="resetFilters" type="button">Limpiar filtros</button>
+        </div>
+        <div class="products" id="products"></div>
+      </div>
+    </section>
+
+    <!-- ============ ARMA TU RAMO ============ -->
+    <section class="section section--dark" id="arma-tu-ramo" aria-labelledby="builderTitle">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <span class="eyebrow" data-reveal>Experiencia a medida</span>
+            <h2 class="section-title" id="builderTitle" data-split>Arma tu ramo <em>en 3 pasos</em></h2>
+          </div>
+          <p class="lead" data-reveal style="--d:.2s">Elige tus flores, el follaje y la envoltura. Verás tu ramo tomar forma y el precio actualizarse en tiempo real.</p>
+        </div>
+
+        <div class="builder">
+          <div>
+            <div class="steps-nav" role="list">
+              <button class="step-pill" data-goto="1" aria-current="step" role="listitem">Paso 1<b>Flores</b></button>
+              <button class="step-pill" data-goto="2" role="listitem">Paso 2<b>Follaje</b></button>
+              <button class="step-pill" data-goto="3" role="listitem">Paso 3<b>Envoltura</b></button>
+            </div>
+
+            <div class="steps-viewport">
+              <!-- Paso 1 -->
+              <div class="step-panel is-active" data-step="1">
+                <h3 class="step-title">Elige tus flores principales</h3>
+                <p class="step-hint">Selecciona de 1 a 3 variedades. El precio es por tallo.</p>
+                <div class="flower-grid" id="flowerGrid"></div>
+                <div class="stem-control">
+                  <span>Tallos por variedad</span>
+                  <div class="qty" aria-label="Tallos por variedad">
+                    <button type="button" id="stemMinus" aria-label="Menos tallos">−</button>
+                    <span id="stemCount">6</span>
+                    <button type="button" id="stemPlus" aria-label="Más tallos">+</button>
+                  </div>
+                </div>
+              </div>
+              <!-- Paso 2 -->
+              <div class="step-panel" data-step="2">
+                <h3 class="step-title">Follaje y paleta</h3>
+                <p class="step-hint">El follaje da textura y movimiento; la paleta guía el tono de las flores de acento.</p>
+                <p class="sub-label">Follaje</p>
+                <div class="option-grid option-grid--2 dark-opts" id="foliageOpts"></div>
+                <p class="sub-label">Paleta</p>
+                <div class="option-grid option-grid--2 dark-opts" id="paletteOpts"></div>
+              </div>
+              <!-- Paso 3 -->
+              <div class="step-panel" data-step="3">
+                <h3 class="step-title">Envoltura y dedicatoria</h3>
+                <p class="step-hint">El toque final: cómo se presenta y lo que quieres decir.</p>
+                <p class="sub-label">Envoltura</p>
+                <div class="option-grid option-grid--2 dark-opts" id="wrapOpts"></div>
+                <p class="sub-label">Dedicatoria</p>
+                <label for="builderMsg" class="sr-only">Mensaje de la dedicatoria</label>
+                <textarea class="textarea" id="builderMsg" maxlength="160" placeholder="Escribe un mensaje breve (opcional)"></textarea>
+              </div>
+            </div>
+
+            <p class="builder-error" id="builderError" role="alert"></p>
+            <div class="step-actions">
+              <button class="btn btn--outline-light" id="stepPrev" type="button" disabled><span>← Anterior</span></button>
+              <button class="btn btn--gold" id="stepNext" type="button" data-magnetic><span id="stepNextLabel">Siguiente</span><span class="arrow" aria-hidden="true">→</span></button>
+            </div>
+          </div>
+
+          <aside class="summary" aria-label="Resumen de tu ramo" data-reveal="scale">
+            <div class="bouquet-stage">
+              <svg id="bouquetSvg" viewBox="0 0 300 300" role="img" aria-label="Vista previa de tu ramo"></svg>
+              <div class="stage-empty" id="stageEmpty">Elige flores para ver tu ramo cobrar vida ✿</div>
+            </div>
+            <ul class="summary__list" id="summaryList"></ul>
+            <div class="summary__total">
+              <span style="color:var(--stone);font-size:.85rem">Total estimado</span>
+              <strong id="builderTotal">$0</strong>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SUSCRIPCIONES Y EVENTOS ============ -->
+    <section class="section" id="suscripciones" aria-labelledby="subsTitle">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <span class="eyebrow" data-reveal>Suscripciones florales</span>
+            <h2 class="section-title" id="subsTitle" data-split>Flores frescas, <em>sin pensarlo</em></h2>
+          </div>
+          <div data-reveal style="--d:.2s">
+            <p class="lead" style="margin-bottom:1.2rem">Recibe un ramo de temporada en casa u oficina. Pausa o cancela cuando quieras.</p>
+            <div class="tabs freq-toggle" role="tablist" aria-label="Frecuencia de entrega" id="freqTabs">
+              <span class="tabs__indicator" aria-hidden="true"></span>
+              <button class="tab" role="tab" aria-selected="true" data-freq="semanal">Semanal</button>
+              <button class="tab" role="tab" aria-selected="false" data-freq="quincenal">Quincenal</button>
+              <button class="tab" role="tab" aria-selected="false" data-freq="mensual">Mensual</button>
+            </div>
+          </div>
+        </div>
+        <div class="plans" id="plans"></div>
+
+        <!-- Eventos -->
+        <div class="events" id="eventos" data-reveal>
+          <div class="events__media" data-cursor="Bodas">
+            <img data-parallax-img="0.1" src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1000&q=75&auto=format&fit=crop" alt="Mesa de banquete de boda decorada con centros florales" loading="lazy" width="1000" height="667" />
+          </div>
+          <div class="events__body">
+            <span class="eyebrow">Bodas y eventos</span>
+            <h2 class="section-title">Diseño floral para <em>tu gran día</em></h2>
+            <p style="color:rgba(243,237,227,.72)">Ramos de novia, ambientación de ceremonia, centros de mesa e instalaciones suspendidas. Cuéntanos tu idea y te enviamos una propuesta en 48 horas.</p>
+            <form id="eventForm" novalidate>
+              <div class="row-2">
+                <label><span class="sr-only">Nombre</span><input class="input" name="nombre" placeholder="Tu nombre" required autocomplete="name" /></label>
+                <label><span class="sr-only">Correo</span><input class="input" name="email" type="email" placeholder="Correo electrónico" required autocomplete="email" /></label>
+              </div>
+              <div class="row-2">
+                <label><span class="sr-only">Tipo de evento</span>
+                  <select class="select" name="tipo" required>
+                    <option value="">Tipo de evento</option><option>Boda</option><option>XV años</option><option>Corporativo</option><option>Bautizo / Primera comunión</option><option>Otro</option>
+                  </select>
+                </label>
+                <label><span class="sr-only">Fecha del evento</span><input class="input" name="fecha" type="date" required id="eventDate" /></label>
+              </div>
+              <label><span class="sr-only">Detalles</span><textarea class="textarea" name="detalles" placeholder="Número de invitados, estilo, colores, presupuesto aproximado…"></textarea></label>
+              <button class="btn btn--gold" type="submit" data-magnetic><span>Solicitar cotización</span><span class="arrow" aria-hidden="true">→</span></button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CUIDADOS + TESTIMONIOS ============ -->
+    <section class="section" id="cuidados" aria-labelledby="careTitle" style="padding-top:0">
+      <div class="container">
+        <div class="care-grid">
+          <div class="care-visual" data-reveal="left" data-cursor="Cuidar">
+            <img data-parallax-img="0.1" src="https://images.unsplash.com/photo-1563241527-3004b7be0ffd?w=900&q=75&auto=format&fit=crop" alt="Arreglo de flores pastel en florero de cristal sobre una mesa" loading="lazy" width="900" height="1350" />
+            <div class="care-visual__note"><strong>Regla de oro</strong>Agua fresca, tallo recién cortado en diagonal y lejos de la fruta madura.</div>
+          </div>
+          <div>
+            <span class="eyebrow" data-reveal>Guía de cuidados</span>
+            <h2 class="section-title" id="careTitle" data-split>Que tus flores <em>duren más</em></h2>
+            <p class="lead" data-reveal style="margin-bottom:2rem">Pequeños hábitos que hacen una gran diferencia en la vida de tu ramo.</p>
+            <div class="accordion" id="accordion" data-reveal></div>
+          </div>
+        </div>
+
+        <div class="testimonials" aria-labelledby="testiTitle">
+          <div class="section-head section-head--split">
+            <div>
+              <span class="eyebrow" data-reveal>Testimonios</span>
+              <h2 class="section-title" id="testiTitle" data-split>Historias que <em>florecieron</em></h2>
+            </div>
+            <div class="t-controls" data-reveal style="justify-self:end">
+              <button class="icon-btn" id="tPrev" aria-label="Reseña anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 6l-6 6 6 6" /></svg></button>
+              <button class="icon-btn" id="tNext" aria-label="Siguiente reseña"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6" /></svg></button>
+            </div>
+          </div>
+          <div class="t-track" id="tTrack"></div>
+          <div class="t-dots" id="tDots" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer" id="contacto">
+    <div class="container">
+      <div class="footer__cta">
+        <h2 data-split>Recibe flores en tu correo <em>y un regalo</em></h2>
+        <div>
+          <form class="newsletter" id="newsletterForm" novalidate>
+            <label for="nlEmail" class="sr-only">Correo electrónico</label>
+            <input type="email" id="nlEmail" placeholder="tu@correo.com" required autocomplete="email" />
+            <button class="btn btn--gold btn--sm" type="submit"><span>Suscribirme</span></button>
+          </form>
+          <p class="gift-note">🎁 [Ejemplo] 10% de descuento en tu primer ramo + guía digital de cuidados.</p>
+        </div>
+      </div>
+
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a href="#inicio" class="logo"><span class="logo__main">ATELIER BOTÁNICO</span><span class="logo__sub">// <span data-brand>Tu Florería</span></span></a>
+          <p>Estudio floral independiente. Diseñamos con flor de temporada y productores locales.</p>
+          <a class="btn btn--wa btn--sm" data-wa href="#contacto" data-magnetic>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8s-.4-.1-.5.1-.6.8-.8.9-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.2-.2-.5-.3z" /></svg>
+            <span>Pedir por WhatsApp</span>
+          </a>
+        </div>
+        <div>
+          <h3>Zonas de cobertura</h3>
+          <ul id="cfgZones"></ul>
+        </div>
+        <div>
+          <h3>Horarios</h3>
+          <ul id="cfgHours"></ul>
+        </div>
+        <div>
+          <h3>Atelier</h3>
+          <ul>
+            <li><a href="#catalogo">Colección</a></li>
+            <li><a href="#arma-tu-ramo">Arma tu ramo</a></li>
+            <li><a href="#suscripciones">Suscripciones</a></li>
+            <li><a href="#eventos">Bodas y eventos</a></li>
+            <li><a href="#cuidados">Guía de cuidados</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__big" aria-hidden="true" data-parallax="-0.06">Atelier Botánico</div>
+      <div class="footer__bottom">
+        <span>© <span id="year"></span> Atelier Botánico // <span data-brand>Tu Florería</span>. Todos los derechos reservados.</span>
+        <span>Hecho con flores de temporada ✿</span>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa-float" data-wa href="#contacto" aria-label="Escríbenos por WhatsApp" data-cursor-hover>
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8s-.4-.1-.5.1-.6.8-.8.9-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.2-.2-.5-.3z" /></svg>
+  </a>
+
+  <!-- ============ OVERLAY, MODAL, DRAWER, ÉXITO, TOAST ============ -->
+  <div class="overlay" id="overlay"></div>
+
+  <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="icon-btn modal__close" id="modalClose" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" /></svg></button>
+    <div class="modal__grid">
+      <div class="modal__media"><img id="modalImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" /></div>
+      <div class="modal__content">
+        <div>
+          <span class="eyebrow" id="modalEyebrow">Personaliza</span>
+          <h2 class="modal__title" id="modalTitle">Arreglo</h2>
+          <p class="lead" id="modalDesc" style="margin-top:.6rem"></p>
+        </div>
+
+        <fieldset class="field-group" style="border:0;padding:0;margin:0">
+          <legend class="label" style="margin-bottom:.6rem">Tamaño</legend>
+          <div class="option-grid" id="modalSizes"></div>
+        </fieldset>
+
+        <div class="field-group">
+          <span class="label">Fecha y horario de entrega</span>
+          <div class="row-2">
+            <label><span class="sr-only">Fecha de entrega</span><input class="input" type="date" id="modalDate" required /></label>
+            <label><span class="sr-only">Horario</span>
+              <select class="select" id="modalTime">
+                <option>9:00 – 12:00</option><option>12:00 – 15:00</option><option>15:00 – 18:00</option><option>18:00 – 20:00</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <fieldset class="field-group" style="border:0;padding:0;margin:0">
+          <legend class="label" style="margin-bottom:.6rem">Complementos</legend>
+          <div class="option-grid option-grid--2" id="modalExtras"></div>
+        </fieldset>
+
+        <div class="field-group">
+          <span class="label">Tarjeta dedicatoria</span>
+          <div class="row-2">
+            <label><span class="sr-only">Para</span><input class="input" id="cardTo" maxlength="30" placeholder="Para" /></label>
+            <label><span class="sr-only">De</span><input class="input" id="cardFrom" maxlength="30" placeholder="De" /></label>
+          </div>
+          <label><span class="sr-only">Mensaje</span><textarea class="textarea" id="cardMsg" maxlength="180" placeholder="Escribe tu mensaje…"></textarea></label>
+          <div class="char-count"><span id="charCount">0</span>/180</div>
+          <div class="card-preview" aria-live="polite">
+            <div class="card-preview__to" id="prevTo">Para ti</div>
+            <p class="card-preview__msg is-empty" id="prevMsg">Tu mensaje aparecerá aquí, escrito con tinta y cariño.<span class="caret"></span></p>
+            <p class="card-preview__from" id="prevFrom">— Con amor</p>
+          </div>
+        </div>
+
+        <div class="modal__footer">
+          <div class="total-box"><small>Total</small><strong id="modalTotal">$0</strong></div>
+          <button class="btn btn--coral" id="modalAdd" data-magnetic><span>Agregar al carrito</span><span class="arrow" aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="drawer__head">
+      <h2 id="cartTitle">Tu carrito <sup id="cartHeadCount">0</sup></h2>
+      <button class="icon-btn" id="cartClose" aria-label="Cerrar carrito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" /></svg></button>
+    </div>
+    <div class="ship-progress" id="shipProgress">
+      <span id="shipText">Agrega productos para envío gratis</span>
+      <div class="ship-progress__bar"><span id="shipBar" style="transform:scaleX(0)"></span></div>
+    </div>
+    <div class="drawer__items" id="cartItems"></div>
+    <div class="drawer__foot" id="cartFoot">
+      <div class="sum-row"><span>Subtotal</span><span id="cartSubtotal">$0</span></div>
+      <div class="sum-row"><span>Envío</span><span id="cartShipping">$0</span></div>
+      <div class="sum-row sum-row--total"><span>Total</span><span id="cartTotal">$0</span></div>
+      <button class="btn btn--coral btn--block" id="checkoutBtn" style="margin-top:.6rem"><span id="checkoutLabel">Finalizar compra</span></button>
+      <p style="font-size:.74rem;color:var(--stone);text-align:center">Checkout de demostración: no se realiza ningún cobro.</p>
+    </div>
+  </aside>
+
+  <div class="success" id="success" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+    <div>
+      <svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="50" /><path d="M34 56l14 14 28-30" /></svg>
+      <p class="order-id" id="orderId">PEDIDO #000000</p>
+      <h2 id="successTitle">¡Tu pedido está floreciendo!</h2>
+      <p>Nuestros floristas ya están eligiendo cada tallo. Te enviaremos la foto de tu arreglo antes de salir a ruta.</p>
+      <button class="btn btn--gold" id="successClose"><span>Seguir explorando</span></button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"><span class="t-ico">✓</span><span id="toastText"></span></div>
+
+  <script>
+  /* ==========================================================
+     ATELIER BOTÁNICO — JavaScript modular (ES6+, sin dependencias)
+     ========================================================== */
+  (() => {
+    'use strict';
+    document.documentElement.classList.add('js');
+
+    /* ---------- Utilidades ---------- */
+    const $ = (s, ctx = document) => ctx.querySelector(s);
+    const $$ = (s, ctx = document) => [...ctx.querySelectorAll(s)];
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const money = n => '$' + Math.round(n).toLocaleString('es-MX');
+    // Si el valor contiene '/' o '.', se usa tal cual (tu foto); si no, es un ID de Unsplash (relleno)
+    const img = (id, w = 800) => /[./]/.test(id) ? id : `https://images.unsplash.com/photo-${id}?w=${w}&q=75&auto=format&fit=crop`;
+    const escapeHTML = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const todayISO = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
+
+    /* ==========================================================
+       ⚙️ CONFIGURACIÓN DEL NEGOCIO — BOCETO
+       Todo lo marcado como [PENDIENTE] es un marcador de posición.
+       Reemplázalo por tus datos reales; el resto del sitio se actualiza solo.
+       ========================================================== */
+    const CONFIG = {
+      brand: 'Tu Florería',                       // [PENDIENTE] nombre comercial
+      whatsapp: '',                               // [PENDIENTE] número con lada, solo dígitos, ej. '52XXXXXXXXXX'
+      whatsappText: 'Hola, quiero hacer un pedido',
+      zones: ['[Zona 1]', '[Zona 2]', '[Zona 3]', '[Zona 4]'],                     // [PENDIENTE] colonias o municipios
+      hours: ['Lun–Vie · [horario]', 'Sábado · [horario]', 'Domingo · [horario]'], // [PENDIENTE]
+      expressCutoffHour: 14,                      // [PENDIENTE] hora límite para entrega el mismo día
+      freeShippingFrom: 1500,                     // [PENDIENTE] monto mínimo para envío gratis
+      shippingCost: 149                           // [PENDIENTE] costo de envío
+    };
+    /* FOTOS: las imágenes de Unsplash son relleno temporal. En los datos de abajo,
+       cambia cada ID (img / alt) por la ruta de tu foto, ej. 'img/ramo-1.jpg'. */
+
+    /* ==========================================================
+       DATOS DE EJEMPLO — [PENDIENTE] sustituye por tu catálogo, precios y textos reales
+       ========================================================== */
+    const OCCASIONS = [
+      { id: 'amor', name: 'Amor y Aniversario', img: '1496062031456-07b8f162a322' },
+      { id: 'cumpleanos', name: 'Cumpleaños', img: '1533616688419-b7a585564566' },
+      { id: 'gracias', name: 'Agradecimiento', img: '1567696153798-9111f9cd3d0d' },
+      { id: 'condolencias', name: 'Condolencias', img: '1530092285049-1c42085fd395' },
+      { id: 'plantas', name: 'Plantas de Interior', img: '1501004318641-b39e6451bec6' },
+      { id: 'eventos', name: 'Eventos', img: '1469371670807-013ccf25f16a' }
+    ];
+
+    const COLORS = [
+      { id: 'rojos', name: 'Rojos / Pasión', swatch: '#B91C1C' },
+      { id: 'pasteles', name: 'Pasteles', swatch: '#F9C6CF' },
+      { id: 'blancos', name: 'Blancos puros', swatch: '#F5F5F0' },
+      { id: 'vibrantes', name: 'Vibrantes', swatch: 'conic-gradient(#E05A47, #F59E0B, #EC4899, #8B5CF6, #E05A47)' }
+    ];
+
+    const SIZES = [
+      { id: 'clasico', name: 'Clásico', mult: 1, note: '15–20 tallos' },
+      { id: 'deluxe', name: 'Deluxe', mult: 1.4, note: '25–30 tallos' },
+      { id: 'grand', name: 'Grand', mult: 1.85, note: '40+ tallos' }
+    ];
+
+    const EXTRAS = [
+      { id: 'chocolates', name: 'Chocolates artesanales', price: 290, emoji: '🍫' },
+      { id: 'florero', name: 'Florero de cristal', price: 380, emoji: '🏺' },
+      { id: 'vela', name: 'Vela aromática', price: 340, emoji: '🕯️' },
+      { id: 'globo', name: 'Globo metálico', price: 180, emoji: '🎈' }
+    ];
+
+    const PRODUCTS = [
+      { id: 'p1', name: 'Susurro de Medianoche', occasion: ['amor'], color: 'rojos', price: 1290, flowers: 'Rosas rojas Freedom, eucalipto y ruscus', desc: 'Rosas de tallo largo en rojo profundo, envueltas en papel seda negro. Un clásico que nunca falla.', img: '1496062031456-07b8f162a322', alt: '1519378058457-4c29a0a2efac', tag: 'Más vendido', hot: true },
+      { id: 'p2', name: 'Aurora de Durazno', occasion: ['amor', 'gracias'], color: 'pasteles', price: 1490, flowers: 'Rosas jardín durazno, clavel y astilbe', desc: 'Tonos melocotón y crema en un florero de cristal, inspirados en la primera luz del día.', img: '1572454591674-2739f30d8c40', alt: '1591886960571-74d43a9d4166', tag: 'Nuevo' },
+      { id: 'p3', name: 'Jardín de Porcelana', occasion: ['cumpleanos', 'gracias'], color: 'pasteles', price: 1190, flowers: 'Peonías, rosas spray y lisianthus', desc: 'Una nube de pétalos rosados y marfil, delicada como una taza de porcelana fina.', img: '1563241527-3004b7be0ffd', alt: '1582794543139-8ac9cb0f7b11' },
+      { id: 'p4', name: 'Fiebre de Verano', occasion: ['cumpleanos', 'gracias'], color: 'vibrantes', price: 890, flowers: 'Girasoles, solidago y eucalipto', desc: 'Girasoles radiantes que contagian alegría. El regalo perfecto para celebrar.', img: '1455659817273-f96807779a8a', alt: '1470509037663-253afd7f0f51' },
+      { id: 'p5', name: 'Prisma Silvestre', occasion: ['cumpleanos'], color: 'vibrantes', price: 1650, flowers: 'Rosas multicolor, alstroemeria y gerberas', desc: 'Una explosión cromática para quien llena de color todo lo que toca.', img: '1508610048659-a06b669e3321', alt: '1533616688419-b7a585564566', tag: 'Edición limitada', hot: true },
+      { id: 'p6', name: 'Luz de Luna', occasion: ['condolencias', 'eventos'], color: 'blancos', price: 1390, flowers: 'Hortensia blanca, rosas blancas y gypsophila', desc: 'Blancos serenos y verdes suaves que acompañan con respeto y calma.', img: '1523694576729-dc99e9c0f9b4', alt: '1530092285049-1c42085fd395' },
+      { id: 'p7', name: 'Canto de Tulipanes', occasion: ['amor', 'cumpleanos'], color: 'pasteles', price: 990, flowers: 'Tulipanes holandeses rosa y blanco', desc: 'Tulipanes frescos que siguen abriéndose en casa durante días.', img: '1561181286-d3fee7d55364', alt: '1520763185298-1b434c919102' },
+      { id: 'p8', name: 'Margarita Eterna', occasion: ['condolencias', 'gracias'], color: 'blancos', price: 790, flowers: 'Margaritas, cosmos blanco y olivo', desc: 'Sencillez luminosa: flores de campo blancas para un mensaje sincero.', img: '1606041008023-472dfb5e530f', alt: '1530092285049-1c42085fd395' },
+      { id: 'p9', name: 'Pasión Carmesí', occasion: ['amor'], color: 'rojos', price: 2490, flowers: '50 rosas rojas en caja sombrerera', desc: 'Una declaración inolvidable: cincuenta rosas rojas en caja de lujo.', img: '1519378058457-4c29a0a2efac', alt: '1496062031456-07b8f162a322', tag: 'Premium' },
+      { id: 'p10', name: 'Ficus Lyrata Studio', occasion: ['plantas', 'gracias'], color: 'blancos', price: 1150, flowers: 'Ficus lyrata en maceta de cerámica', desc: 'La planta favorita del interiorismo, en maceta artesanal lista para regalar.', img: '1501004318641-b39e6451bec6', alt: '1453904300235-0f2f60b15b5d' },
+      { id: 'p11', name: 'Oasis Suculento', occasion: ['plantas', 'cumpleanos'], color: 'vibrantes', price: 590, flowers: 'Suculenta en maceta turquesa', desc: 'Pequeña, resistente y encantadora. Ideal para escritorios con poca agua y mucho estilo.', img: '1485955900006-10f4d324d411', alt: '1459411552884-841db9b3cc2a' },
+      { id: 'p12', name: 'Bonsái de Calma', occasion: ['plantas', 'gracias'], color: 'blancos', price: 1790, flowers: 'Bonsái ficus ginseng con maceta blanca', desc: 'Un pequeño árbol para cultivar paciencia. Incluye guía de cuidados.', img: '1512428813834-c702c7702b78', alt: '1501004318641-b39e6451bec6' },
+      { id: 'p13', name: 'Ceremonia Blanca', occasion: ['eventos'], color: 'blancos', price: 3200, flowers: 'Centro de mesa: rosas, hortensia y follaje colgante', desc: 'Centro de mesa para banquetes y celebraciones; precio por pieza.', img: '1519225421980-715cb0215aed', alt: '1469371670807-013ccf25f16a', tag: 'Eventos' },
+      { id: 'p14', name: 'Gracias en Kraft', occasion: ['gracias', 'cumpleanos'], color: 'vibrantes', price: 750, flowers: 'Mix de temporada con girasol y lavanda', desc: 'Ramo de mano envuelto en papel kraft con listón de algodón. Directo y cálido.', img: '1567696153798-9111f9cd3d0d', alt: '1533616688419-b7a585564566' },
+      { id: 'p15', name: 'Rosa Bailarina', occasion: ['amor', 'condolencias'], color: 'pasteles', price: 1090, flowers: 'Rosas bicolor, lisianthus y follaje plateado', desc: 'Rosas de pétalos bicolores que parecen moverse con la luz.', img: '1597826368522-9f4cb5a6ba48', alt: '1582794543139-8ac9cb0f7b11' }
+    ];
+
+    const BUILDER_FLOWERS = [
+      { id: 'rosa', name: 'Rosa jardín', price: 48, color: '#E36A7C' },
+      { id: 'peonia', name: 'Peonía', price: 95, color: '#F2A7B8' },
+      { id: 'tulipan', name: 'Tulipán', price: 42, color: '#EC4899' },
+      { id: 'girasol', name: 'Girasol', price: 38, color: '#F4B731' },
+      { id: 'lisianthus', name: 'Lisianthus', price: 35, color: '#B79BE0' },
+      { id: 'hortensia', name: 'Hortensia', price: 85, color: '#A8C5E6' }
+    ];
+    const FOLIAGE = [
+      { id: 'eucalipto', name: 'Eucalipto', price: 90, note: 'Aromático, plateado', color: '#8FA89A' },
+      { id: 'helecho', name: 'Helecho cuero', price: 60, note: 'Clásico y frondoso', color: '#3F6B3A' },
+      { id: 'olivo', name: 'Ramas de olivo', price: 120, note: 'Mediterráneo', color: '#7D8B5C' },
+      { id: 'ninguno', name: 'Sin follaje', price: 0, note: 'Minimalista', color: null }
+    ];
+    const PALETTES = [
+      { id: 'calida', name: 'Cálida', price: 0, colors: ['#E05A47', '#F4B731', '#F59E8B'] },
+      { id: 'pastel', name: 'Pastel', price: 0, colors: ['#F9C6CF', '#E9D5FF', '#FDE2C8'] },
+      { id: 'blanca', name: 'Blancos', price: 0, colors: ['#FFFFFF', '#F3EDE3', '#E7E0D6'] },
+      { id: 'vibrante', name: 'Vibrante', price: 80, colors: ['#EC4899', '#D946EF', '#F97316'] }
+    ];
+    const WRAPS = [
+      { id: 'kraft', name: 'Papel kraft', price: 0, note: 'Natural y rústico' },
+      { id: 'seda', name: 'Papel seda', price: 60, note: 'Etéreo, en capas' },
+      { id: 'caja', name: 'Caja sombrerera', price: 260, note: 'Lujo y estructura' },
+      { id: 'florero', name: 'Florero de vidrio', price: 380, note: 'Listo para lucir' }
+    ];
+
+    const PLANS = [
+      { id: 'esencial', name: 'Esencial', desc: 'Un ramo de temporada pensado para alegrar tu mesa.', prices: { semanal: 590, quincenal: 640, mensual: 690 }, features: ['Ramo clásico de temporada', 'Envoltura kraft reciclable', 'Pausa cuando quieras'] },
+      { id: 'atelier', name: 'Atelier', desc: 'Nuestro favorito: más flor, más color y florero de regalo.', featured: true, prices: { semanal: 890, quincenal: 960, mensual: 1040 }, features: ['Ramo deluxe de autor', 'Florero de cristal en tu primera entrega', 'Tarjeta con nota del florista', 'Prioridad en fechas especiales'] },
+      { id: 'estudio', name: 'Estudio', desc: 'Para oficinas, recepciones y espacios comerciales.', prices: { semanal: 1690, quincenal: 1790, mensual: 1890 }, features: ['Arreglo grand para espacios', 'Mantenimiento y retiro incluido', 'Diseño según tu marca', 'Factura disponible'] }
+    ];
+
+    const CARE_TIPS = [
+      { t: 'Corta los tallos en diagonal', d: 'Al recibir tu ramo, recorta 2–3 cm de cada tallo en diagonal con un cuchillo o tijera limpia. Esto aumenta la superficie de absorción de agua.' },
+      { t: 'Cambia el agua cada dos días', d: 'Usa agua fresca a temperatura ambiente y lava el florero. El agua turbia acumula bacterias que bloquean los tallos.' },
+      { t: 'Retira las hojas sumergidas', d: 'Ninguna hoja debe quedar bajo el agua: se descomponen rápidamente y acortan la vida del arreglo.' },
+      { t: 'Elige un lugar fresco', d: 'Mantén las flores lejos de luz solar directa, calefactores, corrientes de aire y fruta madura (emite etileno, que acelera el marchitamiento).' },
+      { t: 'Usa el conservante incluido', d: 'Disuelve el sobre de alimento floral en el agua. Si se termina, una cucharadita de azúcar con unas gotas de cloro es una alternativa casera.' },
+      { t: 'Plantas: menos es más', d: 'La mayoría de las plantas de interior mueren por exceso de riego. Toca la tierra: si los primeros 2 cm están secos, es momento de regar.' }
+    ];
+
+    /* [PENDIENTE] Reseñas ficticias de ejemplo: sustitúyelas por reseñas reales de tus clientes */
+    const REVIEWS = [
+      { name: 'Mariana G.', place: 'Condesa', text: 'Pedí a las 12 y a las 3 ya estaba en la oficina de mi mamá. La dedicatoria escrita a mano la hizo llorar.', color: '#E05A47' },
+      { name: 'Diego R.', place: 'Polanco', text: 'El configurador es buenísimo: armé el ramo de aniversario con peonías y eucalipto y llegó idéntico a la vista previa.', color: '#132A1E' },
+      { name: 'Sofía L.', place: 'Coyoacán', text: 'Hicieron las flores de nuestra boda. Cada centro de mesa parecía sacado de una revista. Gracias infinitas.', color: '#C69C6D' },
+      { name: 'Andrés P.', place: 'Del Valle', text: 'Tengo la suscripción quincenal para la recepción y siempre sorprenden con la flor de temporada.', color: '#EC4899' },
+      { name: 'Valeria M.', place: 'Roma Norte', text: 'Las flores duraron casi dos semanas siguiendo su guía de cuidados. Calidad y atención impecables.', color: '#57534E' },
+      { name: 'Jorge T.', place: 'Santa Fe', text: 'Envié un arreglo de condolencias y el trato fue muy humano. Les agradezco la delicadeza.', color: '#1C3A2A' }
+    ];
+
+    /* ==========================================================
+       ESTADO
+       ========================================================== */
+    const state = {
+      filters: { occasion: 'todas', color: null, maxPrice: 3500 },
+      selectedSize: {},           // tamaño elegido por producto en las tarjetas
+      favorites: new Set(),
+      cart: [],
+      modal: { product: null, size: 'clasico', extras: new Set() },
+      builder: { step: 1, flowers: [], stems: 6, foliage: 'eucalipto', palette: 'calida', wrap: 'kraft', msg: '' },
+      freq: 'semanal'
+    };
+
+    // Carrito persistente en localStorage (con protección por si está bloqueado)
+    try { state.cart = JSON.parse(localStorage.getItem('ab_cart') || '[]'); } catch (e) { state.cart = []; }
+    const saveCart = () => { try { localStorage.setItem('ab_cart', JSON.stringify(state.cart)); } catch (e) { /* almacenamiento no disponible */ } };
+
+    /* ==========================================================
+       MÓDULO: Preloader
+       ========================================================== */
+    const Preloader = {
+      init() {
+        const el = $('#preloader');
+        document.body.classList.add('is-locked');
+        const done = () => {
+          el.classList.add('is-done');
+          document.body.classList.remove('is-locked');
+          // Dispara las animaciones del hero tras revelar la página
+          setTimeout(() => $$('.hero [data-reveal], .hero [data-split]').forEach(n => n.classList.add('is-visible')), 250);
+        };
+        const minTime = prefersReduced ? 0 : 1900;
+        const start = performance.now();
+        const finish = () => setTimeout(done, Math.max(0, minTime - (performance.now() - start)));
+        if (document.readyState === 'complete') finish(); else window.addEventListener('load', finish, { once: true });
+        setTimeout(done, 4500); // salvaguarda si alguna imagen tarda demasiado
+      }
+    };
+
+    /* ==========================================================
+       MÓDULO: Texto dividido por palabras + Scroll Reveal
+       ========================================================== */
+    const Reveal = {
+      splitText(el) {
+        // Recorre nodos de texto preservando etiquetas (em, span) y envuelve cada palabra
+        let i = 0;
+        const walk = node => {
+          [...node.childNodes].forEach(child => {
+            if (child.nodeType === 3) {
+              const frag = document.createDocumentFragment();
+              child.textContent.split(/(\s+)/).forEach(part => {
+                if (!part) return;
+                if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+                const w = document.createElement('span'); w.className = 'split-word';
+                const inner = document.createElement('span'); inner.textContent = part;
+                inner.style.setProperty('--wd', (i++ * 0.06).toFixed(2) + 's');
+                w.appendChild(inner); frag.appendChild(w);
+              });
+              child.replaceWith(frag);
+            } else if (child.nodeType === 1) walk(child);
+          });
+        };
+        walk(el);
+        el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
+      },
+      init() {
+        $$('[data-split]').forEach(el => this.splitText(el));
+        // Escalonado automático para hijos en grillas
+        const io = new IntersectionObserver(entries => {
+          entries.forEach(e => {
+            if (!e.isIntersecting) return;
+            e.target.classList.add('is-visible');
+            io.unobserve(e.target);
+          });
+        }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+        this.io = io;
+        $$('[data-reveal], [data-split]').forEach(el => { if (!el.closest('.hero')) io.observe(el); });
+      },
+      observe(el) { this.io && this.io.observe(el); }
+    };
+
+    /* ==========================================================
+       MÓDULO: Scroll (progreso, navbar inteligente, parallax)
+       ========================================================== */
+    const ScrollFX = {
+      init() {
+        const bar = $('#scrollProgress');
+        const nav = $('#navWrap');
+        const parallax = $$('[data-parallax]');
+        const parallaxImgs = $$('[data-parallax-img]');
+        let lastY = window.scrollY, ticking = false;
+
+        const update = () => {
+          const y = window.scrollY;
+          const max = document.documentElement.scrollHeight - innerHeight;
+          bar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+          nav.classList.toggle('is-scrolled', y > 40);
+          // Oculta al bajar y muestra al subir (salvo con menús abiertos)
+          const menuOpen = document.body.classList.contains('menu-open');
+          nav.classList.toggle('is-hidden', !menuOpen && y > 400 && y > lastY + 4);
+          if (y < lastY - 4 || y < 400) nav.classList.remove('is-hidden');
+          lastY = y;
+
+          if (!prefersReduced) {
+            parallax.forEach(el => { el.style.transform = `translate3d(0, ${y * parseFloat(el.dataset.parallax)}px, 0)`; });
+            parallaxImgs.forEach(el => {
+              const r = el.parentElement.getBoundingClientRect();
+              if (r.bottom < 0 || r.top > innerHeight) return;
+              const progress = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+              el.style.transform = `translate3d(0, ${progress * parseFloat(el.dataset.parallaxImg) * -100 - 6}%, 0)`;
+            });
+          }
+          ticking = false;
+        };
+        window.addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(update); ticking = true; } }, { passive: true });
+        window.addEventListener('resize', update, { passive: true });
+        update();
+
+        // Enlace activo del menú según sección visible
+        const links = $$('.nav__link');
+        const so = new IntersectionObserver(entries => {
+          entries.forEach(e => {
+            if (!e.isIntersecting) return;
+            links.forEach(l => l.classList.toggle('is-active', l.getAttribute('href') === '#' + e.target.id));
+          });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        ['catalogo', 'arma-tu-ramo', 'suscripciones', 'eventos', 'cuidados'].forEach(id => { const s = document.getElementById(id); if (s) so.observe(s); });
+      }
+    };
+
+    /* ==========================================================
+       MÓDULO: Cursor personalizado + botones magnéticos + tilt 3D
+       ========================================================== */
+    const Pointer = {
+      init() {
+        if (!finePointer || prefersReduced) return;
+        document.body.classList.add('has-cursor');
+        const cur = $('#cursor'), dot = $('#cursorDot'), label = $('#cursorLabel');
+        let mx = innerWidth / 2, my = innerHeight / 2, cx = mx, cy = my;
+        window.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`; }, { passive: true });
+        const loop = () => { cx = lerp(cx, mx, .18); cy = lerp(cy, my, .18); cur.style.transform = `translate3d(${cx}px, ${cy}px, 0)`; requestAnimationFrame(loop); };
+        loop();
+        document.addEventListener('mouseleave', () => cur.classList.add('is-hidden'));
+        document.addEventListener('mouseenter', () => cur.classList.remove('is-hidden'));
+
+        // Delegación: etiquetas de texto (data-cursor) y estado hover en elementos interactivos
+        document.addEventListener('mouseover', e => {
+          const labelled = e.target.closest('[data-cursor]');
+          const interactive = e.target.closest('a, button, input, select, textarea, label, [data-cursor-hover]');
+          if (labelled) { label.textContent = labelled.dataset.cursor; cur.classList.add('is-label'); cur.classList.remove('is-hover'); }
+          else { cur.classList.remove('is-label'); cur.classList.toggle('is-hover', !!interactive); }
+        });
+
+        this.bindMagnetic(document);
+      },
+      bindMagnetic(ctx) {
+        if (!finePointer || prefersReduced) return;
+        $$('[data-magnetic]', ctx).forEach(btn => {
+          if (btn.dataset.magBound) return; btn.dataset.magBound = '1';
+          btn.addEventListener('mousemove', e => {
+            const r = btn.getBoundingClientRect();
+            const x = (e.clientX - r.left - r.width / 2) * .25, y = (e.clientY - r.top - r.height / 2) * .35;
+            btn.style.transform = `translate(${x}px, ${y}px)`;
+          });
+          btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
+        });
+      },
+      bindTilt(card) {
+        if (!finePointer || prefersReduced) return;
+        card.addEventListener('mousemove', e => {
+          const r = card.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+          card.style.transform = `perspective(900px) rotateY(${px * 6}deg) rotateX(${-py * 6}deg) translateY(-6px)`;
+        });
+        card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+      }
+    };
+
+    /* ==========================================================
+       MÓDULO: Contadores animados (count-up)
+       ========================================================== */
+    const Counters = {
+      init() {
+        const io = new IntersectionObserver(entries => {
+          entries.forEach(e => {
+            if (!e.isIntersecting) return;
+            const el = e.target, end = parseFloat(el.dataset.count), dec = parseInt(el.dataset.decimals || 0, 10);
+            const dur = prefersReduced ? 0 : 2000, t0 = performance.now();
+            const tick = now => {
+              const p = dur ? Math.min((now - t0) / dur, 1) : 1;
+              const eased = 1 - Math.pow(1 - p, 4);
+              el.textContent = (end * eased).toLocaleString('es-MX', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+              if (p < 1) requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+            io.unobserve(el);
+          });
+        }, { threshold: .6 });
+        $$('[data-count]').forEach(el => io.observe(el));
+      }
+    };
+
+    /* ==========================================================
+       MÓDULO: Hero (cuenta regresiva express + pétalos flotantes)
+       ========================================================== */
+    const Hero = {
+      init() {
+        const el = $('#countdown');
+        const tick = () => {
+          const now = new Date(), cut = new Date(now); cut.setHours(CONFIG.expressCutoffHour, 0, 0, 0);
+          if (now > cut) cut.setDate(cut.getDate() + 1);
+          const s = Math.floor((cut - now) / 1000);
+          el.textContent = [Math.floor(s / 3600), Math.floor(s % 3600 / 60), s % 60].map(n => String(n).padStart(2, '0')).join(':');
+        };
+        tick(); setInterval(tick, 1000);
+
+        if (prefersReduced) return;
+        const wrap = $('#petals');
+        const colors = ['#EC4899', '#E05A47', '#C69C6D', '#F9A8D4'];
+        for (let i = 0; i < 9; i++) {
+          const p = document.createElement('span');
+          p.className = 'petal-float';
+          p.style.left = Math.random() * 100 + '%';
+          p.style.background = colors[i % colors.length];
+          p.style.animationDuration = 12 + Math.random() * 10 + 's';
+          p.style.animationDelay = -Math.random() * 20 + 's';
+          const s = 10 + Math.random() * 12; p.style.width = p.style.height = s + 'px';
+          wrap.appendChild(p);
+        }
+      }
+    };
+
+    /* ==========================================================
+       MÓDULO: Pestañas con indicador deslizante (reutilizable)
+       ========================================================== */
+    const moveIndicator = tablist => {
+      const ind = $('.tabs__indicator', tablist), active = $('[aria-selected="true"]', tablist);
+      if (!ind || !active) return;
+      ind.style.width = active.offsetWidth + 'px';
+      ind.style.transform = `translateX(${active.offsetLeft}px)`;
+    };
+
+    /* ==========================================================
+       MÓDULO: Catálogo (ocasiones, filtros, tarjetas)
+       ========================================================== */
+    const Catalog = {
+      init() {
+        // Tarjetas de ocasiones
+        $('#occasions').innerHTML = OCCASIONS.map((o, i) => `
+          <button class="occasion" data-occasion="${o.id}" data-reveal style="--d:${i * .08}s" data-cursor="Ver">
+            <img src="${img(o.img, 600)}" alt="" loading="lazy" width="600" height="840" />
+            <span class="occasion__body">
+              <span class="occasion__num">0${i + 1}</span>
+              <span class="occasion__name">${o.name}</span>
+              <span class="occasion__cta">Ver arreglos →</span>
+            </span>
+          </button>`).join('');
+        $$('#occasions .occasion').forEach(b => {
+          Reveal.observe(b);
+          b.addEventListener('click', () => this.setOccasion(b.dataset.occasion, true));
+        });
+
+        // Pestañas de ocasión
+        const tabs = $('#occasionTabs');
+        tabs.insertAdjacentHTML('beforeend', [{ id: 'todas', name: 'Todas' }, ...OCCASIONS].map(o =>
+          `<button class="tab" role="tab" aria-selected="${o.id === 'todas'}" data-occ="${o.id}">${o.id === 'todas' ? 'Todas' : o.name}</button>`).join(''));
+        tabs.addEventListener('click', e => { const t = e.target.closest('[data-occ]'); if (t) this.setOccasion(t.dataset.occ); });
+
+        // Chips de color
+        $('#colorChips').innerHTML = COLORS.map(c =>
+          `<button class="chip" aria-pressed="false" data-color="${c.id}"><span class="swatch" style="background:${c.swatch}"></span>${c.name}</button>`).join('');
+        $('#colorChips').addEventListener('click', e => {
+          const c = e.target.closest('[data-color]'); if (!c) return;
+          state.filters.color = state.filters.color === c.dataset.color ? null : c.dataset.color;
+          $$('#colorChips .chip').forEach(ch => ch.setAttribute('aria-pressed', ch.dataset.color === state.filters.color));
+          this.render();
+        });
+
+        // Rango de precio
+        const range = $('#priceRange');
+        const syncRange = () => {
+          const p = (range.value - range.min) / (range.max - range.min) * 100;
+          range.style.setProperty('--p', p + '%');
+          $('#priceOut').textContent = money(range.value);
+        };
+        range.addEventListener('input', () => { state.filters.maxPrice = +range.value; syncRange(); this.render(); });
+        syncRange();
+
+        $('#resetFilters').addEventListener('click', () => this.reset());
+
+        // Selectores de ocasión del navbar y menú móvil
+        ['#navOccasion', '#mobileOccasion'].forEach(sel => $(sel).addEventListener('change', e => {
+          this.setOccasion(e.target.value, true);
+          Menu.close();
+        }));
+
+        // Delegación de eventos sobre la grilla
+        $('#products').addEventListener('click', e => {
+          const card = e.target.closest('.product'); if (!card) return;
+          const id = card.dataset.id;
+          const sizeBtn = e.target.closest('[data-size]');
+          if (sizeBtn) { this.setCardSize(card, id, sizeBtn.dataset.size); return; }
+          if (e.target.closest('[data-action="fav"]')) { this.toggleFav(e.target.closest('[data-action="fav"]'), id); return; }
+          if (e.target.closest('[data-action="add"]')) {
+            const p = PRODUCTS.find(x => x.id === id);
+            Cart.add({ ...this.baseItem(p, state.selectedSize[id] || 'clasico') }, e.target.closest('[data-action="add"]'));
+            return;
+          }
+          if (e.target.closest('[data-action="customize"]') || e.target.closest('.product__media')) Modal.open(id);
+        });
+
+        window.addEventListener('resize', () => { moveIndicator(tabs); moveIndicator($('#freqTabs')); });
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { moveIndicator(tabs); moveIndicator($('#freqTabs')); });
+        this.render();
+        requestAnimationFrame(() => moveIndicator(tabs));
+      },
+      baseItem(p, sizeId) {
+        const size = SIZES.find(s => s.id === sizeId);
+        return { pid: p.id, name: p.name, img: img(p.img, 300), size: size.name, unit: Math.round(p.price * size.mult / 10) * 10, extras: [], date: '', time: '', card: null };
+      },
+      priceFor(p, sizeId) { return Math.round(p.price * SIZES.find(s => s.id === sizeId).mult / 10) * 10; },
+      setOccasion(id, scroll = false) {
+        state.filters.occasion = id;
+        $$('#occasionTabs .tab').forEach(t => t.setAttribute('aria-selected', t.dataset.occ === id));
+        $('#navOccasion').value = id; $('#mobileOccasion').value = id;
+        moveIndicator($('#occasionTabs'));
+        const active = $('#occasionTabs [aria-selected="true"]');
+        if (active) active.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
+        this.render();
+        if (scroll) $('#catalogo').scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
+      },
+      reset() {
+        state.filters = { occasion: 'todas', color: null, maxPrice: 3500 };
+        const r = $('#priceRange'); r.value = 3500; r.dispatchEvent(new Event('input'));
+        $$('#colorChips .chip').forEach(ch => ch.setAttribute('aria-pressed', 'false'));
+        this.setOccasion('todas');
+      },
+      filtered() {
+        const f = state.filters;
+        return PRODUCTS.filter(p =>
+          (f.occasion === 'todas' || p.occasion.includes(f.occasion)) &&
+          (!f.color || p.color === f.color) &&
+          p.price <= f.maxPrice);
+      },
+      cardHTML(p, i) {
+        const size = state.selectedSize[p.id] || 'clasico';
+        const fav = state.favorites.has(p.id);
+        return `
+        <article class="product" data-id="${p.id}" style="animation-delay:${Math.min(i, 8) * 70}ms">
+          <div class="product__media" data-cursor="Ver">
+            ${p.tag ? `<span class="product__tag ${p.hot ? 'product__tag--hot' : ''}">${p.tag}</span>` : ''}
+            <button class="product__fav" data-action="fav" aria-pressed="${fav}" aria-label="Guardar ${escapeHTML(p.name)} en favoritos">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" /></svg>
+            </button>
+            <img class="img-main" src="${img(p.img, 700)}" alt="${escapeHTML(p.name)}: ${escapeHTML(p.flowers)}" loading="lazy" width="700" height="805" />
+            <img class="img-alt" src="${img(p.alt, 700)}" alt="" loading="lazy" width="700" height="805" />
+            <div class="product__quick">
+              <button class="btn btn--light" data-action="customize"><span>Vista rápida</span></button>
+              <button class="btn btn--coral" data-action="add"><span>Agregar</span></button>
+            </div>
+          </div>
+          <div class="product__body">
+            <div class="product__top">
+              <h3 class="product__name">${p.name}</h3>
+              <span class="product__price">${money(this.priceFor(p, size))}</span>
+            </div>
+            <p class="product__flowers">${p.flowers}</p>
+            <div class="sizes" role="group" aria-label="Tamaño">
+              ${SIZES.map(s => `<button class="size-btn" data-size="${s.id}" aria-pressed="${s.id === size}">${s.name}</button>`).join('')}
+            </div>
+          </div>
+        </article>`;
+      },
+      render() {
+        const list = this.filtered(), grid = $('#products');
+        $('#resultCount').textContent = `Mostrando ${list.length} de ${PRODUCTS.length} arreglos`;
+        if (!list.length) {
+          grid.innerHTML = `<div class="empty-state"><h3>Ningún arreglo coincide</h3><p>Prueba otra paleta o amplía el rango de precio.</p><button class="btn btn--light" type="button" id="emptyReset"><span>Limpiar filtros</span></button></div>`;
+          $('#emptyReset').addEventListener('click', () => this.reset());
+          return;
+        }
+        grid.innerHTML = list.map((p, i) => this.cardHTML(p, i)).join('');
+        $$('.product', grid).forEach(c => Pointer.bindTilt(c));
+      },
+      setCardSize(card, id, size) {
+        state.selectedSize[id] = size;
+        $$('[data-size]', card).forEach(b => b.setAttribute('aria-pressed', b.dataset.size === size));
+        const priceEl = $('.product__price', card);
+        priceEl.textContent = money(this.priceFor(PRODUCTS.find(p => p.id === id), size));
+        priceEl.classList.remove('flash'); void priceEl.offsetWidth; priceEl.classList.add('flash');
+      },
+      toggleFav(btn, id) {
+        if (state.favorites.has(id)) state.favorites.delete(id); else state.favorites.add(id);
+        const on = state.favorites.has(id);
+        btn.setAttribute('aria-pressed', on);
+        btn.classList.remove('pop'); void btn.offsetWidth; btn.classList.add('pop');
+        Toast.show(on ? 'Guardado en favoritos ♡' : 'Eliminado de favoritos');
+      }
+    };
+
+    /* ==========================================================
+       MÓDULO: Capas (overlay, foco y bloqueo de scroll)
+       ========================================================== */
+    const Layers = {
+      stack: [],
+      open(el, onClose) {
+        this.stack.push({ el, onClose, last: document.activeElement });
+        $('#overlay').classList.add('is-open');
+        document.body.classList.add('is-locked');
+        el.classList.add('is-open');
+        setTimeout(() => { const f = el.querySelector('button, input, select, textarea, [href]'); f && f.focus({ preventScroll: true }); }, 350);
+      },
+      close(el) {
+        const i = this.stack.findIndex(s => s.el === el); if (i < 0) return;
+        const [layer] = this.stack.splice(i, 1);
+        el.classList.remove('is-open');
+        if (!this.stack.length) { $('#overlay').classList.remove('is-open'); document.body.classList.remove('is-locked'); }
+        layer.last && layer.last.focus && layer.last.focus({ preventScroll: true });
+      },
+      closeTop() { const top = this.stack[this.stack.length - 1]; if (top) top.onClose ? top.onClose() : this.close(top.el); },
+      init() {
+        $('#overlay').addEventListener('click', () => this.closeTop());
+        document.addEventListener('keydown', e => {
+          if (e.key !== 'Escape') return;
+          if ($('#searchPanel').classList.contains('is-open')) { Search.close(); return; }
+          if (document.body.classList.contains('menu-open')) { Menu.close(); return; }
+          this.closeTop();
+        });
+      }
+    };
+
+    /* ==========================================================
+       MÓDULO: Modal de personalización
+       ========================================================== */
+    const Modal = {
+      el: null,
+      init() {
+        this.el = $('#productModal');
+        $('#modalClose').addEventListener('click', () => this.close());
+        $('#modalSizes').addEventListener('change', e => { state.modal.size = e.target.value; this.updateTotal(); });
+        $('#modalExtras').addEventListener('change', e => {
+          e.target.checked ? state.modal.extras.add(e.target.value) : state.modal.extras.delete(e.target.value);
+          this.updateTotal();
+        });
+        ['#cardTo', '#cardFrom', '#cardMsg'].forEach(s => $(s).addEventListener('input', () => this.updatePreview()));
+        $('#modalDate').min = todayISO();
+        $('#modalAdd').addEventListener('click', () => this.add());
+      },
+      open(id) {
+        const p = PRODUCTS.find(x => x.id === id); if (!p) return;
+        state.modal = { product: p, size: state.selectedSize[id] || 'clasico', extras: new Set() };
+        $('#modalImg').src = img(p.img, 1000); $('#modalImg').alt = p.name;
+        $('#modalTitle').textContent = p.name;
+        $('#modalEyebrow').textContent = p.flowers;
+        $('#modalDesc').textContent = p.desc;
+        $('#modalSizes').innerHTML = SIZES.map(s => `
+          <label class="opt"><input type="radio" name="msize" value="${s.id}" ${s.id === state.modal.size ? 'checked' : ''} />
+          <span><b>${s.name}</b><small>${money(Catalog.priceFor(p, s.id))}</small><small>${s.note}</small></span></label>`).join('');
+        $('#modalExtras').innerHTML = EXTRAS.map(x => `
+          <label class="opt"><input type="checkbox" value="${x.id}" />
+          <span><b><span class="emoji" aria-hidden="true">${x.emoji}</span> ${x.name}</b><small>+ ${money(x.price)}</small></span></label>`).join('');
+        $('#modalDate').value = todayISO();
+        $('#modalTime').selectedIndex = new Date().getHours() < 11 ? 1 : 2;
+        ['#cardTo', '#cardFrom', '#cardMsg'].forEach(s => { $(s).value = ''; });
+        this.updatePreview(); this.updateTotal();
+        this.el.scrollTop = 0;
+        Layers.open(this.el, () => this.close());
+        Pointer.bindMagnetic(this.el);
+      },
+      close() { Layers.close(this.el); },
+      total() {
+        const m = state.modal;
+        return Catalog.priceFor(m.product, m.size) + [...m.extras].reduce((s, id) => s + EXTRAS.find(x => x.id === id).price, 0);
+      },
+      updateTotal() {
+        const el = $('#modalTotal');
+        el.textContent = money(this.total());
+        el.classList.remove('flash'); void el.offsetWidth; el.style.animation = 'priceFlash .45s var(--ease-out)';
+        setTimeout(() => { el.style.animation = ''; }, 460);
+      },
+      updatePreview() {
+        const to = $('#cardTo').value.trim(), from = $('#cardFrom').value.trim(), msg = $('#cardMsg').value;
+        $('#charCount').textContent = msg.length;
+        $('#prevTo').textContent = to ? `Para ${to}` : 'Para ti';
+        $('#prevFrom').textContent = from ? `— ${from}` : '— Con amor';
+        const m = $('#prevMsg');
+        m.classList.toggle('is-empty', !msg.trim());
+        m.innerHTML = (msg.trim() ? escapeHTML(msg).replace(/\n/g, '<br>') : 'Tu mensaje aparecerá aquí, escrito con tinta y cariño.') + '<span class="caret"></span>';
+      },
+      add() {
+        const m = state.modal, p = m.product;
+        const date = $('#modalDate').value;
+        if (!date) { $('#modalDate').focus(); Toast.show('Elige una fecha de entrega'); return; }
+        const extras = [...m.extras].map(id => EXTRAS.find(x => x.id === id));
+        Cart.add({
+          ...Catalog.baseItem(p, m.size),
+          unit: this.total(),
+          extras: extras.map(x => x.name),
+          date, time: $('#modalTime').value,
+          card: { to: $('#cardTo').value.trim(), from: $('#cardFrom').value.trim(), msg: $('#cardMsg').value.trim() }
+        }, $('#modalAdd'));
+        this.close();
+      }
+    };
+
+    /* ==========================================================
+       MÓDULO: Carrito lateral
+       ========================================================== */
+    const FREE_SHIPPING = CONFIG.freeShippingFrom, SHIPPING = CONFIG.shippingCost;
+    const Cart = {
+      el: null,
+      init() {
+        this.el = $('#cartDrawer');
+        $('#cartToggle').addEventListener('click', () => this.open());
+        $('#cartClose').addEventListener('click', () => this.close());
+        $('#cartItems').addEventListener('click', e => {
+          const row = e.target.closest('.cart-item'); if (!row) return;
+          const i = state.cart.findIndex(it => it.key === row.dataset.key); if (i < 0) return;
+          if (e.target.closest('[data-q="+"]')) { state.cart[i].qty++; this.update(); }
+          else if (e.target.closest('[data-q="-"]')) {
+            if (state.cart[i].qty > 1) { state.cart[i].qty--; this.update(); } else this.remove(row, i);
+          } else if (e.target.closest('[data-remove]')) this.remove(row, i);
+        });
+        $('#checkoutBtn').addEventListener('click', () => this.checkout());
+        $('#successClose').addEventListener('click', () => {
+          $('#success').classList.remove('is-open');
+          document.body.classList.remove('is-locked');
+        });
+        this.update(false);
+      },
+      open() { Layers.open(this.el, () => this.close()); },
+      close() { Layers.close(this.el); },
+      add(item, sourceEl) {
+        const key = JSON.stringify([item.pid, item.size, item.extras, item.date, item.time, item.card, item.unit]);
+        const found = state.cart.find(it => it.key === key);
+        if (found) found.qty++; else state.cart.push({ ...item, key, qty: 1 });
+        if (sourceEl) this.flyToCart(sourceEl);
+        this.update(true);
+        Toast.show(`${item.name} se agregó al carrito`);
+      },
+      remove(row, i) {
+        row.classList.add('is-removing');
+        setTimeout(() => { state.cart.splice(i, 1); this.update(); }, prefersReduced ? 0 : 350);
+      },
+      flyToCart(from) {
+        if (prefersReduced) return;
+        const a = from.getBoundingClientRect(), b = $('#cartToggle').getBoundingClientRect();
+        const dot = document.createElement('span');
+        Object.assign(dot.style, { position: 'fixed', left: a.left + a.width / 2 + 'px', top: a.top + a.height / 2 + 'px', width: '16px', height: '16px', margin: '-8px', borderRadius: '50%', background: 'var(--coral)', zIndex: 600, pointerEvents: 'none', transition: 'transform .8s cubic-bezier(.65,0,.35,1), opacity .8s' });
+        document.body.appendChild(dot);
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          dot.style.transform = `translate(${b.left + b.width / 2 - (a.left + a.width / 2)}px, ${b.top + b.height / 2 - (a.top + a.height / 2)}px) scale(.4)`;
+          dot.style.opacity = '.2';
+        }));
+        setTimeout(() => dot.remove(), 850);
+      },
+      totals() {
+        const subtotal = state.cart.reduce((s, it) => s + it.unit * it.qty, 0);
+        const shipping = subtotal === 0 || subtotal >= FREE_SHIPPING ? 0 : SHIPPING;
+        return { subtotal, shipping, total: subtotal + shipping, count: state.cart.reduce((s, it) => s + it.qty, 0) };
+      },
+      update(bump = false) {
+        saveCart();
+        const t = this.totals();
+        const badge = $('#cartCount');
+        badge.textContent = t.count;
+        badge.classList.toggle('is-visible', t.count > 0);
+        if (bump) { badge.classList.remove('bump'); void badge.offsetWidth; badge.classList.add('bump'); }
+        $('#cartHeadCount').textContent = t.count;
+        $('#cartToggle').setAttribute('aria-label', `Abrir carrito (${t.count} productos)`);
+
+        const missing = Math.max(0, FREE_SHIPPING - t.subtotal);
+        $('#shipText').innerHTML = t.subtotal === 0 ? 'Envío gratis en pedidos desde ' + money(FREE_SHIPPING)
+          : missing > 0 ? `Te faltan <b>${money(missing)}</b> para envío gratis` : '🎉 ¡Tienes <b>envío gratis</b>!';
+        $('#shipBar').style.transform = `scaleX(${Math.min(1, t.subtotal / FREE_SHIPPING)})`;
+
+        const wrap = $('#cartItems');
+        if (!state.cart.length) {
+          wrap.innerHTML = `<div class="drawer__empty">
+            <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M50 90 C50 70 50 55 50 40" /><path d="M50 40 C38 28 40 14 50 8 C60 14 62 28 50 40Z" /><path d="M50 60 C36 58 28 50 26 40 C38 40 46 48 50 60Z" /><path d="M50 70 C64 68 72 60 74 50 C62 50 54 58 50 70Z" /></svg>
+            <h3>Tu carrito está vacío</h3><p>Explora la colección o arma un ramo a tu medida.</p></div>`;
+          $('#cartFoot').style.display = 'none';
+          return;
+        }
+        $('#cartFoot').style.display = '';
+        wrap.innerHTML = state.cart.map((it, i) => `
+          <div class="cart-item" data-key="${escapeHTML(it.key)}" style="animation-delay:${i * 50}ms">
+            ${it.img ? `<img src="${it.img}" alt="" loading="lazy" />` : `<div class="cart-item__thumb-svg" aria-hidden="true">${it.thumb || '✿'}</div>`}
+            <div>
+              <div class="cart-item__name">${escapeHTML(it.name)}</div>
+              <div class="cart-item__meta">${escapeHTML(it.size)}${it.date ? ' · ' + escapeHTML(it.date) + ' ' + escapeHTML(it.time) : ''}</div>
+              ${it.extras.length ? `<div class="cart-item__meta">+ ${it.extras.map(escapeHTML).join(', ')}</div>` : ''}
+              ${it.card && it.card.msg ? `<div class="cart-item__meta">✉︎ “${escapeHTML(it.card.msg.slice(0, 50))}${it.card.msg.length > 50 ? '…' : ''}”</div>` : ''}
+              <div class="cart-item__row">
+                <div class="qty"><button data-q="-" aria-label="Restar uno">−</button><span>${it.qty}</span><button data-q="+" aria-label="Sumar uno">+</button></div>
+                <span class="cart-item__price">${money(it.unit * it.qty)}</span>
+              </div>
+              <button class="cart-item__remove" data-remove>Eliminar</button>
+            </div>
+          </div>`).join('');
+        $('#cartSubtotal').textContent = money(t.subtotal);
+        $('#cartShipping').textContent = t.shipping ? money(t.shipping) : 'Gratis';
+        $('#cartTotal').textContent = money(t.total);
+      },
+      checkout() {
+        if (!state.cart.length) return;
+        const btn = $('#checkoutBtn'), label = $('#checkoutLabel');
+        btn.disabled = true; label.textContent = 'Procesando…';
+        setTimeout(() => {
+          btn.disabled = false; label.textContent = 'Finalizar compra';
+          state.cart = []; this.update();
+          this.close();
+          $('#orderId').textContent = 'PEDIDO #AB' + Math.floor(100000 + Math.random() * 900000);
+          $('#success').classList.add('is-open');
+          document.body.classList.add('is-locked');
+          setTimeout(() => $('#successClose').focus(), 600);
+          this.confetti();
+        }, prefersReduced ? 200 : 1300);
+      },
+      confetti() {
+        if (prefersReduced) return;
+        const colors = ['#E05A47', '#EC4899', '#C69C6D', '#F3EDE3', '#D946EF'];
+        for (let i = 0; i < 40; i++) {
+          const c = document.createElement('span'); c.className = 'confetti';
+          c.style.left = innerWidth / 2 + 'px'; c.style.top = innerHeight / 2 + 'px';
+          c.style.background = colors[i % colors.length];
+          document.body.appendChild(c);
+          const ang = Math.random() * Math.PI * 2, dist = 120 + Math.random() * 320;
+          c.animate([
+            { transform: 'translate(0,0) rotate(0)', opacity: 1 },
+            { transform: `translate(${Math.cos(ang) * dist}px, ${Math.sin(ang) * dist + 200}px) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+          ], { duration: 1600 + Math.random() * 900, delay: 900, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'both' }).onfinish = () => c.remove();
+        }
+      }
+    };
+
+    /* ==========================================================
+       MÓDULO: Configurador "Arma tu ramo"
+       ========================================================== */
+    const Builder = {
+      init() {
+        $('#flowerGrid').innerHTML = BUILDER_FLOWERS.map(f => `
+          <button type="button" class="flower-opt" data-flower="${f.id}" aria-pressed="false">
+            <span class="check" aria-hidden="true">✓</span>
+            <span class="bloom" style="background:radial-gradient(circle at 35% 35%, #fff8, ${f.color})" aria-hidden="true"></span>
+            <b>${f.name}</b><small>${money(f.price)} / tallo</small>
+          </button>`).join('');
+        const radios = (wrap, name, items, current, extra = () => '') => {
+          $(wrap).innerHTML = items.map(o => `
+            <label class="opt"><input type="radio" name="${name}" value="${o.id}" ${o.id === current ? 'checked' : ''} />
+            <span><b>${o.name}</b><small>${o.price ? '+ ' + money(o.price) : 'Incluido'}${o.note ? ' · ' + o.note : ''}</small>${extra(o)}</span></label>`).join('');
+        };
+        radios('#foliageOpts', 'foliage', FOLIAGE, state.builder.foliage);
+        radios('#paletteOpts', 'palette', PALETTES, state.builder.palette, o => `<span class="palette-dots">${o.colors.map(c => `<i style="background:${c};box-shadow:inset 0 0 0 1px #0002"></i>`).join('')}</span>`);
+        radios('#wrapOpts', 'wrap', WRAPS, state.builder.wrap);
+
+        $('#flowerGrid').addEventListener('click', e => {
+          const b = e.target.closest('[data-flower]'); if (!b) return;
+          const id = b.dataset.flower, list = state.builder.flowers;
+          if (list.includes(id)) list.splice(list.indexOf(id), 1);
+          else if (list.length >= 3) { this.error('Puedes elegir hasta 3 variedades.'); return; }
+          else list.push(id);
+          b.setAttribute('aria-pressed', list.includes(id));
+          this.error(''); this.render(true);
+        });
+        $('#stemMinus').addEventListener('click', () => { state.builder.stems = Math.max(3, state.builder.stems - 1); this.render(true); });
+        $('#stemPlus').addEventListener('click', () => { state.builder.stems = Math.min(15, state.builder.stems + 1); this.render(true); });
+        ['foliage', 'palette', 'wrap'].forEach(n => $$(`input[name="${n}"]`).forEach(r => r.addEventListener('change', () => { state.builder[n] = r.value; this.render(true); })));
+        $('#builderMsg').addEventListener('input', e => { state.builder.msg = e.target.value; this.render(false); });
+
+        $('#stepNext').addEventListener('click', () => state.builder.step < 3 ? this.go(state.builder.step + 1) : this.addToCart());
+        $('#stepPrev').addEventListener('click', () => this.go(state.builder.step - 1));
+        $$('.step-pill').forEach(p => p.addEventListener('click', () => this.go(+p.dataset.goto)));
+        this.render(true);
+      },
+      error(msg) { $('#builderError').textContent = msg; },
+      go(step) {
+        if (step > 1 && !state.builder.flowers.length) { this.error('Elige al menos una flor para continuar.'); return; }
+        const back = step < state.builder.step;
+        state.builder.step = step;
+        $$('.step-panel').forEach(p => {
+          const on = +p.dataset.step === step;
+          p.classList.toggle('is-active', on); p.classList.toggle('is-back', on && back);
+        });
+        $$('.step-pill').forEach(p => {
+          const n = +p.dataset.goto;
+          p.toggleAttribute('aria-current', n === step); if (n === step) p.setAttribute('aria-current', 'step');
+          p.classList.toggle('is-done', n < step);
+        });
+        $('#stepPrev').disabled = step === 1;
+        $('#stepNextLabel').textContent = step === 3 ? 'Agregar al carrito' : 'Siguiente';
+        this.error('');
+      },
+      calc() {
+        const b = state.builder;
+        const flowers = b.flowers.map(id => BUILDER_FLOWERS.find(f => f.id === id));
+        const flowersCost = flowers.reduce((s, f) => s + f.price * b.stems, 0);
+        const fol = FOLIAGE.find(f => f.id === b.foliage), pal = PALETTES.find(p => p.id === b.palette), wrap = WRAPS.find(w => w.id === b.wrap);
+        const design = flowers.length ? 150 : 0; // mano de obra de diseño
+        return { flowers, fol, pal, wrap, flowersCost, design, total: flowers.length ? flowersCost + fol.price + pal.price + wrap.price + design : 0 };
+      },
+      render(redraw) {
+        const c = this.calc(), b = state.builder;
+        $('#stemCount').textContent = b.stems;
+        const rows = [];
+        c.flowers.forEach(f => rows.push([`${f.name} × ${b.stems}`, money(f.price * b.stems)]));
+        if (c.flowers.length) {
+          rows.push([`Follaje: ${c.fol.name}`, c.fol.price ? money(c.fol.price) : '—']);
+          rows.push([`Paleta: ${c.pal.name}`, c.pal.price ? money(c.pal.price) : '—']);
+          rows.push([`Envoltura: ${c.wrap.name}`, c.wrap.price ? money(c.wrap.price) : '—']);
+          rows.push(['Diseño floral', money(c.design)]);
+          if (b.msg.trim()) rows.push(['Dedicatoria', '✓ Incluida']);
+        }
+        $('#summaryList').innerHTML = rows.map(r => `<li><span>${escapeHTML(r[0])}</span><span>${r[1]}</span></li>`).join('');
+        this.animateTotal(c.total);
+        if (redraw) this.draw(c);
+      },
+      animateTotal(target) {
+        const el = $('#builderTotal'), from = this._shown || 0, t0 = performance.now(), dur = prefersReduced ? 0 : 600;
+        cancelAnimationFrame(this._raf);
+        const step = now => {
+          const p = dur ? Math.min((now - t0) / dur, 1) : 1, e = 1 - Math.pow(1 - p, 3);
+          this._shown = from + (target - from) * e;
+          el.textContent = money(this._shown);
+          if (p < 1) this._raf = requestAnimationFrame(step);
+        };
+        this._raf = requestAnimationFrame(step);
+      },
+      /* Dibuja un ramo SVG generativo según la selección */
+      draw(c) {
+        const svg = $('#bouquetSvg'), b = state.builder;
+        $('#stageEmpty').style.display = c.flowers.length ? 'none' : 'grid';
+        if (!c.flowers.length) { svg.innerHTML = ''; return; }
+        const rnd = (() => { let s = 7; return () => (s = (s * 9301 + 49297) % 233280) / 233280; })(); // aleatorio determinista
+        let out = '';
+        // Envoltura
+        const wrapFill = { kraft: '#C9A27A', seda: '#F6E7EC', caja: '#1C1917', florero: 'rgba(180,210,220,.55)' }[b.wrap];
+        if (b.wrap === 'caja') out += `<rect x="85" y="185" width="130" height="80" rx="10" fill="${wrapFill}"/><rect x="85" y="185" width="130" height="10" fill="#C69C6D"/>`;
+        else if (b.wrap === 'florero') out += `<path d="M110 190 Q100 270 125 280 L175 280 Q200 270 190 190 Z" fill="${wrapFill}" stroke="#9fb9c2"/>`;
+        else out += `<path d="M90 165 L150 290 L210 165 Z" fill="${wrapFill}" opacity=".95"/><path d="M110 170 L150 290 L130 168Z" fill="#0001"/><path d="M135 245 Q150 235 165 245" stroke="#C69C6D" stroke-width="3" fill="none"/>`;
+        // Follaje
+        if (c.fol.color) {
+          for (let i = 0; i < 9; i++) {
+            const ang = -70 + i * 17.5, x = 150 + Math.sin(ang * Math.PI / 180) * 105, y = 175 - Math.cos(ang * Math.PI / 180) * 110;
+            out += `<g class="leaf-g" style="animation-delay:${i * 40}ms"><path d="M150 190 Q${(150 + x) / 2 + 10} ${(190 + y) / 2} ${x} ${y}" stroke="${c.fol.color}" stroke-width="2" fill="none"/><ellipse cx="${x}" cy="${y}" rx="9" ry="18" fill="${c.fol.color}" transform="rotate(${ang} ${x} ${y})"/></g>`;
+          }
+        }
+        // Flores (cantidad proporcional a tallos)
+        const total = Math.min(22, c.flowers.length * Math.ceil(b.stems / 2) + 2);
+        for (let i = 0; i < total; i++) {
+          const f = c.flowers[i % c.flowers.length];
+          const a = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * 62;
+          const x = 150 + Math.cos(a) * r * 1.15, y = 120 + Math.sin(a) * r * .8;
+          const size = 13 + rnd() * 9;
+          const accent = c.pal.colors[i % c.pal.colors.length];
+          const fill = i % 3 === 2 ? accent : f.color;
+          out += `<g class="bloom-g" style="animation-delay:${i * 35}ms">${this.bloom(f.id, x, y, size, fill)}</g>`;
+        }
+        svg.innerHTML = out;
+      },
+      bloom(type, x, y, s, fill) {
+        const petals = { girasol: 12, hortensia: 4, tulipan: 3, lisianthus: 5, peonia: 8, rosa: 6 }[type] || 6;
+        let p = '';
+        for (let k = 0; k < petals; k++) {
+          const ang = 360 / petals * k;
+          p += `<ellipse cx="${x}" cy="${y - s * .55}" rx="${s * .42}" ry="${s * .62}" fill="${fill}" transform="rotate(${ang} ${x} ${y})" opacity=".92"/>`;
+        }
+        const core = type === 'girasol' ? '#5B3A1A' : type === 'hortensia' ? '#fff' : '#F4D7A1';
+        return p + `<circle cx="${x}" cy="${y}" r="${s * (type === 'girasol' ? .45 : .25)}" fill="${core}"/>`;
+      },
+      addToCart() {
+        const c = this.calc(), b = state.builder;
+        if (!c.flowers.length) { this.go(1); this.error('Elige al menos una flor.'); return; }
+        Cart.add({
+          pid: 'custom', name: 'Ramo a medida', img: '', thumb: '<span style="font-size:2rem">💐</span>',
+          size: `${c.flowers.map(f => f.name).join(', ')} · ${b.stems} tallos c/u`, unit: c.total,
+          extras: [c.fol.name, c.pal.name, c.wrap.name], date: '', time: '',
+          card: b.msg.trim() ? { to: '', from: '', msg: b.msg.trim() } : null
+        }, $('#stepNext'));
+      }
+    };
+
+    /* ==========================================================
+       MÓDULO: Suscripciones y formularios
+       ========================================================== */
+    const Plans = {
+      init() {
+        const per = { semanal: 'por entrega · cada semana', quincenal: 'por entrega · cada 15 días', mensual: 'por entrega · una vez al mes' };
+        $('#plans').innerHTML = PLANS.map((p, i) => `
+          <article class="plan ${p.featured ? 'plan--featured' : ''}" data-reveal style="--d:${i * .12}s">
+            ${p.featured ? '<span class="plan__badge">Favorito</span>' : ''}
+            <h3 class="plan__name">${p.name}</h3>
+            <p class="plan__desc">${p.desc}</p>
+            <div class="plan__price"><strong data-plan="${p.id}">${money(p.prices[state.freq])}</strong><span data-per>${per[state.freq]}</span></div>
+            <ul class="plan__list">${p.features.map(f => `<li>${f}</li>`).join('')}</ul>
+            <button class="btn ${p.featured ? 'btn--gold' : 'btn--light'} btn--block" data-sub="${p.id}" data-magnetic><span>Suscribirme</span><span class="arrow" aria-hidden="true">→</span></button>
+          </article>`).join('');
+        $$('#plans [data-reveal]').forEach(el => Reveal.observe(el));
+        Pointer.bindMagnetic($('#plans'));
+
+        const tabs = $('#freqTabs');
+        tabs.addEventListener('click', e => {
+          const t = e.target.closest('[data-freq]'); if (!t) return;
+          state.freq = t.dataset.freq;
+          $$('[data-freq]', tabs).forEach(b => b.setAttribute('aria-selected', b === t));
+          moveIndicator(tabs);
+          PLANS.forEach(p => {
+            const el = $(`[data-plan="${p.id}"]`);
+            el.textContent = money(p.prices[state.freq]);
+            el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap');
+          });
+          $$('#plans [data-per]').forEach(s => { s.textContent = per[state.freq]; });
+        });
+        requestAnimationFrame(() => moveIndicator(tabs));
+
+        $('#plans').addEventListener('click', e => {
+          const b = e.target.closest('[data-sub]'); if (!b) return;
+          const p = PLANS.find(x => x.id === b.dataset.sub);
+          Cart.add({ pid: 'sub-' + p.id, name: `Suscripción ${p.name}`, img: '', thumb: '<span style="font-size:2rem">🌿</span>', size: `Plan ${state.freq}`, unit: p.prices[state.freq], extras: [], date: '', time: '', card: null }, b);
+        });
+      }
+    };
+
+    const Forms = {
+      init() {
+        const ev = $('#eventForm');
+        $('#eventDate').min = todayISO();
+        ev.addEventListener('submit', e => {
+          e.preventDefault();
+          const invalid = [...ev.elements].find(el => el.required && !el.checkValidity());
+          if (invalid) { invalid.focus(); invalid.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], { duration: 300 }); Toast.show('Completa los campos requeridos'); return; }
+          ev.reset();
+          Toast.show('¡Gracias! Te enviaremos tu propuesta en 48 horas');
+        });
+        const nl = $('#newsletterForm');
+        nl.addEventListener('submit', e => {
+          e.preventDefault();
+          const input = $('#nlEmail');
+          if (!input.checkValidity() || !input.value) { input.focus(); Toast.show('Escribe un correo válido'); return; }
+          nl.reset();
+          Toast.show('¡Listo! Revisa tu correo: tu regalo de bienvenida va en camino 🎁');
+        });
+      }
+    };
+
+    /* ==========================================================
+       MÓDULO: Acordeón de cuidados
+       ========================================================== */
+    const Accordion = {
+      init() {
+        const acc = $('#accordion');
+        acc.innerHTML = CARE_TIPS.map((t, i) => `
+          <div class="acc-item ${i === 0 ? 'is-open' : ''}">
+            <h3 style="font-size:inherit;margin:0"><button class="acc-trigger" aria-expanded="${i === 0}" aria-controls="acc-${i}" id="acc-btn-${i}">
+              <span><span class="num">0${i + 1}</span>${t.t}</span><span class="acc-icon" aria-hidden="true"></span>
+            </button></h3>
+            <div class="acc-panel" id="acc-${i}" role="region" aria-labelledby="acc-btn-${i}"><div><p>${t.d}</p></div></div>
+          </div>`).join('');
+        acc.addEventListener('click', e => {
+          const btn = e.target.closest('.acc-trigger'); if (!btn) return;
+          const item = btn.closest('.acc-item'), open = !item.classList.contains('is-open');
+          $$('.acc-item', acc).forEach(it => { it.classList.remove('is-open'); $('.acc-trigger', it).setAttribute('aria-expanded', 'false'); });
+          if (open) { item.classList.add('is-open'); btn.setAttribute('aria-expanded', 'true'); }
+        });
+      }
+    };
+
+    /* ==========================================================
+       MÓDULO: Carrusel de testimonios
+       ========================================================== */
+    const Testimonials = {
+      init() {
+        const track = $('#tTrack'), dots = $('#tDots');
+        track.innerHTML = REVIEWS.map((r, i) => `
+          <figure class="t-card" data-reveal style="--d:${Math.min(i, 2) * .12}s;margin:0">
+            <div class="stars" aria-label="5 de 5 estrellas">★★★★★</div>
+            <blockquote>“${r.text}”</blockquote>
+            <figcaption class="t-author"><span class="t-avatar" style="background:${r.color}" aria-hidden="true">${r.name[0]}</span><span><b>${r.name}</b><small>${r.place}</small></span></figcaption>
+          </figure>`).join('');
+        $$('.t-card', track).forEach(c => Reveal.observe(c));
+        dots.innerHTML = REVIEWS.map((_, i) => `<button tabindex="-1" data-i="${i}"></button>`).join('');
+        const cards = $$('.t-card', track);
+        const goTo = i => { const c = cards[Math.max(0, Math.min(cards.length - 1, i))]; track.scrollTo({ left: c.offsetLeft - track.offsetLeft, behavior: prefersReduced ? 'auto' : 'smooth' }); };
+        const current = () => Math.round(track.scrollLeft / (cards[0].offsetWidth + 19));
+        const sync = () => { const i = current(); $$('button', dots).forEach((d, k) => d.classList.toggle('is-active', k === i)); };
+        track.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
+        dots.addEventListener('click', e => { const d = e.target.closest('[data-i]'); if (d) goTo(+d.dataset.i); });
+        $('#tPrev').addEventListener('click', () => goTo(current() - 1));
+        $('#tNext').addEventListener('click', () => goTo(current() + 1));
+        sync();
+        // Avance automático suave (se pausa al interactuar)
+        if (!prefersReduced) {
+          let paused = false;
+          track.addEventListener('pointerenter', () => { paused = true; });
+          track.addEventListener('pointerleave', () => { paused = false; });
+          setInterval(() => {
+            if (paused || document.hidden) return;
+            const r = track.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+            const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 5;
+            atEnd ? goTo(0) : goTo(current() + 1);
+          }, 5000);
+        }
+      }
+    };
+
+    /* ==========================================================
+       MÓDULO: Buscador
+       ========================================================== */
+    const Search = {
+      init() {
+        this.panel = $('#searchPanel'); this.input = $('#searchInput');
+        $('#searchToggle').addEventListener('click', () => this.panel.classList.contains('is-open') ? this.close() : this.open());
+        $('#searchClose').addEventListener('click', () => this.close());
+        this.input.addEventListener('input', () => this.query(this.input.value));
+        $('#searchResults').addEventListener('click', e => {
+          const it = e.target.closest('[data-pid]'); if (!it) return;
+          this.close(); Modal.open(it.dataset.pid);
+        });
+        document.addEventListener('click', e => {
+          if (this.panel.classList.contains('is-open') && !this.panel.contains(e.target) && !e.target.closest('#searchToggle')) this.close();
+        });
+      },
+      open() { this.panel.classList.add('is-open'); $('#searchToggle').setAttribute('aria-expanded', 'true'); setTimeout(() => this.input.focus(), 100); },
+      close() { this.panel.classList.remove('is-open'); $('#searchToggle').setAttribute('aria-expanded', 'false'); },
+      query(q) {
+        const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+        const n = norm(q.trim()), box = $('#searchResults');
+        if (n.length < 2) { box.innerHTML = '<p class="search-hint">Sugerencias: <em>rosas</em>, <em>tulipanes</em>, <em>girasol</em>, <em>plantas</em>.</p>'; return; }
+        const res = PRODUCTS.filter(p => norm(p.name + ' ' + p.flowers + ' ' + p.desc + ' ' + p.occasion.join(' ')).includes(n));
+        box.innerHTML = res.length ? res.map((p, i) => `
+          <button class="search-item" data-pid="${p.id}" style="animation-delay:${i * 40}ms">
+            <img src="${img(p.img, 120)}" alt="" loading="lazy" />
+            <span><strong>${p.name}</strong><small>${p.flowers}</small></span>
+            <span class="price">${money(p.price)}</span>
+          </button>`).join('') : `<p class="search-hint">No encontramos “${escapeHTML(q)}”. Prueba con otra flor u ocasión.</p>`;
+      }
+    };
+
+    /* ==========================================================
+       MÓDULO: Menú móvil
+       ========================================================== */
+    const Menu = {
+      init() {
+        $('#burger').addEventListener('click', () => document.body.classList.contains('menu-open') ? this.close() : this.open());
+        $$('#mobileMenu .m-link').forEach(a => a.addEventListener('click', () => this.close()));
+      },
+      open() {
+        document.body.classList.add('menu-open', 'is-locked');
+        $('#mobileMenu').classList.add('is-open'); $('#mobileMenu').setAttribute('aria-hidden', 'false');
+        $('#burger').classList.add('is-open'); $('#burger').setAttribute('aria-expanded', 'true');
+      },
+      close() {
+        if (!document.body.classList.contains('menu-open')) return;
+        document.body.classList.remove('menu-open');
+        if (!Layers.stack.length) document.body.classList.remove('is-locked');
+        $('#mobileMenu').classList.remove('is-open'); $('#mobileMenu').setAttribute('aria-hidden', 'true');
+        $('#burger').classList.remove('is-open'); $('#burger').setAttribute('aria-expanded', 'false');
+      }
+    };
+
+    /* ==========================================================
+       MÓDULO: Toast
+       ========================================================== */
+    const Toast = {
+      show(msg) {
+        const t = $('#toast'); $('#toastText').textContent = msg;
+        t.classList.add('is-show'); clearTimeout(this._t);
+        this._t = setTimeout(() => t.classList.remove('is-show'), 2600);
+      }
+    };
+
+    /* ==========================================================
+       ARRANQUE
+       ========================================================== */
+    /* Aplica CONFIG a la página */
+    const applyConfig = () => {
+      $$('[data-brand]').forEach(el => { el.textContent = CONFIG.brand; });
+      $('#cfgZones').innerHTML = CONFIG.zones.map(z => `<li>${escapeHTML(z)}</li>`).join('');
+      $('#cfgHours').innerHTML = CONFIG.hours.map(h => `<li>${escapeHTML(h)}</li>`).join('') + `<li>Pedidos express hasta las ${CONFIG.expressCutoffHour}:00</li>`;
+      $('#cfgCutoff').textContent = CONFIG.expressCutoffHour;
+      $('#cfgMobileFoot').textContent = `Entregas el mismo día · pedidos antes de las ${CONFIG.expressCutoffHour}:00`;
+      $$('[data-wa]').forEach(a => {
+        if (!CONFIG.whatsapp) { a.addEventListener('click', e => { e.preventDefault(); Toast.show('Boceto: agrega tu número de WhatsApp en CONFIG'); }); return; }
+        a.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(CONFIG.whatsappText)}`;
+        a.target = '_blank'; a.rel = 'noopener';
+      });
+    };
+    applyConfig();
+    $('#year').textContent = new Date().getFullYear();
+    Preloader.init();
+    Reveal.init();
+    Layers.init();
+    Catalog.init();
+    Modal.init();
+    Cart.init();
+    Builder.init();
+    Plans.init();
+    Forms.init();
+    Accordion.init();
+    Testimonials.init();
+    Search.init();
+    Menu.init();
+    Hero.init();
+    Counters.init();
+    ScrollFX.init();
+    Pointer.init();
+  })();
+  </script>
+</body>
+</html>
