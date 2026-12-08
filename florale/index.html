@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Flor'ale — Florería · Boceto de vista previa</title>
+  <meta name="description" content="Flor'ale: arreglos florales para cumpleaños, aniversarios, condolencias y detalles. Pide fácil por WhatsApp. (Boceto de vista previa)" />
+  <meta name="theme-color" content="#132A1E" />
+  <!-- Boceto: evita que buscadores indexen la vista previa. Quita esta línea al publicar la versión final. -->
+  <meta name="robots" content="noindex, nofollow" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!--
+  =====================================================================
+   GUÍA RÁPIDA DE EDICIÓN (para cuando Flor'ale dé el visto bueno)
+  =====================================================================
+   Todo lo editable está al INICIO del <script>, en tres bloques:
+
+   1) CONFIG  → nombre, logotipo, WhatsApp, colores, horarios, zonas,
+                dirección y mapa de Google Maps.
+      · whatsapp: número con lada internacional, solo dígitos.
+        Ej. México: '52' + 10 dígitos → '5215512345678' o '525512345678'.
+        Si se deja vacío, el botón abre WhatsApp para elegir contacto (modo demo).
+      · logo: ruta de la imagen, ej. 'img/logo.png'. Vacío = espacio reservado.
+      · colors: cambia los valores hex; toda la página se repinta sola.
+      · mapsEmbedUrl: en Google Maps → Compartir → Insertar un mapa →
+        copia SOLO el valor de src="..." del iframe.
+
+   2) OCASIONES → categorías del filtro (id, nombre y foto).
+
+   3) CATALOGO → cada arreglo: nombre, ocasiones, descripción, flores,
+                 precios por tamaño y fotos.
+      · foto / fotoAlt: ruta de la foto real (ej. 'img/ramo-rosas.jpg')
+        o un ID de Unsplash (relleno actual del boceto).
+
+   Para publicar la versión final:
+      · Quita el aviso de boceto: CONFIG.isPreview = false.
+      · Quita la etiqueta <meta name="robots" ...> de arriba.
+  =====================================================================
+  -->
+
+  <style>
+    /* ========== 1. VARIABLES (se sobrescriben desde CONFIG.colors) ========== */
+    :root {
+      --bg: #FAF7F2;
+      --forest: #132A1E;
+      --surface: #FFFFFF;
+      --border: #E7E0D6;
+      --ink: #1C1917;
+      --stone: #57534E;
+      --accent: #E05A47;
+      --petal: #EC4899;
+      --gold: #C69C6D;
+      --cream: #F3EDE3;
+      --wa: #25D366;
+
+      --font-serif: "Fraunces", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --ease: cubic-bezier(.22, 1, .36, 1);
+      --ease-io: cubic-bezier(.65, 0, .35, 1);
+      --spring: cubic-bezier(.34, 1.56, .64, 1);
+      --r: 18px;
+      --r-lg: 28px;
+      --shadow: 0 10px 30px -10px rgba(19, 42, 30, .25);
+      --shadow-lg: 0 30px 60px -20px rgba(19, 42, 30, .35);
+      --container: 1200px;
+      --gutter: clamp(1.1rem, 4vw, 2.5rem);
+      --bar-h: 34px;
+      --nav-h: 64px;
+    }
+
+    /* ========== 2. BASE ========== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 40px); -webkit-text-size-adjust: 100%; }
+    body { margin: 0; font-family: var(--font-sans); line-height: 1.6; color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    body.is-locked { overflow: hidden; }
+    img { max-width: 100%; display: block; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: 0; padding: 0; }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3 { font-family: var(--font-serif); font-weight: 400; line-height: 1.05; margin: 0; letter-spacing: -.02em; }
+    p { margin: 0; }
+    ul { margin: 0; padding: 0; list-style: none; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+    .section { padding-block: clamp(4rem, 9vw, 7rem); position: relative; }
+    .section--dark { background: var(--forest); color: var(--cream); }
+    .eyebrow { display: inline-flex; align-items: center; gap: .6rem; font-size: .74rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); }
+    .eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+    .section--dark .eyebrow { color: var(--gold); }
+    .title { font-size: clamp(2.2rem, 6vw, 4rem); margin-top: .8rem; }
+    .title em { font-style: italic; font-weight: 300; color: var(--accent); }
+    .section--dark .title em { color: var(--gold); }
+    .lead { color: var(--stone); font-size: clamp(1rem, 1.6vw, 1.1rem); max-width: 54ch; margin-top: 1rem; }
+    .section--dark .lead { color: rgba(243, 237, 227, .72); }
+    .head { display: grid; gap: 1rem; margin-bottom: clamp(2rem, 5vw, 3.2rem); }
+    @media (min-width: 900px) { .head { grid-template-columns: 1.2fr 1fr; align-items: end; } }
+
+    /* ========== 3. BOTONES ========== */
+    .btn {
+      --bg-b: var(--forest); --fg-b: #fff; --fill: var(--accent);
+      position: relative; isolation: isolate; overflow: hidden;
+      display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
+      min-height: 50px; padding: .85rem 1.5rem; border-radius: 999px;
+      background: var(--bg-b); color: var(--fg-b); font-weight: 600; font-size: .94rem;
+      transition: transform .5s var(--ease), color .45s var(--ease), box-shadow .45s var(--ease);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn::before { content: ""; position: absolute; inset: -2px; z-index: -1; background: var(--fill); border-radius: 45% 45% 0 0 / 30% 30% 0 0; transform: translateY(105%); transition: transform .6s var(--ease), border-radius .6s var(--ease); }
+    .btn::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .35), transparent); transform: skewX(-20deg); pointer-events: none; }
+    @media (hover: hover) {
+      .btn:hover::before { transform: translateY(0); border-radius: 0; }
+      .btn:hover::after { animation: shine 1s var(--ease); }
+      .btn:hover { box-shadow: var(--shadow); }
+    }
+    .btn:active { transform: scale(.96) !important; transition-duration: .12s; }
+    .btn svg { width: 19px; height: 19px; flex-shrink: 0; }
+    .btn--wa { --bg-b: var(--wa); --fg-b: #0B3D1F; --fill: var(--forest); }
+    @media (hover: hover) { .btn--wa:hover { color: #fff; } }
+    .btn--ghost { --bg-b: transparent; --fg-b: var(--ink); --fill: var(--ink); border: 1px solid currentColor; }
+    @media (hover: hover) { .btn--ghost:hover { color: var(--bg); } }
+    .btn--light { --bg-b: #fff; --fg-b: var(--ink); --fill: var(--forest); border: 1px solid var(--border); }
+    @media (hover: hover) { .btn--light:hover { color: #fff; } }
+    .btn--sm { min-height: 42px; padding: .55rem 1.05rem; font-size: .85rem; }
+    .btn--block { width: 100%; }
+    .btn .arrow { transition: transform .5s var(--ease); }
+    .btn:hover .arrow { transform: translateX(4px); }
+    @keyframes shine { to { left: 130%; } }
+
+    /* ========== 4. PRELOADER ========== */
+    .preloader { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: var(--forest); transition: clip-path 1s var(--ease-io), visibility 0s 1s; clip-path: inset(0); }
+    .preloader.is-done { clip-path: inset(0 0 100% 0); visibility: hidden; }
+    .preloader__inner { display: grid; justify-items: center; gap: 1rem; color: var(--cream); }
+    .preloader svg { width: 104px; height: 104px; overflow: visible; }
+    .preloader .pt { fill: none; stroke: var(--gold); stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 260; stroke-dashoffset: 260; animation: draw 1.4s var(--ease-io) forwards; }
+    .preloader .pt:nth-child(2) { animation-delay: .1s; } .preloader .pt:nth-child(3) { animation-delay: .2s; }
+    .preloader .pt:nth-child(4) { animation-delay: .3s; } .preloader .pt:nth-child(5) { animation-delay: .4s; }
+    .preloader .core { fill: var(--accent); transform-origin: 60px 52px; transform: scale(0); animation: pop .5s 1.1s var(--spring) forwards; }
+    .preloader__name { font-family: var(--font-serif); font-size: 1.6rem; font-style: italic; opacity: 0; animation: fadeUp .8s .5s var(--ease) forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @keyframes pop { to { transform: scale(1); } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+    /* ========== 5. AVISO DE BOCETO + PROGRESO + CURSOR ========== */
+    .preview-bar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 160; height: var(--bar-h);
+      display: flex; align-items: center; justify-content: center; gap: .5rem;
+      background: var(--forest); color: var(--cream); font-size: .74rem; letter-spacing: .06em; text-align: center; padding-inline: 1rem;
+    }
+    .preview-bar b { color: var(--gold); font-weight: 600; }
+    @media (max-width: 480px) { .preview-bar { font-size: .62rem; letter-spacing: 0; white-space: nowrap; } }
+    .preview-bar .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); animation: blink 1.6s infinite; flex-shrink: 0; }
+    @keyframes blink { 50% { opacity: .25; } }
+    body:not(.is-preview) .preview-bar { display: none; }
+    body:not(.is-preview) { --bar-h: 0px; }
+
+    .scroll-progress { position: fixed; top: var(--bar-h); left: 0; right: 0; height: 2px; z-index: 161; background: linear-gradient(90deg, var(--accent), var(--petal), var(--gold)); transform-origin: 0 50%; transform: scaleX(0); }
+
+    .cursor { display: none; }
+    @media (hover: hover) and (pointer: fine) {
+      body.has-cursor .cursor { display: grid; }
+      .cursor { position: fixed; top: 0; left: 0; z-index: 900; pointer-events: none; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%; border: 1px solid var(--accent); background: rgba(224, 90, 71, .06); place-items: center; transition: width .45s var(--ease), height .45s var(--ease), margin .45s var(--ease), background .4s, opacity .3s; }
+      .cursor span { font-size: .68rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #fff; opacity: 0; transition: opacity .3s; }
+      .cursor.is-hover { width: 58px; height: 58px; margin: -29px 0 0 -29px; }
+      .cursor.is-label { width: 84px; height: 84px; margin: -42px 0 0 -42px; background: var(--accent); }
+      .cursor.is-label span { opacity: 1; }
+    }
+
+    /* ========== 6. NAVBAR ========== */
+    .nav-wrap { position: fixed; top: calc(var(--bar-h) + 10px); left: 0; right: 0; z-index: 150; padding-inline: 12px; transition: transform .6s var(--ease); }
+    .nav-wrap.is-hidden { transform: translateY(calc(-100% - var(--bar-h) - 20px)); }
+    .nav { max-width: var(--container); margin-inline: auto; height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0 .5rem 0 1.1rem; border-radius: 999px; background: rgba(250, 247, 242, .6); border: 1px solid rgba(231, 224, 214, .7); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); transition: background .5s, box-shadow .5s; }
+    .nav-wrap.is-scrolled .nav { background: rgba(255, 255, 255, .85); box-shadow: var(--shadow); }
+    .brand { display: flex; align-items: center; gap: .6rem; }
+    .brand__logo { width: 38px; height: 38px; border-radius: 50%; object-fit: contain; }
+    .brand__mark { width: 38px; height: 38px; border-radius: 50%; border: 1px dashed var(--gold); display: grid; place-items: center; color: var(--gold); font-family: var(--font-serif); font-style: italic; font-size: 1.1rem; }
+    .brand__name { font-family: var(--font-serif); font-size: 1.45rem; font-style: italic; letter-spacing: -.01em; }
+    .nav__links { display: none; gap: 1.8rem; }
+    .nav__link { position: relative; font-size: .9rem; font-weight: 500; padding-block: .4rem; }
+    .nav__link svg { position: absolute; left: 0; bottom: -4px; width: 100%; height: 8px; overflow: visible; }
+    .nav__link path { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 110; stroke-dashoffset: 110; transition: stroke-dashoffset .7s var(--ease); }
+    .nav__link:hover path, .nav__link.is-active path { stroke-dashoffset: 0; }
+    .nav__wa-text { display: none; }
+    @media (min-width: 900px) { .nav__links { display: flex; } .nav__wa-text { display: inline; } }
+
+    /* ========== 7. HERO ========== */
+    .hero { padding-top: calc(var(--bar-h) + var(--nav-h) + 60px); padding-bottom: clamp(3rem, 7vw, 5.5rem); position: relative; overflow: hidden; }
+    .hero__grid { display: grid; gap: 3rem; align-items: center; }
+    @media (min-width: 960px) { .hero__grid { grid-template-columns: 1.05fr .95fr; gap: 4rem; } }
+    .logo-slot { display: inline-flex; align-items: center; gap: .9rem; }
+    .logo-slot__box { width: 74px; height: 74px; border-radius: 50%; border: 1.5px dashed var(--gold); display: grid; place-items: center; text-align: center; font-size: .6rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); line-height: 1.2; background: rgba(198, 156, 109, .06); animation: spin 30s linear infinite; }
+    .logo-slot__box span { animation: spin 30s linear infinite reverse; display: block; }
+    .logo-slot img { width: 74px; height: 74px; object-fit: contain; }
+    .logo-slot small { font-size: .78rem; color: var(--stone); max-width: 22ch; line-height: 1.4; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .hero__name { font-size: clamp(4rem, 15vw, 8.5rem); line-height: .9; margin-top: 1.4rem; font-style: italic; font-weight: 300; letter-spacing: -.04em; }
+    .hero__name .apos { color: var(--accent); }
+    .hero__tagline { font-family: var(--font-serif); font-size: clamp(1.4rem, 3.2vw, 2rem); margin-top: 1rem; line-height: 1.2; }
+    .hero__tagline em { color: var(--accent); }
+    .hero__sub { margin-top: 1.1rem; color: var(--stone); font-size: clamp(1rem, 1.6vw, 1.12rem); max-width: 44ch; }
+    .hero__ctas { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+    .hero__visual { position: relative; max-width: 500px; width: 100%; margin-inline: auto; }
+    .arch { position: relative; aspect-ratio: 4 / 5; border-radius: 999px 999px var(--r-lg) var(--r-lg); overflow: hidden; background: #e9e1d4; box-shadow: var(--shadow-lg); }
+    .arch img { width: 100%; height: 115%; object-fit: cover; will-change: transform; }
+    .arch-frame { position: absolute; inset: -14px; border: 1px solid var(--gold); border-radius: 999px 999px 34px 34px; pointer-events: none; animation: breathe 7s var(--ease-io) infinite; }
+    @keyframes breathe { 50% { transform: scale(1.015) rotate(.6deg); } }
+    .float-card { position: absolute; display: flex; align-items: center; gap: .75rem; padding: .85rem 1rem; border-radius: var(--r); background: rgba(255, 255, 255, .92); border: 1px solid var(--border); box-shadow: var(--shadow); font-size: .8rem; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); animation: floaty 6s var(--ease-io) infinite; }
+    .float-card strong { display: block; font-size: .92rem; }
+    .float-card small { color: var(--stone); }
+    .float-card .ico { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: var(--wa); color: #fff; flex-shrink: 0; }
+    .float-card .ico svg { width: 20px; height: 20px; }
+    .float-card--a { left: -5%; bottom: 12%; }
+    .float-card--b { right: -4%; top: 12%; animation-delay: -3s; }
+    .float-card--b .ico { background: var(--forest); color: var(--gold); }
+    @media (max-width: 520px) { .float-card--a { left: 0; } .float-card--b { right: 0; } }
+    @keyframes floaty { 50% { transform: translateY(-10px); } }
+    .botanic { position: absolute; pointer-events: none; z-index: 0; }
+    .botanic svg { width: 100%; height: 100%; animation: sway 9s var(--ease-io) infinite; transform-origin: 50% 100%; }
+    .botanic--1 { width: 200px; height: 300px; top: 120px; left: -70px; color: var(--forest); opacity: .09; }
+    .botanic--2 { width: 240px; height: 340px; top: 60px; right: -90px; color: var(--gold); opacity: .3; }
+    @keyframes sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+    .petal { position: absolute; top: 0; border-radius: 0 100% 0 100%; opacity: .5; pointer-events: none; animation: drift 16s linear infinite; }
+    @keyframes drift { 0% { transform: translate(0, -10vh) rotate(0); opacity: 0; } 10% { opacity: .55; } 100% { transform: translate(60px, 110vh) rotate(540deg); opacity: 0; } }
+
+    .marquee { background: var(--forest); color: var(--cream); overflow: hidden; padding-block: 1rem; transform: rotate(-1.2deg); margin-block: .5rem -1rem; position: relative; z-index: 2; }
+    .marquee__track { display: flex; gap: 2.4rem; width: max-content; animation: marquee 30s linear infinite; }
+    .marquee__item { font-family: var(--font-serif); font-style: italic; font-size: clamp(1.15rem, 2.6vw, 1.7rem); display: flex; align-items: center; gap: 2.4rem; white-space: nowrap; }
+    .marquee__item::after { content: "✿"; color: var(--gold); font-style: normal; font-size: .8em; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+
+    /* ========== 8. OCASIONES ========== */
+    .occasions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    @media (min-width: 900px) { .occasions { grid-template-columns: repeat(4, 1fr); gap: 1.3rem; } }
+    .occasion { position: relative; aspect-ratio: 3 / 4; border-radius: var(--r-lg); overflow: hidden; color: #fff; text-align: left; isolation: isolate; background: #ddd; transition: transform .6s var(--ease), box-shadow .6s var(--ease); }
+    .occasion:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+    .occasion img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform 1.4s var(--ease); }
+    .occasion:hover img { transform: scale(1.1); }
+    .occasion::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 40%, rgba(19, 42, 30, .88)); }
+    .occasion__body { position: absolute; left: 1rem; right: 1rem; bottom: 1rem; }
+    .occasion__num { font-size: .7rem; letter-spacing: .2em; opacity: .75; }
+    .occasion__name { display: block; font-family: var(--font-serif); font-size: clamp(1.3rem, 3vw, 1.7rem); line-height: 1.05; margin-top: .25rem; }
+    .occasion__cta { display: inline-block; margin-top: .5rem; font-size: .78rem; font-weight: 600; opacity: 0; transform: translateY(8px); transition: opacity .4s, transform .5s var(--ease); }
+    .occasion:hover .occasion__cta, .occasion:focus-visible .occasion__cta { opacity: 1; transform: none; }
+    @media (hover: none) { .occasion__cta { opacity: 1; transform: none; } }
+
+    /* ========== 9. CATÁLOGO ========== */
+    .tabs-row { overflow-x: auto; scrollbar-width: none; margin-bottom: 1rem; padding-bottom: 2px; }
+    .tabs-row::-webkit-scrollbar { display: none; }
+    .tabs { position: relative; display: inline-flex; padding: 4px; border: 1px solid var(--border); background: var(--surface); border-radius: 999px; }
+    .tab { position: relative; z-index: 1; padding: .55rem 1.05rem; border-radius: 999px; font-size: .86rem; font-weight: 500; white-space: nowrap; transition: color .4s; }
+    .tab[aria-selected="true"] { color: #fff; }
+    .tabs__ind { position: absolute; top: 4px; bottom: 4px; left: 0; border-radius: 999px; background: var(--forest); transition: transform .55s var(--ease), width .55s var(--ease); }
+    .catalog-meta { font-size: .88rem; color: var(--stone); margin-bottom: 1.4rem; }
+    .products { display: grid; gap: 1.4rem; }
+    @media (min-width: 560px) { .products { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1000px) { .products { grid-template-columns: repeat(3, 1fr); gap: 1.8rem; } }
+    .product { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: .7rem .7rem 1.2rem; display: flex; flex-direction: column; transition: transform .6s var(--ease), box-shadow .6s var(--ease), border-color .4s; animation: cardIn .7s var(--ease) both; }
+    .product:hover { box-shadow: var(--shadow-lg); border-color: transparent; }
+    @keyframes cardIn { from { opacity: 0; transform: translateY(26px) scale(.97); } to { opacity: 1; transform: none; } }
+    .product__media { position: relative; aspect-ratio: 4 / 4.4; border-radius: calc(var(--r-lg) - 8px); overflow: hidden; background: #efe8dd; cursor: pointer; }
+    .product__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.6s var(--ease), opacity .7s var(--ease); }
+    .product__media .alt { opacity: 0; transform: scale(1.08); }
+    .product:hover .main { transform: scale(1.08); opacity: 0; }
+    .product:hover .alt { opacity: 1; transform: scale(1.02); }
+    .product__tag { position: absolute; top: .8rem; left: .8rem; z-index: 2; padding: .3rem .7rem; border-radius: 999px; background: rgba(255, 255, 255, .92); font-size: .7rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+    .product__quick { position: absolute; left: .7rem; right: .7rem; bottom: .7rem; z-index: 2; transform: translateY(120%); opacity: 0; transition: transform .6s var(--ease), opacity .4s; }
+    .product:hover .product__quick, .product:focus-within .product__quick { transform: none; opacity: 1; }
+    @media (hover: none) { .product__quick { display: none; } }
+    .product__body { padding: 1rem .45rem 0; display: flex; flex-direction: column; flex: 1; }
+    .product__top { display: flex; justify-content: space-between; align-items: baseline; gap: .8rem; }
+    .product__name { font-size: 1.45rem; line-height: 1.1; }
+    .product__price { font-weight: 700; font-size: 1.05rem; white-space: nowrap; }
+    .flash { animation: flash .45s var(--ease); }
+    @keyframes flash { from { transform: translateY(-6px); opacity: 0; color: var(--accent); } to { transform: none; opacity: 1; } }
+    .product__desc { color: var(--stone); font-size: .88rem; margin-top: .35rem; }
+    .sizes { display: flex; gap: .35rem; margin: .9rem 0 1rem; }
+    .size-btn { flex: 1; padding: .45rem .3rem; border: 1px solid var(--border); border-radius: 10px; font-size: .76rem; font-weight: 600; transition: all .35s var(--ease); }
+    .size-btn:hover { border-color: var(--ink); }
+    .size-btn[aria-pressed="true"] { background: var(--forest); border-color: var(--forest); color: #fff; }
+    .product__actions { display: flex; gap: .5rem; margin-top: auto; }
+    .product__actions .btn--wa { flex: 1; }
+
+    /* ========== 10. VISTA RÁPIDA ========== */
+    .overlay { position: fixed; inset: 0; z-index: 300; background: rgba(19, 42, 30, .45); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); opacity: 0; visibility: hidden; transition: opacity .5s var(--ease), visibility 0s .5s; }
+    .overlay.is-open { opacity: 1; visibility: visible; transition-delay: 0s; }
+    .modal { position: fixed; z-index: 310; left: 0; right: 0; bottom: 0; max-height: 94dvh; overflow: auto; background: var(--bg); border-radius: var(--r-lg) var(--r-lg) 0 0; transform: translateY(100%); visibility: hidden; transition: transform .7s var(--ease), visibility 0s .7s; }
+    .modal.is-open { transform: none; visibility: visible; transition-delay: 0s; }
+    @media (min-width: 900px) {
+      .modal { left: 50%; top: 50%; bottom: auto; width: min(980px, 94vw); max-height: 90vh; border-radius: var(--r-lg); transform: translate(-50%, -46%) scale(.96); opacity: 0; transition: transform .6s var(--ease), opacity .4s, visibility 0s .6s; }
+      .modal.is-open { transform: translate(-50%, -50%); opacity: 1; }
+    }
+    .modal__close { position: sticky; top: .8rem; float: right; margin: .8rem .8rem 0 0; z-index: 5; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--border); transition: transform .5s var(--ease); }
+    .modal__close:hover { transform: rotate(90deg); }
+    .modal__close svg { width: 20px; height: 20px; }
+    .modal__grid { display: grid; }
+    @media (min-width: 900px) { .modal__grid { grid-template-columns: 1fr 1.05fr; } }
+    .modal__media { position: relative; aspect-ratio: 1; overflow: hidden; background: #eee; }
+    @media (min-width: 900px) { .modal__media { aspect-ratio: auto; min-height: 100%; } }
+    .modal__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: kenburns 14s var(--ease-io) infinite alternate; }
+    @keyframes kenburns { to { transform: scale(1.1) translate(-2%, -1%); } }
+    .modal__content { padding: clamp(1.3rem, 4vw, 2.3rem); display: grid; gap: 1.2rem; align-content: start; }
+    .modal__title { font-size: clamp(2rem, 5vw, 2.7rem); }
+    .label { font-size: .74rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--stone); margin-bottom: .55rem; display: block; }
+    .opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+    .opts--2 { grid-template-columns: repeat(2, 1fr); }
+    .opt input { position: absolute; opacity: 0; pointer-events: none; }
+    .opt span { display: grid; gap: .1rem; height: 100%; padding: .7rem .8rem; border: 1px solid var(--border); background: var(--surface); border-radius: 14px; font-size: .86rem; cursor: pointer; transition: all .35s var(--ease); }
+    .opt span small { color: var(--stone); font-size: .76rem; }
+    .opt span:hover { border-color: var(--ink); transform: translateY(-2px); }
+    .opt input:checked + span { background: var(--forest); border-color: var(--forest); color: #fff; box-shadow: var(--shadow); }
+    .opt input:checked + span small { color: rgba(255, 255, 255, .7); }
+    .opt input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .chat-preview { background: #E7DDD3; border-radius: 16px; padding: 1rem; background-image: radial-gradient(rgba(255, 255, 255, .25) 1px, transparent 1px); background-size: 14px 14px; }
+    .chat-preview__head { display: flex; align-items: center; gap: .5rem; font-size: .76rem; color: var(--stone); margin-bottom: .6rem; }
+    .chat-preview__head i { width: 22px; height: 22px; border-radius: 50%; background: var(--wa); display: grid; place-items: center; color: #fff; font-style: normal; font-size: .7rem; }
+    .bubble { margin-left: auto; max-width: 92%; width: fit-content; background: #D9FDD3; border-radius: 12px 2px 12px 12px; padding: .65rem .8rem; font-size: .86rem; line-height: 1.45; white-space: pre-line; box-shadow: 0 1px 1px rgba(0, 0, 0, .08); animation: fadeUp .4s var(--ease); }
+    .bubble time { display: block; text-align: right; font-size: .66rem; color: var(--stone); margin-top: .2rem; }
+    .modal__foot { position: sticky; bottom: 0; padding-top: .8rem; background: linear-gradient(180deg, rgba(250, 247, 242, 0), var(--bg) 30%); }
+
+    /* ========== 11. CÓMO PEDIR ========== */
+    .steps { display: grid; gap: 1.2rem; counter-reset: s; }
+    @media (min-width: 860px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+    .step { position: relative; padding: 2rem 1.6rem; border-radius: var(--r-lg); border: 1px solid rgba(243, 237, 227, .14); background: rgba(243, 237, 227, .03); transition: transform .6s var(--ease), border-color .4s, background .4s; }
+    .step:hover { transform: translateY(-6px); border-color: var(--gold); background: rgba(243, 237, 227, .06); }
+    .step__num { font-family: var(--font-serif); font-size: 3.4rem; line-height: 1; color: var(--gold); font-style: italic; }
+    .step h3 { font-size: 1.6rem; margin: .8rem 0 .5rem; }
+    .step p { color: rgba(243, 237, 227, .7); font-size: .94rem; }
+    .pickup { margin-top: 1.4rem; display: grid; gap: 1.2rem; align-items: center; padding: 1.6rem; border-radius: var(--r-lg); background: var(--cream); color: var(--ink); }
+    @media (min-width: 860px) { .pickup { grid-template-columns: auto 1fr auto; } }
+    .pickup__ico { width: 56px; height: 56px; border-radius: 16px; background: var(--forest); color: var(--gold); display: grid; place-items: center; }
+    .pickup__ico svg { width: 26px; height: 26px; }
+    .pickup h3 { font-size: 1.5rem; }
+    .pickup p { color: var(--stone); font-size: .92rem; }
+
+    /* ========== 12. UBICACIÓN ========== */
+    .location { display: grid; gap: 1.6rem; }
+    @media (min-width: 960px) { .location { grid-template-columns: .9fr 1.1fr; gap: 2.4rem; } }
+    .info-cards { display: grid; gap: 1rem; }
+    .info { padding: 1.4rem 1.5rem; border-radius: var(--r); background: var(--surface); border: 1px solid var(--border); transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+    .info:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .info h3 { font-family: var(--font-sans); font-size: .74rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin-bottom: .7rem; }
+    .info li { display: flex; justify-content: space-between; gap: 1rem; padding: .35rem 0; border-bottom: 1px dashed var(--border); font-size: .94rem; }
+    .info li:last-child { border-bottom: 0; }
+    .info li span:last-child { color: var(--stone); text-align: right; }
+    .zones { display: flex; flex-wrap: wrap; gap: .45rem; }
+    .zones span { padding: .4rem .85rem; border-radius: 999px; border: 1px solid var(--border); font-size: .84rem; transition: background .3s, color .3s; }
+    .zones span:hover { background: var(--forest); color: #fff; }
+    .map { position: relative; min-height: 380px; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--border); background: #EDE6DB; }
+    .map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .map__placeholder { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 2rem; background-image: linear-gradient(rgba(19, 42, 30, .06) 1px, transparent 1px), linear-gradient(90deg, rgba(19, 42, 30, .06) 1px, transparent 1px); background-size: 34px 34px; }
+    .map__pin { width: 54px; height: 54px; margin: 0 auto 1rem; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--accent); display: grid; place-items: center; animation: bounce 2s var(--ease-io) infinite; }
+    .map__pin::after { content: ""; width: 18px; height: 18px; border-radius: 50%; background: #fff; }
+    @keyframes bounce { 50% { transform: rotate(-45deg) translate(6px, -6px); } }
+    .map__placeholder h3 { font-size: 1.5rem; }
+    .map__placeholder p { color: var(--stone); font-size: .9rem; margin: .4rem 0 1.2rem; max-width: 36ch; }
+
+    /* ========== 13. FOOTER ========== */
+    .footer { background: var(--forest); color: var(--cream); padding-top: clamp(3.5rem, 7vw, 5rem); overflow: hidden; }
+    .footer__top { display: grid; gap: 2rem; padding-bottom: 2.6rem; border-bottom: 1px solid rgba(243, 237, 227, .12); }
+    @media (min-width: 860px) { .footer__top { grid-template-columns: 1.3fr 1fr 1fr; } }
+    .footer .brand__name { font-size: 2.4rem; }
+    .footer p { color: rgba(243, 237, 227, .65); font-size: .92rem; margin-top: .6rem; max-width: 36ch; }
+    .footer h3 { font-family: var(--font-sans); font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: .9rem; }
+    .footer li { font-size: .92rem; color: rgba(243, 237, 227, .75); margin-bottom: .4rem; }
+    .footer li a:hover { color: var(--gold); }
+    .footer__big { font-family: var(--font-serif); font-style: italic; font-size: clamp(5rem, 24vw, 17rem); line-height: .85; text-align: center; color: rgba(243, 237, 227, .06); user-select: none; padding-top: 1rem; white-space: nowrap; }
+    .footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .8rem; padding-block: 1.3rem 2rem; font-size: .8rem; color: rgba(243, 237, 227, .5); border-top: 1px solid rgba(243, 237, 227, .12); }
+    .footer__notice { color: var(--gold); }
+    body:not(.is-preview) .footer__notice { display: none; }
+
+    .wa-float { position: fixed; right: 1rem; bottom: 1rem; z-index: 120; width: 58px; height: 58px; border-radius: 50%; background: var(--wa); color: #fff; display: grid; place-items: center; box-shadow: var(--shadow-lg); transition: transform .5s var(--spring); animation: waIn .8s 2.4s var(--spring) both; }
+    .wa-float:hover { transform: scale(1.1) rotate(-8deg); }
+    .wa-float svg { width: 28px; height: 28px; }
+    .wa-float::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--wa); animation: ring 2.4s 3s infinite; }
+    @keyframes waIn { from { transform: scale(0); } }
+    @keyframes ring { from { transform: scale(1); opacity: .8; } to { transform: scale(1.6); opacity: 0; } }
+
+    .toast { position: fixed; left: 50%; bottom: 1.3rem; z-index: 500; transform: translate(-50%, 160%); background: var(--ink); color: #fff; padding: .75rem 1.1rem; border-radius: 999px; font-size: .86rem; box-shadow: var(--shadow-lg); transition: transform .6s var(--spring); max-width: calc(100vw - 2rem); text-align: center; }
+    .toast.is-show { transform: translate(-50%, 0); }
+
+    /* ========== 14. REVEAL ========== */
+    .js [data-reveal] { opacity: 0; transform: translateY(34px); transition: opacity 1s var(--ease), transform 1.1s var(--ease); transition-delay: var(--d, 0s); }
+    .js [data-reveal].is-visible { opacity: 1; transform: none; }
+    .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
+    .w > span { display: inline-block; transform: translateY(110%) rotate(4deg); transform-origin: left bottom; transition: transform 1.1s var(--ease); transition-delay: var(--wd, 0s); }
+    .is-visible .w > span { transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+      .js [data-reveal], .w > span { opacity: 1 !important; transform: none !important; }
+      .petal, .cursor { display: none !important; }
+    }
+  </style>
+</head>
+
+<body class="is-preview">
+  <!-- Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <svg viewBox="0 0 120 120">
+        <g>
+          <path class="pt" d="M60 52 C48 30, 52 14, 60 8 C68 14, 72 30, 60 52Z" />
+          <path class="pt" d="M60 52 C80 44, 94 48, 98 58 C90 66, 74 64, 60 52Z" />
+          <path class="pt" d="M60 52 C40 44, 26 48, 22 58 C30 66, 46 64, 60 52Z" />
+          <path class="pt" d="M60 52 C74 64, 78 80, 70 88 C60 84, 56 70, 60 52Z" />
+          <path class="pt" d="M60 52 C46 64, 42 80, 50 88 C60 84, 64 70, 60 52Z" />
+        </g>
+        <circle class="core" cx="60" cy="52" r="5" />
+      </svg>
+      <div class="preloader__name" data-brand>Flor'ale</div>
+    </div>
+  </div>
+
+  <!-- Aviso de boceto (se oculta con CONFIG.isPreview = false) -->
+  <div class="preview-bar" role="note"><span class="dot" aria-hidden="true"></span><span><b>Boceto de vista previa</b> — Datos y fotografías de ejemplo</span></div>
+  <div class="scroll-progress" id="progress" aria-hidden="true"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"><span id="cursorLabel"></span></div>
+
+  <!-- Navbar -->
+  <div class="nav-wrap" id="navWrap">
+    <header class="nav">
+      <a href="#inicio" class="brand" aria-label="Ir al inicio">
+        <span id="navLogo"></span>
+        <span class="brand__name" data-brand>Flor'ale</span>
+      </a>
+      <nav class="nav__links" aria-label="Navegación principal">
+        <a class="nav__link" href="#catalogo">Catálogo<svg viewBox="0 0 100 8" preserveAspectRatio="none"><path d="M1 5 C20 1, 35 8, 50 4 S80 1, 99 5" /></svg></a>
+        <a class="nav__link" href="#como-pedir">Cómo pedir<svg viewBox="0 0 100 8" preserveAspectRatio="none"><path d="M1 5 C20 1, 35 8, 50 4 S80 1, 99 5" /></svg></a>
+        <a class="nav__link" href="#ubicacion">Ubicación<svg viewBox="0 0 100 8" preserveAspectRatio="none"><path d="M1 5 C20 1, 35 8, 50 4 S80 1, 99 5" /></svg></a>
+      </nav>
+      <a class="btn btn--wa btn--sm" data-wa-general data-magnetic aria-label="Escríbenos por WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ico-wa" /></svg><span class="nav__wa-text">WhatsApp</span>
+      </a>
+    </header>
+  </div>
+
+  <main>
+    <!-- ===== PORTADA ===== -->
+    <section class="hero" id="inicio" aria-labelledby="heroName">
+      <div class="botanic botanic--1" data-parallax="-0.15" aria-hidden="true">
+        <svg viewBox="0 0 100 150" fill="currentColor"><path d="M50 150 C50 110 48 70 50 10" stroke="currentColor" stroke-width="1.5" fill="none" /><path d="M50 40 C30 30 18 34 10 44 C24 52 38 50 50 40Z" /><path d="M50 40 C70 30 82 34 90 44 C76 52 62 50 50 40Z" /><path d="M50 70 C28 60 14 66 6 78 C22 86 38 82 50 70Z" /><path d="M50 70 C72 60 86 66 94 78 C78 86 62 82 50 70Z" /><path d="M50 100 C32 92 20 98 14 108 C28 114 40 110 50 100Z" /><path d="M50 100 C68 92 80 98 86 108 C72 114 60 110 50 100Z" /></svg>
+      </div>
+      <div class="botanic botanic--2" data-parallax="0.18" aria-hidden="true">
+        <svg viewBox="0 0 100 150" fill="none" stroke="currentColor" stroke-width="1"><path d="M30 150 C40 100 60 60 80 10" /><ellipse cx="62" cy="50" rx="14" ry="6" transform="rotate(-50 62 50)" /><ellipse cx="50" cy="80" rx="16" ry="6" transform="rotate(-30 50 80)" /><ellipse cx="72" cy="30" rx="12" ry="5" transform="rotate(-70 72 30)" /><ellipse cx="40" cy="110" rx="16" ry="6" transform="rotate(-20 40 110)" /></svg>
+      </div>
+      <div id="petals" aria-hidden="true"></div>
+
+      <div class="container hero__grid">
+        <div>
+          <div class="logo-slot" data-reveal id="heroLogo"></div>
+          <h1 class="hero__name" id="heroName" data-split><span data-brand>Flor'ale</span></h1>
+          <p class="hero__tagline" data-reveal style="--d:.35s" id="heroTagline">Flores que dicen <em>lo que sientes</em>.</p>
+          <p class="hero__sub" data-reveal style="--d:.5s" id="heroSub">Arreglos hechos a mano para cumpleaños, aniversarios y detalles que se recuerdan. Elige tu favorito y pídelo en un mensaje.</p>
+          <div class="hero__ctas" data-reveal style="--d:.65s">
+            <a href="#catalogo" class="btn" data-magnetic data-cursor="Ver"><span>Explorar catálogo</span><span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn--wa" data-wa-general data-magnetic><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ico-wa" /></svg><span>Escribir por WhatsApp</span></a>
+          </div>
+        </div>
+        <div class="hero__visual" data-reveal style="--d:.25s">
+          <div class="arch-frame" aria-hidden="true"></div>
+          <div class="arch" data-cursor="Flor'ale"><img id="heroImg" data-parallax-img="0.12" alt="Ramo de flores en tonos rosa y durazno" width="900" height="1125" fetchpriority="high" /></div>
+          <div class="float-card float-card--a">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#ico-wa" /></svg></span>
+            <div><strong>Pide en 1 mensaje</strong><small>Te confirmamos al momento</small></div>
+          </div>
+          <div class="float-card float-card--b">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7" /><circle cx="7" cy="17.5" r="1.6" /><circle cx="17" cy="17.5" r="1.6" /></svg></span>
+            <div><strong>Envío o recoger</strong><small>Tú eliges</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true"><div class="marquee__track" id="marquee"></div></div>
+
+    <!-- ===== OCASIONES ===== -->
+    <section class="section" id="ocasiones" aria-labelledby="occTitle">
+      <div class="container">
+        <div class="head">
+          <div>
+            <span class="eyebrow" data-reveal>Categorías</span>
+            <h2 class="title" id="occTitle" data-split>¿Qué <em>celebramos</em> hoy?</h2>
+          </div>
+          <p class="lead" data-reveal style="--d:.2s">Toca una ocasión y te mostramos los arreglos ideales.</p>
+        </div>
+        <div class="occasions" id="occasions"></div>
+      </div>
+    </section>
+
+    <!-- ===== CATÁLOGO ===== -->
+    <section class="section" id="catalogo" aria-labelledby="catTitle" style="padding-top:1rem">
+      <div class="container">
+        <div class="head">
+          <div>
+            <span class="eyebrow" data-reveal>Catálogo</span>
+            <h2 class="title" id="catTitle" data-split>Arreglos <em>de la casa</em></h2>
+          </div>
+          <p class="lead" data-reveal style="--d:.2s">Elige el tamaño y toca “Pedir por WhatsApp”: el mensaje llega listo con el arreglo, el tamaño y el precio.</p>
+        </div>
+        <div class="tabs-row" data-reveal>
+          <div class="tabs" role="tablist" aria-label="Filtrar por ocasión" id="tabs"><span class="tabs__ind" aria-hidden="true"></span></div>
+        </div>
+        <p class="catalog-meta" id="catMeta" aria-live="polite"></p>
+        <div class="products" id="products"></div>
+      </div>
+    </section>
+
+    <!-- ===== CÓMO PEDIR ===== -->
+    <section class="section section--dark" id="como-pedir" aria-labelledby="howTitle">
+      <div class="container">
+        <div class="head">
+          <div>
+            <span class="eyebrow" data-reveal>Cómo pedir</span>
+            <h2 class="title" id="howTitle" data-split>Pedir es <em>así de fácil</em></h2>
+          </div>
+          <p class="lead" data-reveal style="--d:.2s">Sin registros ni formularios largos: todo se coordina por WhatsApp con una persona real.</p>
+        </div>
+        <div class="steps">
+          <article class="step" data-reveal><div class="step__num">01</div><h3>Elige tu arreglo</h3><p>Explora el catálogo, filtra por ocasión y selecciona el tamaño que prefieras.</p></article>
+          <article class="step" data-reveal style="--d:.12s"><div class="step__num">02</div><h3>Envía el mensaje</h3><p>Toca “Pedir por WhatsApp”. El pedido se escribe solo; agrega fecha, dirección y dedicatoria.</p></article>
+          <article class="step" data-reveal style="--d:.24s"><div class="step__num">03</div><h3>Recibe o recoge</h3><p>Confirmamos disponibilidad y forma de pago. Te lo llevamos o pasas por él a la tienda.</p></article>
+        </div>
+        <div class="pickup" data-reveal>
+          <span class="pickup__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9l2-5h14l2 5M4 9v11h16V9M3 9h18M9 20v-6h6v6" /></svg></span>
+          <div><h3>¿Prefieres recoger en tienda?</h3><p id="pickupText">Pide por WhatsApp y pasa por tu arreglo a la hora acordada.</p></div>
+          <a href="#ubicacion" class="btn btn--sm"><span>Ver ubicación</span><span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== UBICACIÓN ===== -->
+    <section class="section" id="ubicacion" aria-labelledby="locTitle">
+      <div class="container">
+        <div class="head">
+          <div>
+            <span class="eyebrow" data-reveal>Ubicación</span>
+            <h2 class="title" id="locTitle" data-split>Visítanos o <em>te lo llevamos</em></h2>
+          </div>
+          <p class="lead" data-reveal style="--d:.2s" id="addressText">Dirección de ejemplo.</p>
+        </div>
+        <div class="location">
+          <div class="info-cards">
+            <div class="info" data-reveal><h3>Horarios</h3><ul id="hoursList"></ul></div>
+            <div class="info" data-reveal style="--d:.1s"><h3>Zonas de envío</h3><div class="zones" id="zonesList"></div><p id="shipNote" style="font-size:.84rem;color:var(--stone);margin-top:.8rem"></p></div>
+          </div>
+          <div class="map" id="map" data-reveal style="--d:.15s"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div>
+          <span class="brand__name" data-brand>Flor'ale</span>
+          <p id="footerAbout">Florería de arreglos hechos a mano.</p>
+          <a class="btn btn--wa btn--sm" data-wa-general style="margin-top:1.2rem" data-magnetic><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ico-wa" /></svg><span>Pedir por WhatsApp</span></a>
+        </div>
+        <div><h3>Explora</h3><ul><li><a href="#ocasiones">Ocasiones</a></li><li><a href="#catalogo">Catálogo</a></li><li><a href="#como-pedir">Cómo pedir</a></li><li><a href="#ubicacion">Ubicación</a></li></ul></div>
+        <div><h3>Contacto</h3><ul id="contactList"></ul></div>
+      </div>
+      <div class="footer__big" aria-hidden="true" data-brand>Flor'ale</div>
+      <div class="footer__bottom">
+        <span>© <span id="year"></span> <span data-brand>Flor'ale</span>.</span>
+        <span class="footer__notice">Boceto de vista previa — Datos y fotografías de ejemplo</span>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa-float" data-wa-general aria-label="Escríbenos por WhatsApp" data-cursor-hover>
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ico-wa" /></svg>
+  </a>
+
+  <!-- Vista rápida -->
+  <div class="overlay" id="overlay"></div>
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button class="modal__close" id="mClose" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" /></svg></button>
+    <div class="modal__grid">
+      <div class="modal__media"><img id="mImg" alt="" /></div>
+      <div class="modal__content">
+        <div>
+          <span class="eyebrow" id="mFlowers"></span>
+          <h2 class="modal__title" id="mTitle"></h2>
+          <p class="lead" id="mDesc" style="margin-top:.6rem"></p>
+        </div>
+        <fieldset style="border:0;padding:0;margin:0"><legend class="label">Tamaño</legend><div class="opts" id="mSizes"></div></fieldset>
+        <fieldset style="border:0;padding:0;margin:0"><legend class="label">Entrega</legend>
+          <div class="opts opts--2" id="mDelivery">
+            <label class="opt"><input type="radio" name="delivery" value="Envío a domicilio" checked /><span><b>Envío a domicilio</b><small>Según zona</small></span></label>
+            <label class="opt"><input type="radio" name="delivery" value="Recoger en tienda" /><span><b>Recoger en tienda</b><small>Sin costo</small></span></label>
+          </div>
+        </fieldset>
+        <div>
+          <span class="label">Así llegará tu pedido</span>
+          <div class="chat-preview">
+            <div class="chat-preview__head"><i>✓</i><span data-brand>Flor'ale</span> · WhatsApp</div>
+            <div class="bubble" id="mBubble"></div>
+          </div>
+        </div>
+        <div class="modal__foot">
+          <a class="btn btn--wa btn--block" id="mWa" target="_blank" rel="noopener" data-magnetic><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ico-wa" /></svg><span>Pedir por WhatsApp · <span id="mPrice"></span></span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Ícono de WhatsApp reutilizable -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="ico-wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8s-.4-.1-.5.1-.6.8-.8.9-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.2-.2-.5-.3z" /></symbol>
+  </svg>
+
+  <script>
+  /* =====================================================================
+     ✏️ ZONA EDITABLE — Sustituye estos datos de ejemplo por los reales
+     ===================================================================== */
+
+  /* 1) CONFIGURACIÓN GENERAL */
+  const CONFIG = {
+    isPreview: true,                 // true = muestra el aviso "Boceto de vista previa"
+    brand: "Flor'ale",
+    logo: "",                        // [PENDIENTE] ej. "img/logo-florale.png" (vacío = espacio reservado)
+    tagline: "Flores que dicen <em>lo que sientes</em>.",
+    heroText: "Arreglos hechos a mano para cumpleaños, aniversarios y detalles que se recuerdan. Elige tu favorito y pídelo en un mensaje.",
+    heroImage: "1591886960571-74d43a9d4166",   // [PENDIENTE] foto principal (ruta propia o ID de Unsplash)
+    about: "Florería de arreglos hechos a mano con flor fresca de temporada.",
+
+    whatsapp: "",                    // [PENDIENTE] solo dígitos con lada, ej. "5215512345678". Vacío = modo demo
+    whatsappGreeting: "Hola Flor'ale 🌸",
+    currency: "MXN",
+
+    colors: {                        // [PENDIENTE] paleta de la marca (hex)
+      bg: "#FAF7F2",      // fondo marfil
+      forest: "#132A1E",  // verde profundo (secciones oscuras, botones)
+      accent: "#E05A47",  // acento principal (coral)
+      petal: "#EC4899",   // acento secundario (rosa)
+      gold: "#C69C6D",    // detalles dorados
+      ink: "#1C1917",     // texto principal
+      stone: "#57534E"    // texto secundario
+    },
+
+    address: "Calle Ejemplo 123, Col. Centro, Ciudad · [Dirección de ejemplo]",  // [PENDIENTE]
+    phone: "[Teléfono de ejemplo]",                                              // [PENDIENTE]
+    instagram: "",                   // [PENDIENTE] ej. "https://instagram.com/florale" (vacío = se oculta)
+    hours: [                         // [PENDIENTE]
+      ["Lunes a viernes", "9:00 – 19:00"],
+      ["Sábado", "9:00 – 17:00"],
+      ["Domingo", "10:00 – 14:00"]
+    ],
+    zones: ["Zona Centro", "Zona Norte", "Zona Sur", "Zona Oriente", "Zona Poniente"], // [PENDIENTE]
+    shippingNote: "Costo de envío según zona. Pregunta por WhatsApp. [Ejemplo]",
+    mapsEmbedUrl: "",                // [PENDIENTE] src del iframe de Google Maps (Compartir → Insertar un mapa)
+    mapsLink: "",                    // [PENDIENTE] enlace "Cómo llegar", ej. "https://maps.app.goo.gl/..."
+    marquee: ["Flor fresca de temporada", "Hecho a mano", "Pide por WhatsApp", "Envío o recoger en tienda", "Detalles que se recuerdan"]
+  };
+
+  /* 2) OCASIONES (categorías del filtro) */
+  const OCASIONES = [
+    { id: "cumpleanos",   nombre: "Cumpleaños",   foto: "1533616688419-b7a585564566" },
+    { id: "aniversario",  nombre: "Aniversario",  foto: "1496062031456-07b8f162a322" },
+    { id: "condolencias", nombre: "Condolencias", foto: "1530092285049-1c42085fd395" },
+    { id: "detalles",     nombre: "Detalles",     foto: "1567696153798-9111f9cd3d0d" }
+  ];
+
+  /* 3) CATÁLOGO — [PENDIENTE] nombres, precios y fotos de ejemplo
+        precios: { clasico, deluxe, grand }  (pon null si un tamaño no existe) */
+  const TAMANOS = { clasico: "Clásico", deluxe: "Deluxe", grand: "Grand" };
+  const CATALOGO = [
+    { id: "a1", nombre: "Rosa Encanto",      ocasiones: ["aniversario"],              etiqueta: "Favorito",  flores: "Rosas rojas y eucalipto",           descripcion: "Rosas rojas de tallo largo envueltas en papel seda. Un clásico romántico.",    precios: { clasico: 890,  deluxe: 1290, grand: 1790 }, foto: "1496062031456-07b8f162a322", fotoAlt: "1519378058457-4c29a0a2efac" },
+    { id: "a2", nombre: "Dulce Durazno",     ocasiones: ["aniversario", "detalles"],   etiqueta: "",          flores: "Rosas jardín, clavel y astilbe",    descripcion: "Tonos durazno y crema en florero de cristal.",                                 precios: { clasico: 990,  deluxe: 1390, grand: 1890 }, foto: "1572454591674-2739f30d8c40", fotoAlt: "1591886960571-74d43a9d4166" },
+    { id: "a3", nombre: "Fiesta de Color",   ocasiones: ["cumpleanos"],               etiqueta: "Nuevo",     flores: "Rosas multicolor y alstroemeria",   descripcion: "Una explosión de color para celebrar en grande.",                             precios: { clasico: 790,  deluxe: 1150, grand: 1590 }, foto: "1508610048659-a06b669e3321", fotoAlt: "1533616688419-b7a585564566" },
+    { id: "a4", nombre: "Sol de Verano",     ocasiones: ["cumpleanos", "detalles"],   etiqueta: "",          flores: "Girasoles y follaje",               descripcion: "Girasoles radiantes que contagian alegría.",                                  precios: { clasico: 650,  deluxe: 950,  grand: 1350 }, foto: "1455659817273-f96807779a8a", fotoAlt: "1470509037663-253afd7f0f51" },
+    { id: "a5", nombre: "Nube Rosa",         ocasiones: ["cumpleanos", "aniversario"], etiqueta: "",         flores: "Peonías y rosas spray",             descripcion: "Pétalos rosados y marfil, delicados y elegantes.",                            precios: { clasico: 1090, deluxe: 1490, grand: 1990 }, foto: "1563241527-3004b7be0ffd", fotoAlt: "1582794543139-8ac9cb0f7b11" },
+    { id: "a6", nombre: "Paz Serena",        ocasiones: ["condolencias"],             etiqueta: "",          flores: "Hortensia y rosas blancas",         descripcion: "Blancos serenos que acompañan con respeto.",                                  precios: { clasico: 990,  deluxe: 1390, grand: 1890 }, foto: "1523694576729-dc99e9c0f9b4", fotoAlt: "1530092285049-1c42085fd395" },
+    { id: "a7", nombre: "Luz Blanca",        ocasiones: ["condolencias", "detalles"], etiqueta: "",          flores: "Margaritas y cosmos blanco",        descripcion: "Sencillez luminosa para un mensaje sincero.",                                 precios: { clasico: 590,  deluxe: 850,  grand: 1190 }, foto: "1606041008023-472dfb5e530f", fotoAlt: "1530092285049-1c42085fd395" },
+    { id: "a8", nombre: "Tulipanes de Abril", ocasiones: ["aniversario", "cumpleanos"], etiqueta: "",        flores: "Tulipanes rosa y blanco",           descripcion: "Tulipanes frescos que siguen abriéndose en casa.",                            precios: { clasico: 790,  deluxe: 1090, grand: 1490 }, foto: "1561181286-d3fee7d55364", fotoAlt: "1520763185298-1b434c919102" },
+    { id: "a9", nombre: "Gracias en Kraft",  ocasiones: ["detalles"],                 etiqueta: "Detalle",   flores: "Mix de temporada en papel kraft",   descripcion: "Ramo de mano con listón de algodón. Ideal para dar las gracias.",             precios: { clasico: 450,  deluxe: 690,  grand: null }, foto: "1567696153798-9111f9cd3d0d", fotoAlt: "1533616688419-b7a585564566" }
+  ];
+  /* ===================== FIN DE LA ZONA EDITABLE ===================== */
+
+
+  /* =====================================================================
+     LÓGICA DEL SITIO (no es necesario editar debajo de esta línea)
+     ===================================================================== */
+  (() => {
+    'use strict';
+    document.documentElement.classList.add('js');
+    const $ = (s, c = document) => c.querySelector(s);
+    const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const money = n => '$' + Number(n).toLocaleString('es-MX');
+    const photo = (v, w = 800) => /[./]/.test(v) ? v : `https://images.unsplash.com/photo-${v}?w=${w}&q=75&auto=format&fit=crop`;
+    const sizesOf = p => Object.keys(TAMANOS).filter(k => p.precios[k] != null);
+
+    /* ---------- WhatsApp ---------- */
+    const waLink = text => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
+    const orderText = (p, size, delivery) => [
+      `${CONFIG.whatsappGreeting}, quiero hacer un pedido:`,
+      ``,
+      `• Arreglo: ${p.nombre}`,
+      `• Tamaño: ${TAMANOS[size]}`,
+      `• Precio: ${money(p.precios[size])} ${CONFIG.currency}`,
+      delivery ? `• Entrega: ${delivery}` : null,
+      ``,
+      `¿Tienen disponibilidad? Mi fecha deseada es: ____`
+    ].filter(l => l !== null).join('\n');
+    const demoNotice = () => { if (!CONFIG.whatsapp) toast('Modo demo: elige un contacto en WhatsApp para ver cómo llega el pedido'); };
+
+    /* ---------- Aplicar CONFIG ---------- */
+    const applyConfig = () => {
+      document.body.classList.toggle('is-preview', CONFIG.isPreview);
+      const map = { bg: '--bg', forest: '--forest', accent: '--accent', petal: '--petal', gold: '--gold', ink: '--ink', stone: '--stone' };
+      Object.entries(CONFIG.colors).forEach(([k, v]) => map[k] && document.documentElement.style.setProperty(map[k], v));
+      $$('[data-brand]').forEach(el => { el.textContent = CONFIG.brand; });
+      document.title = `${CONFIG.brand} — Florería${CONFIG.isPreview ? ' · Boceto de vista previa' : ''}`;
+
+      // Logotipo: imagen real o espacio reservado
+      $('#navLogo').innerHTML = CONFIG.logo ? `<img class="brand__logo" src="${esc(CONFIG.logo)}" alt="" />` : `<span class="brand__mark" aria-hidden="true">${esc(CONFIG.brand[0])}</span>`;
+      $('#heroLogo').innerHTML = CONFIG.logo
+        ? `<img src="${esc(CONFIG.logo)}" alt="Logotipo de ${esc(CONFIG.brand)}" />`
+        : `<span class="logo-slot__box"><span>Tu<br>logo<br>aquí</span></span><small>Espacio reservado para el logotipo oficial</small>`;
+
+      $('#heroTagline').innerHTML = CONFIG.tagline;
+      $('#heroSub').textContent = CONFIG.heroText;
+      $('#heroImg').src = photo(CONFIG.heroImage, 900);
+      $('#footerAbout').textContent = CONFIG.about;
+      $('#addressText').textContent = CONFIG.address;
+      $('#pickupText').textContent = `Pide por WhatsApp y pasa por tu arreglo a la hora acordada en ${CONFIG.address}.`;
+      $('#hoursList').innerHTML = CONFIG.hours.map(([d, h]) => `<li><span>${esc(d)}</span><span>${esc(h)}</span></li>`).join('');
+      $('#zonesList').innerHTML = CONFIG.zones.map(z => `<span>${esc(z)}</span>`).join('');
+      $('#shipNote').textContent = CONFIG.shippingNote;
+      $('#contactList').innerHTML = [
+        `<li>${esc(CONFIG.address)}</li>`,
+        `<li>${esc(CONFIG.phone)}</li>`,
+        CONFIG.instagram ? `<li><a href="${esc(CONFIG.instagram)}" target="_blank" rel="noopener">Instagram</a></li>` : ''
+      ].join('');
+      $('#marquee').innerHTML = [...CONFIG.marquee, ...CONFIG.marquee].map(t => `<span class="marquee__item">${esc(t)}</span>`).join('');
+
+      // Mapa: iframe real o espacio reservado
+      $('#map').innerHTML = CONFIG.mapsEmbedUrl
+        ? `<iframe src="${esc(CONFIG.mapsEmbedUrl)}" title="Mapa de ubicación de ${esc(CONFIG.brand)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>`
+        : `<div class="map__placeholder"><div><div class="map__pin" aria-hidden="true"></div><h3>Aquí irá el mapa</h3><p>Espacio listo para insertar el mapa de Google Maps con la ubicación de la tienda.</p>${CONFIG.mapsLink ? `<a class="btn btn--sm" href="${esc(CONFIG.mapsLink)}" target="_blank" rel="noopener"><span>Cómo llegar</span></a>` : '<span class="btn btn--light btn--sm" aria-disabled="true"><span>Cómo llegar (pendiente)</span></span>'}</div></div>`;
+
+      // Botones generales de WhatsApp
+      $$('[data-wa-general]').forEach(a => {
+        a.href = waLink(`${CONFIG.whatsappGreeting}, me gustaría información sobre sus arreglos.`);
+        a.target = '_blank'; a.rel = 'noopener';
+        a.addEventListener('click', demoNotice);
+      });
+      $('#year').textContent = new Date().getFullYear();
+    };
+
+    /* ---------- Toast ---------- */
+    let toastT;
+    const toast = msg => { const t = $('#toast'); t.textContent = msg; t.classList.add('is-show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('is-show'), 3200); };
+
+    /* ---------- Preloader ---------- */
+    const preloader = () => {
+      document.body.classList.add('is-locked');
+      let finished = false;
+      const done = () => {
+        if (finished) return; finished = true;
+        $('#preloader').classList.add('is-done');
+        document.body.classList.remove('is-locked');
+        setTimeout(() => $$('.hero [data-reveal], .hero [data-split]').forEach(n => n.classList.add('is-visible')), 200);
+      };
+      const t0 = performance.now(), min = reduced ? 0 : 1600;
+      const go = () => setTimeout(done, Math.max(0, min - (performance.now() - t0)));
+      document.readyState === 'complete' ? go() : addEventListener('load', go, { once: true });
+      setTimeout(done, 4000);
+    };
+
+    /* ---------- Texto por palabras + reveal ---------- */
+    let io;
+    const reveal = () => {
+      $$('[data-split]').forEach(el => {
+        let i = 0;
+        const walk = node => [...node.childNodes].forEach(ch => {
+          if (ch.nodeType === 3) {
+            const f = document.createDocumentFragment();
+            ch.textContent.split(/(\s+)/).forEach(part => {
+              if (!part) return;
+              if (/^\s+$/.test(part)) return f.appendChild(document.createTextNode(' '));
+              const w = document.createElement('span'); w.className = 'w';
+              const s = document.createElement('span'); s.textContent = part; s.style.setProperty('--wd', (i++ * .07) + 's');
+              w.appendChild(s); f.appendChild(w);
+            });
+            ch.replaceWith(f);
+          } else if (ch.nodeType === 1) walk(ch);
+        });
+        el.setAttribute('aria-label', el.textContent.trim());
+        walk(el);
+      });
+      io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } }), { threshold: .15, rootMargin: '0px 0px -6% 0px' });
+      $$('[data-reveal], [data-split]').forEach(el => { if (!el.closest('.hero')) io.observe(el); });
+    };
+
+    /* ---------- Scroll: progreso, navbar, parallax ---------- */
+    const scrollFx = () => {
+      const bar = $('#progress'), nav = $('#navWrap'), par = $$('[data-parallax]'), parImg = $$('[data-parallax-img]');
+      let last = scrollY, ticking = false;
+      const up = () => {
+        const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+        bar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+        nav.classList.toggle('is-scrolled', y > 30);
+        if (y > 400 && y > last + 4) nav.classList.add('is-hidden');
+        else if (y < last - 4 || y < 400) nav.classList.remove('is-hidden');
+        last = y;
+        if (!reduced) {
+          par.forEach(el => { el.style.transform = `translate3d(0, ${y * parseFloat(el.dataset.parallax)}px, 0)`; });
+          parImg.forEach(el => {
+            const r = el.parentElement.getBoundingClientRect();
+            if (r.bottom < 0 || r.top > innerHeight) return;
+            el.style.transform = `translate3d(0, ${((r.top + r.height / 2 - innerHeight / 2) / innerHeight) * parseFloat(el.dataset.parallaxImg) * -100 - 6}%, 0)`;
+          });
+        }
+        ticking = false;
+      };
+      addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(up); ticking = true; } }, { passive: true });
+      up();
+      const links = $$('.nav__link');
+      const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(l => l.classList.toggle('is-active', l.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
+      ['catalogo', 'como-pedir', 'ubicacion'].forEach(id => so.observe(document.getElementById(id)));
+    };
+
+    /* ---------- Cursor, magnético y tilt ---------- */
+    const magnetic = ctx => {
+      if (!fine || reduced) return;
+      $$('[data-magnetic]', ctx).forEach(b => {
+        if (b.dataset.mag) return; b.dataset.mag = 1;
+        b.addEventListener('mousemove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .25}px, ${(e.clientY - r.top - r.height / 2) * .35}px)`; });
+        b.addEventListener('mouseleave', () => { b.style.transform = ''; });
+      });
+    };
+    const tilt = card => {
+      if (!fine || reduced) return;
+      card.addEventListener('mousemove', e => { const r = card.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; card.style.transform = `perspective(900px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateY(-6px)`; });
+      card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+    };
+    const cursor = () => {
+      if (!fine || reduced) return;
+      document.body.classList.add('has-cursor');
+      const c = $('#cursor'), lb = $('#cursorLabel');
+      let mx = innerWidth / 2, my = innerHeight / 2, cx = mx, cy = my;
+      addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
+      (function loop() { cx += (mx - cx) * .18; cy += (my - cy) * .18; c.style.transform = `translate3d(${cx}px, ${cy}px, 0)`; requestAnimationFrame(loop); })();
+      document.addEventListener('mouseover', e => {
+        const l = e.target.closest('[data-cursor]'), i = e.target.closest('a, button, input, label, [data-cursor-hover]');
+        if (l) { lb.textContent = l.dataset.cursor; c.classList.add('is-label'); c.classList.remove('is-hover'); }
+        else { c.classList.remove('is-label'); c.classList.toggle('is-hover', !!i); }
+      });
+      magnetic(document);
+    };
+
+    /* ---------- Pétalos flotantes ---------- */
+    const petals = () => {
+      if (reduced) return;
+      const w = $('#petals'), cols = [CONFIG.colors.petal, CONFIG.colors.accent, CONFIG.colors.gold];
+      for (let i = 0; i < 8; i++) {
+        const p = document.createElement('span'), s = 10 + Math.random() * 12;
+        p.className = 'petal';
+        Object.assign(p.style, { left: Math.random() * 100 + '%', width: s + 'px', height: s + 'px', background: cols[i % 3], animationDuration: 13 + Math.random() * 10 + 's', animationDelay: -Math.random() * 20 + 's' });
+        w.appendChild(p);
+      }
+    };
+
+    /* ---------- Catálogo ---------- */
+    const state = { occasion: 'todas', size: {} };
+    const moveInd = () => { const t = $('#tabs'), a = $('[aria-selected="true"]', t), ind = $('.tabs__ind', t); if (a) { ind.style.width = a.offsetWidth + 'px'; ind.style.transform = `translateX(${a.offsetLeft}px)`; } };
+
+    const card = (p, i) => {
+      const sz = state.size[p.id] || sizesOf(p)[0];
+      return `
+      <article class="product" data-id="${p.id}" style="animation-delay:${i * 70}ms">
+        <div class="product__media" data-action="quick" data-cursor="Ver">
+          ${p.etiqueta ? `<span class="product__tag">${esc(p.etiqueta)}</span>` : ''}
+          <img class="main" src="${photo(p.foto, 700)}" alt="${esc(p.nombre)}: ${esc(p.flores)}" loading="lazy" width="700" height="770" />
+          <img class="alt" src="${photo(p.fotoAlt || p.foto, 700)}" alt="" loading="lazy" width="700" height="770" />
+          <div class="product__quick"><button class="btn btn--light btn--block btn--sm" data-action="quick"><span>Vista rápida</span></button></div>
+        </div>
+        <div class="product__body">
+          <div class="product__top"><h3 class="product__name">${esc(p.nombre)}</h3><span class="product__price">${money(p.precios[sz])}</span></div>
+          <p class="product__desc">${esc(p.descripcion)}</p>
+          <div class="sizes" role="group" aria-label="Tamaño">${sizesOf(p).map(k => `<button class="size-btn" data-size="${k}" aria-pressed="${k === sz}">${TAMANOS[k]}</button>`).join('')}</div>
+          <div class="product__actions">
+            <a class="btn btn--wa btn--sm" data-action="wa" href="${waLink(orderText(p, sz))}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ico-wa" /></svg><span>Pedir por WhatsApp</span></a>
+          </div>
+        </div>
+      </article>`;
+    };
+
+    const render = () => {
+      const list = CATALOGO.filter(p => state.occasion === 'todas' || p.ocasiones.includes(state.occasion));
+      const occ = OCASIONES.find(o => o.id === state.occasion);
+      $('#catMeta').textContent = `${list.length} arreglo${list.length === 1 ? '' : 's'}${occ ? ' para ' + occ.nombre.toLowerCase() : ''}`;
+      $('#products').innerHTML = list.length ? list.map(card).join('') : '<p class="lead">Pronto agregaremos arreglos para esta ocasión.</p>';
+      $$('#products .product').forEach(tilt);
+    };
+
+    const setOccasion = (id, scroll) => {
+      state.occasion = id;
+      $$('#tabs .tab').forEach(t => t.setAttribute('aria-selected', t.dataset.occ === id));
+      moveInd(); render();
+      if (scroll) $('#catalogo').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+    };
+
+    const catalog = () => {
+      $('#occasions').innerHTML = OCASIONES.map((o, i) => `
+        <button class="occasion" data-occ="${o.id}" data-reveal style="--d:${i * .08}s" data-cursor="Ver">
+          <img src="${photo(o.foto, 600)}" alt="" loading="lazy" width="600" height="800" />
+          <span class="occasion__body"><span class="occasion__num">0${i + 1}</span><span class="occasion__name">${esc(o.nombre)}</span><span class="occasion__cta">Ver arreglos →</span></span>
+        </button>`).join('');
+      $$('#occasions .occasion').forEach(b => { io.observe(b); b.addEventListener('click', () => setOccasion(b.dataset.occ, true)); });
+
+      $('#tabs').insertAdjacentHTML('beforeend', [{ id: 'todas', nombre: 'Todos' }, ...OCASIONES].map(o => `<button class="tab" role="tab" data-occ="${o.id}" aria-selected="${o.id === 'todas'}">${esc(o.nombre)}</button>`).join(''));
+      $('#tabs').addEventListener('click', e => { const t = e.target.closest('[data-occ]'); if (t) setOccasion(t.dataset.occ); });
+
+      $('#products').addEventListener('click', e => {
+        const el = e.target.closest('.product'); if (!el) return;
+        const p = CATALOGO.find(x => x.id === el.dataset.id);
+        const sb = e.target.closest('[data-size]');
+        if (sb) {
+          const sz = sb.dataset.size; state.size[p.id] = sz;
+          $$('[data-size]', el).forEach(b => b.setAttribute('aria-pressed', b === sb));
+          const pr = $('.product__price', el); pr.textContent = money(p.precios[sz]); pr.classList.remove('flash'); void pr.offsetWidth; pr.classList.add('flash');
+          $('[data-action="wa"]', el).href = waLink(orderText(p, sz));
+          return;
+        }
+        if (e.target.closest('[data-action="wa"]')) { demoNotice(); return; }
+        if (e.target.closest('[data-action="quick"]')) openModal(p);
+      });
+
+      addEventListener('resize', moveInd);
+      document.fonts && document.fonts.ready.then(moveInd);
+      render(); requestAnimationFrame(moveInd);
+    };
+
+    /* ---------- Vista rápida ---------- */
+    let current = null, lastFocus = null;
+    const updateModal = () => {
+      const sz = $('input[name="msize"]:checked').value, del = $('input[name="delivery"]:checked').value;
+      const text = orderText(current, sz, del);
+      const now = new Date();
+      $('#mBubble').innerHTML = esc(text) + `<time>${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')} ✓✓</time>`;
+      $('#mPrice').textContent = money(current.precios[sz]);
+      $('#mWa').href = waLink(text);
+    };
+    const openModal = p => {
+      current = p; lastFocus = document.activeElement;
+      $('#mImg').src = photo(p.foto, 1000); $('#mImg').alt = p.nombre;
+      $('#mTitle').textContent = p.nombre; $('#mFlowers').textContent = p.flores; $('#mDesc').textContent = p.descripcion;
+      const sel = state.size[p.id] || sizesOf(p)[0];
+      $('#mSizes').innerHTML = sizesOf(p).map(k => `<label class="opt"><input type="radio" name="msize" value="${k}" ${k === sel ? 'checked' : ''} /><span><b>${TAMANOS[k]}</b><small>${money(p.precios[k])}</small></span></label>`).join('');
+      updateModal();
+      $('#modal').scrollTop = 0;
+      $('#overlay').classList.add('is-open'); $('#modal').classList.add('is-open'); document.body.classList.add('is-locked');
+      magnetic($('#modal'));
+      setTimeout(() => $('#mClose').focus({ preventScroll: true }), 300);
+    };
+    const closeModal = () => {
+      $('#overlay').classList.remove('is-open'); $('#modal').classList.remove('is-open'); document.body.classList.remove('is-locked');
+      lastFocus && lastFocus.focus && lastFocus.focus({ preventScroll: true });
+    };
+    const modal = () => {
+      $('#mClose').addEventListener('click', closeModal);
+      $('#overlay').addEventListener('click', closeModal);
+      addEventListener('keydown', e => { if (e.key === 'Escape' && $('#modal').classList.contains('is-open')) closeModal(); });
+      $('#modal').addEventListener('change', e => { if (e.target.name === 'msize' || e.target.name === 'delivery') updateModal(); });
+      $('#mWa').addEventListener('click', demoNotice);
+    };
+
+    /* ---------- Arranque ---------- */
+    applyConfig();
+    preloader();
+    reveal();
+    catalog();
+    modal();
+    scrollFx();
+    cursor();
+    petals();
+  })();
+  </script>
+</body>
+</html>
